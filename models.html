@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>View More Girls — BABESINCHENAI</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div id="site-header-mount"></div>
+
+  <!-- Dual-Side Hero Banner matching Desktop "View More Girls" & Mobile "Our Models" -->
+  <section class="page-hero centered">
+    <img src="assets/images/model-anika.jpg" alt="" class="page-hero-dual-left" aria-hidden="true" />
+    <img src="assets/images/model-meera.jpg" alt="" class="page-hero-dual-right" aria-hidden="true" />
+    <div class="hero-bg-overlay" style="background: radial-gradient(circle at center, rgba(7,6,5,0.68) 0%, rgba(7,6,5,0.92) 85%);"></div>
+
+    <div class="container">
+      <div class="page-hero-content">
+        <div class="ornament-row">
+          <span class="ornament-line"></span>
+          <span id="hero-lotus-top"></span>
+          <span class="ornament-line"></span>
+        </div>
+        <h1 class="page-hero-title gold-text">View More Girls</h1>
+        <p class="page-hero-sub">Explore Our Premium Models in Chennai</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Filter Bar -->
+  <div class="container">
+    <div class="filter-bar-wrap">
+      <div class="filter-bar">
+        <div class="input-field-wrap">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" id="search-input" class="dark-input" placeholder="Search by Name..." />
+        </div>
+
+        <div class="input-field-wrap">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <select id="location-select" class="dark-select">
+            <option value="All">All Locations</option>
+            <option value="T. Nagar">T. Nagar</option>
+            <option value="Nungambakkam">Nungambakkam</option>
+            <option value="Adyar">Adyar</option>
+            <option value="Anna Nagar">Anna Nagar</option>
+            <option value="Velachery">Velachery</option>
+            <option value="OMR">OMR</option>
+            <option value="Besant Nagar">Besant Nagar</option>
+          </select>
+        </div>
+
+        <div class="input-field-wrap">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <select id="category-select" class="dark-select">
+            <option value="All">All Categories</option>
+            <option value="Featured">Featured</option>
+            <option value="New Arrivals">New Arrivals</option>
+            <option value="Popular">Popular</option>
+            <option value="VIP">VIP</option>
+          </select>
+        </div>
+
+        <div class="input-field-wrap">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <select id="age-select" class="dark-select">
+            <option value="All">Age: All</option>
+            <option value="21-24">21 – 24</option>
+            <option value="25-26">25 – 26</option>
+            <option value="27+">27+</option>
+          </select>
+        </div>
+
+        <button class="btn-gold" id="apply-filters-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/></svg>
+          Apply Filters
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Quick Filter Pills -->
+    <div class="pills-bar-row" style="margin-bottom: 18px;">
+      <div class="pills-scroll" id="models-pills">
+        <button class="pill-btn active" data-cat="All">All Models</button>
+        <button class="pill-btn" data-cat="New Arrivals">New Arrivals</button>
+        <button class="pill-btn" data-cat="Popular">Popular</button>
+        <button class="pill-btn" data-cat="Featured">Featured</button>
+        <button class="pill-btn" data-cat="VIP">VIP</button>
+      </div>
+    </div>
+
+    <!-- Results Toolbar -->
+    <div class="results-toolbar">
+      <div class="results-count" id="results-count">Showing 1 – 12 of 12 Girls</div>
+      <div class="toolbar-right">
+        <div class="sort-wrap">
+          <span>Sort By :</span>
+          <select id="sort-select" class="dark-select">
+            <option value="newest">Newest First</option>
+            <option value="age-asc">Age: Low to High</option>
+            <option value="age-desc">Age: High to Low</option>
+            <option value="photos">Most Photos</option>
+          </select>
+        </div>
+        <div class="view-toggle">
+          <button class="view-btn active" id="grid-view-btn" aria-label="Grid View">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          </button>
+          <button class="view-btn" id="list-view-btn" aria-label="List View">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Models Grid -->
+    <div class="models-grid" id="directory-grid"></div>
+
+    <!-- Pagination -->
+    <div class="pagination" id="pagination-bar">
+      <button class="page-btn" disabled>&lt; Prev</button>
+      <button class="page-btn active">1</button>
+      <button class="page-btn" onclick="showToast('Showing page 1 of curated profiles')">2</button>
+      <button class="page-btn" onclick="showToast('Showing page 1 of curated profiles')">3</button>
+      <button class="page-btn" onclick="showToast('Showing page 1 of curated profiles')">4</button>
+      <button class="page-btn" onclick="showToast('All 12 featured profiles are displayed')">Next &gt;</button>
+    </div>
+  </div>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    initLayout('models');
+    document.getElementById('hero-lotus-top').innerHTML = BABES_ICONS.lotus;
+
+    const searchInput = document.getElementById('search-input');
+    const locationSelect = document.getElementById('location-select');
+    const categorySelect = document.getElementById('category-select');
+    const ageSelect = document.getElementById('age-select');
+    const sortSelect = document.getElementById('sort-select');
+    const gridEl = document.getElementById('directory-grid');
+    const countEl = document.getElementById('results-count');
+
+    // Read optional URL category param
+    const urlCat = new URLSearchParams(window.location.search).get('cat');
+    if (urlCat) {
+      categorySelect.value = urlCat;
+      document.querySelectorAll('#models-pills .pill-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.cat === urlCat);
+      });
+    }
+
+    function applyFilters() {
+      const q = searchInput.value.trim().toLowerCase();
+      const loc = locationSelect.value;
+      const cat = categorySelect.value;
+      const ageRange = ageSelect.value;
+      const sortBy = sortSelect.value;
+
+      let list = [...BABES_DATA.models].filter((m) => {
+        if (q && !m.name.toLowerCase().includes(q) && !m.area.toLowerCase().includes(q)) return false;
+        if (loc !== 'All' && !m.area.toLowerCase().includes(loc.toLowerCase())) return false;
+        if (cat !== 'All' && m.category !== cat && !m.tags.includes(cat)) return false;
+        if (ageRange === '21-24' && m.age > 24) return false;
+        if (ageRange === '25-26' && (m.age < 25 || m.age > 26)) return false;
+        if (ageRange === '27+' && m.age < 27) return false;
+        return true;
+      });
+
+      if (sortBy === 'age-asc') list.sort((a, b) => a.age - b.age);
+      if (sortBy === 'age-desc') list.sort((a, b) => b.age - a.age);
+      if (sortBy === 'photos') list.sort((a, b) => b.photoCount - a.photoCount);
+
+      countEl.textContent = list.length
+        ? `Showing 1 – ${list.length} of ${list.length} Girls`
+        : 'No models matched your filter criteria';
+
+      if (!list.length) {
+        gridEl.innerHTML = `
+          <div style="grid-column: 1 / -1; text-align:center; padding: 48px 20px; border:1px solid var(--border-gold); border-radius:16px; background:var(--bg-surface);">
+            <h3 class="font-display gold-text" style="font-size:1.4rem; margin-bottom:8px;">No Profiles Found</h3>
+            <p style="color:var(--text-secondary); margin-bottom:16px;">Try clearing your search or selecting a different category.</p>
+            <button class="btn-outline-gold" onclick="resetFilters()">Reset Filters</button>
+          </div>
+        `;
+        return;
+      }
+
+      const isMobile = window.innerWidth <= 768;
+      gridEl.innerHTML = list
+        .map((m) =>
+          renderModelCard(m, {
+            showAge: !isMobile,
+            mode: isMobile ? 'mobile-models' : 'directory',
+            useMobileBadge: isMobile
+          })
+        )
+        .join('');
+    }
+
+    window.resetFilters = function () {
+      searchInput.value = '';
+      locationSelect.value = 'All';
+      categorySelect.value = 'All';
+      ageSelect.value = 'All';
+      document.querySelectorAll('#models-pills .pill-btn').forEach((b) => b.classList.toggle('active', b.dataset.cat === 'All'));
+      applyFilters();
+    };
+
+    document.getElementById('apply-filters-btn').addEventListener('click', applyFilters);
+    searchInput.addEventListener('input', applyFilters);
+    locationSelect.addEventListener('change', applyFilters);
+    categorySelect.addEventListener('change', () => {
+      document.querySelectorAll('#models-pills .pill-btn').forEach((b) => b.classList.toggle('active', b.dataset.cat === categorySelect.value));
+      applyFilters();
+    });
+    ageSelect.addEventListener('change', applyFilters);
+    sortSelect.addEventListener('change', applyFilters);
+
+    document.querySelectorAll('#models-pills .pill-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#models-pills .pill-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        categorySelect.value = btn.dataset.cat;
+        applyFilters();
+      });
+    });
+
+    // Grid / List Toggle
+    const gridBtn = document.getElementById('grid-view-btn');
+    const listBtn = document.getElementById('list-view-btn');
+    gridBtn.addEventListener('click', () => {
+      gridEl.classList.remove('list-view');
+      gridBtn.classList.add('active');
+      listBtn.classList.remove('active');
+    });
+    listBtn.addEventListener('click', () => {
+      gridEl.classList.add('list-view');
+      listBtn.classList.add('active');
+      gridBtn.classList.remove('active');
+    });
+
+    applyFilters();
+  </script>
+</body>
+</html>
