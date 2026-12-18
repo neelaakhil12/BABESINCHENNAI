@@ -3321,3 +3321,45 @@ img {
     padding: 24px 18px;
   }
 }
+
+
+/* ==========================================================================
+   FACE PRIVACY BLUR — Smoothly blurs face/head region at top of portraits
+   while keeping the rest of the image crisp & clear
+   ========================================================================== */
+.hero-bg-full::after,
+.page-hero .hero-bg-layer::after,
+.model-card-media::after,
+.showcase-card-photo::after,
+.about-photo-frame::after,
+.editorial-split-media::after,
+.promo-banner-card::after,
+.promo-mini-card::after,
+.profile-modal-img-wrap::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  mask-image: linear-gradient(180deg, black 0%, black 34%, rgba(0, 0, 0, 0.72) 42%, transparent 52%, transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, black 0%, black 34%, rgba(0, 0, 0, 0.72) 42%, transparent 52%, transparent 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Keep all UI overlays, badges, text & buttons razor-sharp above the face blur */
+.hero-bg-overlay,
+.hero-bg-overlay-full,
+.promo-banner-overlay {
+  z-index: 2;
+}
+
+.hero-grid-container,
+.hero-content,
+.page-hero-content,
+.promo-banner-content,
+.promo-mini-content,
+.verified-shield-dot,
+.showcase-brand-tag {
+  z-index: 3;
+}
