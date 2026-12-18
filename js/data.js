@@ -1,318 +1,138 @@
 // ============================================================================
-// BABESINCHENAI — Centralized Models, Gallery & Exclusive Dataset
+// BABESINCHENAI — Centralized 43 Verified Chennai Profiles & Exclusive Dataset
 // ============================================================================
 
-window.BABES_DATA = {
-  brand: {
-    name: 'BABESINCHENAI',
-    tagline: "Chennai's Premium Companion Directory",
-    phone: '+91 98765 43210',
-    phoneRaw: '919876543210',
-    email: 'support@babesinchennai.com',
-    telegram: '@BabesinChennai',
-    location: 'Chennai, Tamil Nadu, India',
-    logo: 'assets/logo.jpg'
-  },
+(function () {
+  const PROFILES_SEED = [
+    ['Riya', 'Riya Sharma', 25, 'T. Nagar, Chennai', 'Featured', 'Featured', '4.9', "5'6\"", 'English, Tamil, Hindi', 'Luxury Glamour Companion in Chennai Tonight'],
+    ['Anika', 'Anika Nair', 24, 'Nungambakkam, Chennai', 'New Arrivals', 'New', '4.8', "5'7\"", 'English, Tamil, Malayalam', 'Verified Premium Model Available Now'],
+    ['Nisha', 'Nisha Reddy', 26, 'Adyar, Chennai', 'Popular', 'Popular', '4.9', "5'5\"", 'English, Tamil, Telugu', 'Independent Chennai Model for Evening Bookings'],
+    ['Pooja', 'Pooja Menon', 25, 'Anna Nagar, Chennai', 'VIP', 'Verified', '4.9', "5'8\"", 'English, Hindi, Tamil', 'VIP Elite Companion in Chennai Today'],
+    ['Kiara', 'Kiara Verma', 23, 'Velachery, Chennai', 'New Arrivals', 'New', '4.8', "5'6\"", 'English, Tamil', 'Fresh Fashion Model Available in Chennai'],
+    ['Meera', 'Meera Krishnan', 27, 'OMR, Chennai', 'VIP', 'Popular', '4.9', "5'7\"", 'English, Tamil, Malayalam', 'High-Class VIP Companion Along OMR'],
+    ['Sheetal', 'Sheetal Iyer', 24, 'Alwarpet, Chennai', 'Featured', 'Featured', '4.8', "5'6\"", 'English, Hindi, Tamil', 'Refined Glamour Model in Alwarpet'],
+    ['Divya', 'Divya Rao', 25, 'Besant Nagar, Chennai', 'Popular', 'Verified', '4.9', "5'5\"", 'English, Tamil, Telugu', 'Verified Chennai Model Available Tonight'],
+    ['Ishita', 'Ishita Kapoor', 26, 'Boat Club, Chennai', 'VIP', 'Featured', '4.9', "5'7\"", 'English, Hindi, Tamil', 'Exclusive Boat Club VIP Companion'],
+    ['Neha', 'Neha Patel', 24, 'ECR, Chennai', 'New Arrivals', 'New', '4.8', "5'5\"", 'English, Hindi', 'Charming New Arrival Available on ECR'],
+    ['Sanya', 'Sanya Gill', 25, 'Mylapore, Chennai', 'Popular', 'Popular', '4.9', "5'6\"", 'English, Tamil', 'Popular Independent Model in Mylapore'],
+    ['Priya', 'Priya Deshmukh', 27, 'Guindy, Chennai', 'Featured', 'Verified', '4.9', "5'8\"", 'English, Tamil, Telugu', 'Luxury Executive Companion in Guindy'],
+    ['Kavya', 'Kavya Subramanian', 23, 'Teynampet, Chennai', 'New Arrivals', 'New', '4.9', "5'6\"", 'English, Tamil', 'Graceful Glamour Model in Teynampet'],
+    ['Aarti', 'Aarti Malhotra', 26, 'Kilpauk, Chennai', 'VIP', 'Featured', '4.8', "5'7\"", 'English, Hindi, Tamil', 'Poised VIP Companion in Kilpauk'],
+    ['Tanya', 'Tanya Bhatia', 22, 'Porur, Chennai', 'New Arrivals', 'New', '4.8', "5'5\"", 'English, Hindi', 'Radiant New Face Available in Porur'],
+    ['Shruti', 'Shruti Sundaram', 25, 'Thiruvanmiyur, Chennai', 'Popular', 'Verified', '4.9', "5'6\"", 'English, Tamil', 'Warm & Welcoming Companion Near ECR'],
+    ['Aisha', 'Aisha Khan', 24, 'Kotturpuram, Chennai', 'VIP', 'Popular', '4.9', "5'7\"", 'English, Hindi, Urdu', 'Sophisticated Evening Companion in Kotturpuram'],
+    ['Simran', 'Simran Kaur', 25, 'Sholinganallur, Chennai', 'Featured', 'Featured', '4.8', "5'8\"", 'English, Hindi, Punjabi', 'Elite OMR Luxury Companion Tonight'],
+    ['Diya', 'Diya Venkatesh', 23, 'Adyar, Chennai', 'New Arrivals', 'New', '4.9', "5'5\"", 'English, Tamil', 'Stylish Young Model Available in Adyar'],
+    ['Roshni', 'Roshni Chawla', 26, 'Nungambakkam, Chennai', 'VIP', 'Verified', '4.9', "5'7\"", 'English, Hindi, Tamil', 'Five-Star Hotel Ready VIP Model'],
+    ['Tara', 'Tara Pillai', 24, 'T. Nagar, Chennai', 'Popular', 'Popular', '4.8', "5'6\"", 'English, Tamil, Malayalam', 'Charming Independent Model in T. Nagar'],
+    ['Mahi', 'Mahi Agarwal', 22, 'Anna Nagar, Chennai', 'New Arrivals', 'New', '4.9', "5'5\"", 'English, Hindi', 'Vibrant New Arrival in Anna Nagar'],
+    ['Zoya', 'Zoya Siddiqui', 25, 'Guindy, Chennai', 'VIP', 'Featured', '4.9', "5'7\"", 'English, Hindi, Tamil', 'Discreet Luxury Companion Near Guindy'],
+    ['Nandini', 'Nandini Raj', 27, 'Alwarpet, Chennai', 'Featured', 'Verified', '4.8', "5'6\"", 'English, Tamil, Telugu', 'Cultured Dinner & Lounge Companion'],
+    ['Palak', 'Palak Joshi', 23, 'Velachery, Chennai', 'Popular', 'Popular', '4.9', "5'5\"", 'English, Hindi', 'Verified Independent Model in Velachery'],
+    ['Aditi', 'Aditi Kulkarni', 25, 'OMR, Chennai', 'Featured', 'Featured', '4.9', "5'7\"", 'English, Hindi, Marathi', 'Poised Glamour Model Along OMR'],
+    ['Sneha', 'Sneha Gupta', 22, 'Besant Nagar, Chennai', 'New Arrivals', 'New', '4.8', "5'6\"", 'English, Hindi, Tamil', 'Fresh Beachside Companion in Besant Nagar'],
+    ['Ritika', 'Ritika Bose', 26, 'Boat Club, Chennai', 'VIP', 'Verified', '4.9', "5'7\"", 'English, Hindi, Bengali', 'High-Profile VIP Companion in Chennai'],
+    ['Vani', 'Vani Natarajan', 24, 'Mylapore, Chennai', 'Popular', 'Popular', '4.8', "5'5\"", 'English, Tamil', 'Classic South Indian Glamour Model'],
+    ['Komal', 'Komal Thakur', 25, 'Teynampet, Chennai', 'VIP', 'Featured', '4.9', "5'8\"", 'English, Hindi', 'Glamorous Lounge & Suite Companion'],
+    ['Lavanya', 'Lavanya Murthy', 26, 'ECR, Chennai', 'Featured', 'Verified', '4.9', "5'6\"", 'English, Tamil, Telugu', 'Relaxed Weekend & Coastal Companion'],
+    ['Preeti', 'Preeti Saxena', 24, 'Kilpauk, Chennai', 'New Arrivals', 'New', '4.8', "5'6\"", 'English, Hindi', 'New Verified Face in Central Chennai'],
+    ['Kriti', 'Kriti Sen', 23, 'Nungambakkam, Chennai', 'Popular', 'Popular', '4.9', "5'7\"", 'English, Hindi, Tamil', 'Most Requested Companion Tonight'],
+    ['Bhavna', 'Bhavna Shetty', 27, 'Guindy, Chennai', 'VIP', 'Verified', '4.9', "5'7\"", 'English, Kannada, Tamil', 'Executive Hotel Companion in Guindy'],
+    ['Trisha', 'Trisha Roy', 24, 'Adyar, Chennai', 'Featured', 'Featured', '4.8', "5'6\"", 'English, Bengali, Hindi', 'Articulate & Elegant Chennai Model'],
+    ['Sonal', 'Sonal Mehta', 25, 'T. Nagar, Chennai', 'Popular', 'Verified', '4.9', "5'5\"", 'English, Hindi, Gujarati', 'Verified Independent Companion Tonight'],
+    ['Hema', 'Hema Prakash', 26, 'Thiruvanmiyur, Chennai', 'VIP', 'Popular', '4.8', "5'6\"", 'English, Tamil', 'Refined South Chennai VIP Profile'],
+    ['Rhea', 'Rhea Dsouza', 23, 'Alwarpet, Chennai', 'New Arrivals', 'New', '4.9', "5'7\"", 'English, Hindi', 'Chic Contemporary Model in Alwarpet'],
+    ['Juhi', 'Juhi Khanna', 25, 'Anna Nagar, Chennai', 'Featured', 'Featured', '4.9', "5'6\"", 'English, Hindi, Punjabi', 'Warm & Sophisticated Evening Model'],
+    ['Maya', 'Maya Raghavan', 24, 'Kotturpuram, Chennai', 'Popular', 'Verified', '4.8', "5'5\"", 'English, Tamil, Malayalam', 'Graceful Companion in Kotturpuram'],
+    ['Ira', 'Ira Deshpande', 22, 'Sholinganallur, Chennai', 'New Arrivals', 'New', '4.9', "5'6\"", 'English, Hindi', 'Fresh Verified Model on OMR'],
+    ['Nidhi', 'Nidhi Varma', 26, 'Porur, Chennai', 'VIP', 'Featured', '4.9', "5'7\"", 'English, Hindi, Tamil', 'Premium Discreet Companion in Porur'],
+    ['Sana', 'Sana Mirza', 25, 'Nungambakkam, Chennai', 'VIP', 'Verified', '4.9', "5'8\"", 'English, Hindi, Tamil', 'Signature Luxury Model Available Tonight']
+  ];
 
-  heroSlides: [
-    {
-      kicker: 'WELCOME TO',
-      title: 'BABESINCHENAI',
-      subtitle: "Chennai's Premium Companion Directory",
-      ctaText: 'Explore Girls →',
-      ctaHref: 'models.html',
-      image: 'assets/images/model-pooja.jpg'
-    },
-    {
-      kicker: "CHENNAI'S PREMIUM",
-      title: 'Glamour Models',
-      subtitle: 'Explore Stunning Profiles & Exclusive Content',
-      ctaText: 'Explore Now →',
-      ctaHref: 'models.html',
-      image: 'assets/images/model-meera.jpg'
-    },
-    {
-      kicker: 'MEMBERS ONLY',
-      title: 'Exclusive Collections',
-      subtitle: 'Handpicked, Verified & Glamorous Independent Models in Chennai',
-      ctaText: 'Unlock Exclusive →',
-      ctaHref: 'exclusive.html',
-      image: 'assets/images/model-meera.jpg'
-    }
-  ],
+  const BIO_TEMPLATES = [
+    (fullName, area) => `${fullName} is a poised, verified independent model in ${area} known for warm conversation, refined style, and complete discretion.`,
+    (fullName, area) => `Based in ${area}, ${fullName} brings effortless elegance, punctual professionalism, and a welcoming charm to every luxury evening.`,
+    (fullName, area) => `A curated favourite around ${area}, ${fullName} combines modern glamour with cultured hospitality for dinners, lounges, and private suites.`,
+    (fullName, area) => `${fullName} is an articulate, handpicked companion in ${area} offering a relaxed, respectful, and strictly confidential experience.`
+  ];
 
-  models: [
-    {
-      id: 'riya',
-      name: 'Riya',
-      fullName: 'Riya Sharma',
-      tagline: 'Luxury Glamour Companion in Chennai Tonight',
-      rating: '4.9',
+  const models = PROFILES_SEED.map((row, idx) => {
+    const [name, fullName, age, area, category, mobileBadge, rating, height, languages, tagline] = row;
+    const num = String(idx + 1).padStart(2, '0');
+    const photoCount = 18 + ((idx * 5) % 21);
+    const tags = Array.from(new Set([category, 'Verified', 'Chennai Models', idx % 3 === 0 ? 'Popular' : category]));
+    return {
+      id: `${name.toLowerCase()}-${idx + 1}`,
+      name,
+      fullName,
+      tagline,
+      rating,
       nationality: 'Indian',
-      age: 25,
+      age,
       location: 'Chennai',
-      area: 'T. Nagar, Chennai',
-      category: 'Featured',
+      area,
+      category,
       badge: 'Verified',
-      mobileBadge: 'Featured',
+      mobileBadge,
       available: true,
-      photoCount: 24,
-      image: 'assets/images/model-riya.jpg',
-      height: "5'6\"",
-      languages: 'English, Tamil, Hindi',
-      bio: 'Graceful and poised Chennai-based glamour model known for refined elegance, warm conversation, and high-fashion editorial aesthetics.',
-      tags: ['Featured', 'Verified', 'Popular', 'Chennai Models']
-    },
-    {
-      id: 'anika',
-      name: 'Anika',
-      fullName: 'Anika Nair',
-      tagline: 'Verified Premium Model Available Now',
-      rating: '4.8',
-      nationality: 'Indian',
-      age: 24,
-      location: 'Chennai',
-      area: 'Nungambakkam, Chennai',
-      category: 'New Arrivals',
-      badge: 'Verified',
-      mobileBadge: 'New',
-      available: true,
-      photoCount: 28,
-      image: 'assets/images/model-anika.jpg',
-      height: "5'7\"",
-      languages: 'English, Tamil',
-      bio: 'Charismatic independent model from Nungambakkam with a contemporary luxury look and an effortless, welcoming presence.',
-      tags: ['New Arrivals', 'Verified', 'Chennai Models']
-    },
-    {
-      id: 'nisha',
-      name: 'Nisha',
-      fullName: 'Nisha Reddy',
-      tagline: 'Independent Chennai Model for Evening Bookings',
-      rating: '4.9',
-      nationality: 'Indian',
-      age: 26,
-      location: 'Chennai',
-      area: 'Adyar, Chennai',
-      category: 'Popular',
-      badge: 'Verified',
-      mobileBadge: 'Popular',
-      available: true,
-      photoCount: 21,
-      image: 'assets/images/model-nisha.jpg',
-      height: "5'5\"",
-      languages: 'English, Tamil, Telugu',
-      bio: 'Radiant editorial model in Adyar admired for her timeless style, vibrant charm, and curated evening-wear portfolio.',
-      tags: ['Popular', 'Verified', 'Chennai Models']
-    },
-    {
-      id: 'pooja',
-      name: 'Pooja',
-      fullName: 'Pooja Menon',
-      tagline: 'VIP Elite Companion in Chennai Today',
-      rating: '4.9',
-      nationality: 'Indian',
-      age: 25,
-      location: 'Chennai',
-      area: 'Anna Nagar, Chennai',
-      category: 'VIP',
-      badge: 'Verified',
-      mobileBadge: 'Verified',
-      available: true,
-      photoCount: 26,
-      image: 'assets/images/model-pooja.jpg',
-      height: "5'8\"",
-      languages: 'English, Hindi, Tamil',
-      bio: 'Sophisticated VIP profile featuring bespoke studio photography, polished poise, and a discreet, luxury-first experience.',
-      tags: ['VIP', 'Verified', 'Featured', 'Chennai Models']
-    },
-    {
-      id: 'kiara',
-      name: 'Kiara',
-      fullName: 'Kiara Verma',
-      tagline: 'Fresh Fashion Model Available in Chennai',
-      rating: '4.8',
-      nationality: 'Indian',
-      age: 23,
-      location: 'Chennai',
-      area: 'Velachery, Chennai',
-      category: 'New Arrivals',
-      badge: 'Verified',
-      mobileBadge: 'New',
-      available: true,
-      photoCount: 32,
-      image: 'assets/images/model-sheetal.jpg',
-      height: "5'6\"",
-      languages: 'English, Tamil',
-      bio: 'Fresh face on the Chennai fashion scene with bold editorial styling and an extensive 32-photo luxury portfolio.',
-      tags: ['New Arrivals', 'Verified', 'Popular']
-    },
-    {
-      id: 'meera',
-      name: 'Meera',
-      fullName: 'Meera Krishnan',
-      tagline: 'High-Class VIP Companion Along OMR',
-      rating: '4.9',
-      nationality: 'Indian',
-      age: 27,
-      location: 'Chennai',
-      area: 'OMR, Chennai',
-      category: 'VIP',
-      badge: 'Verified',
-      mobileBadge: 'Popular',
-      available: true,
-      photoCount: 27,
-      image: 'assets/images/model-meera.jpg',
-      height: "5'7\"",
-      languages: 'English, Tamil, Malayalam',
-      bio: 'Accomplished luxury companion & glamour model based along OMR, offering cultured elegance and complete discretion.',
-      tags: ['VIP', 'Popular', 'Verified', 'Chennai Models']
-    },
-    {
-      id: 'sheetal',
-      name: 'Sheetal',
-      fullName: 'Sheetal Iyer',
-      tagline: 'Refined Glamour Model in Alwarpet',
-      rating: '4.8',
-      nationality: 'Indian',
-      age: 24,
-      location: 'Chennai',
-      area: 'Alwarpet, Chennai',
-      category: 'Featured',
-      badge: 'Verified',
-      mobileBadge: 'Featured',
-      available: true,
-      photoCount: 24,
-      image: 'assets/images/model-sheetal.jpg',
-      height: "5'6\"",
-      languages: 'English, Hindi',
-      bio: 'Soft-spoken and stylish Alwarpet model known for classic champagne-tone studio shoots and refined hospitality.',
-      tags: ['Featured', 'Verified', 'Chennai Models']
-    },
-    {
-      id: 'divya',
-      name: 'Divya',
-      fullName: 'Divya Rao',
-      tagline: 'Verified Chennai Model Available Tonight',
-      rating: '4.9',
-      nationality: 'Indian',
-      age: 25,
-      location: 'Chennai',
-      area: 'Besant Nagar, Chennai',
-      category: 'Popular',
-      badge: 'Verified',
-      mobileBadge: 'Verified',
-      available: true,
-      photoCount: 29,
-      image: 'assets/images/model-riya.jpg',
-      height: "5'5\"",
-      languages: 'English, Tamil',
-      bio: 'Glamorous Besant Nagar model celebrated for her warm smile, photogenic presence, and verified premium gallery.',
-      tags: ['Popular', 'Verified', 'Chennai Models']
-    },
-    {
-      id: 'ishita',
-      name: 'Ishita',
-      fullName: 'Ishita Kapoor',
-      tagline: 'Exclusive Boat Club VIP Companion',
-      rating: '4.9',
-      nationality: 'Indian',
-      age: 26,
-      location: 'Chennai',
-      area: 'Boat Club, Chennai',
-      category: 'VIP',
-      badge: 'Verified',
-      mobileBadge: 'Featured',
-      available: true,
-      photoCount: 30,
-      image: 'assets/images/model-anika.jpg',
-      height: "5'7\"",
-      languages: 'English, Hindi, Tamil',
-      bio: 'Exclusive Boat Club model bringing red-carpet glamour and effortless charm to every curated engagement.',
-      tags: ['VIP', 'Verified', 'Chennai Models']
-    },
-    {
-      id: 'neha',
-      name: 'Neha',
-      fullName: 'Neha Patel',
-      tagline: 'Charming New Arrival Available on ECR',
-      rating: '4.8',
-      nationality: 'Indian',
-      age: 24,
-      location: 'Chennai',
-      area: 'ECR, Chennai',
-      category: 'New Arrivals',
-      badge: 'Verified',
-      mobileBadge: 'New',
-      available: true,
-      photoCount: 22,
-      image: 'assets/images/model-nisha.jpg',
-      height: "5'5\"",
-      languages: 'English, Hindi',
-      bio: 'Vibrant ECR newcomer with a sunlit coastal charm and a sleek portfolio of contemporary evening couture.',
-      tags: ['New Arrivals', 'Verified']
-    },
-    {
-      id: 'sanya',
-      name: 'Sanya',
-      fullName: 'Sanya Gill',
-      tagline: 'Popular Independent Model in Mylapore',
-      rating: '4.9',
-      nationality: 'Indian',
-      age: 25,
-      location: 'Chennai',
-      area: 'Mylapore, Chennai',
-      category: 'Popular',
-      badge: 'Verified',
-      mobileBadge: 'Popular',
-      available: true,
-      photoCount: 25,
-      image: 'assets/images/model-pooja.jpg',
-      height: "5'6\"",
-      languages: 'English, Tamil',
-      bio: 'Classic South Indian beauty with a modern luxury edge, featured among our most-viewed Chennai profiles.',
-      tags: ['Popular', 'Verified', 'Chennai Models']
-    },
-    {
-      id: 'priya',
-      name: 'Priya',
-      fullName: 'Priya Deshmukh',
-      tagline: 'Luxury Executive Companion in Guindy',
-      rating: '4.9',
-      nationality: 'Indian',
-      age: 27,
-      location: 'Chennai',
-      area: 'Guindy, Chennai',
-      category: 'Featured',
-      badge: 'Verified',
-      mobileBadge: 'Verified',
-      available: true,
-      photoCount: 31,
-      image: 'assets/images/model-riya.jpg',
-      height: "5'8\"",
-      languages: 'English, Tamil, Telugu',
-      bio: 'Distinguished luxury model in Guindy combining executive poise, warmth, and an updated high-definition portfolio.',
-      tags: ['Featured', 'Verified', 'Chennai Models']
-    }
-  ],
+      photoCount,
+      image: `assets/models/profile-${num}.png`,
+      height,
+      languages,
+      bio: BIO_TEMPLATES[idx % BIO_TEMPLATES.length](fullName, area),
+      tags
+    };
+  });
 
-  galleryCollections: [
-    { id: 'photoset', title: 'Photoset', count: 24, category: 'Photosets', image: 'assets/images/model-anika.jpg' },
-    { id: 'evening', title: 'Silk & Satin', count: 32, category: 'Silk & Satin', image: 'assets/images/model-pooja.jpg' },
-    { id: 'bold', title: 'Bold Looks', count: 28, category: 'Bold Looks', image: 'assets/images/model-meera.jpg' },
-    { id: 'studio', title: 'Studio Shoot', count: 36, category: 'Studio', image: 'assets/images/model-meera.jpg' },
-    { id: 'glamour', title: 'Glamour', count: 30, category: 'Photosets', image: 'assets/images/model-meera.jpg' },
-    { id: 'exclusive', title: 'Exclusive', count: 40, category: 'Bold Looks', image: 'assets/images/model-pooja.jpg' }
-  ],
+  const exclusiveCats = ['Hot Shoots', 'Bold Looks', 'Silk & Satin', 'Studio'];
+  const exclusiveItems = models.slice(0, 12).map((m, idx) => ({
+    id: `ex-${idx + 1}`,
+    title: `${m.name} — Exclusive Set`,
+    category: exclusiveCats[idx % exclusiveCats.length],
+    photos: m.photoCount + 8,
+    image: m.image
+  }));
 
-  exclusiveItems: [
-    { id: 'ex-1', title: 'Riya — Velvet Suite', category: 'Hot Shoots', photos: 28, image: 'assets/images/model-meera.jpg' },
-    { id: 'ex-2', title: 'Anika — Midnight Silk', category: 'Bold Looks', photos: 34, image: 'assets/images/model-anika.jpg' },
-    { id: 'ex-3', title: 'Nisha — Rose Gold', category: 'Silk & Satin', photos: 26, image: 'assets/images/model-pooja.jpg' },
-    { id: 'ex-4', title: 'Sheetal — Ivory Glow', category: 'Studio', photos: 30, image: 'assets/images/model-meera.jpg' },
-    { id: 'ex-5', title: 'Pooja — Noir Elegance', category: 'Hot Shoots', photos: 38, image: 'assets/images/model-pooja.jpg' },
-    { id: 'ex-6', title: 'Divya — Crimson Aura', category: 'Bold Looks', photos: 32, image: 'assets/images/model-pooja.jpg' },
-    { id: 'ex-7', title: 'Kiara — Amber Suite', category: 'Silk & Satin', photos: 29, image: 'assets/images/model-anika.jpg' },
-    { id: 'ex-8', title: 'Meera — Golden Hour', category: 'Studio', photos: 35, image: 'assets/images/model-meera.jpg' }
-  ]
-};
+  window.BABES_DATA = {
+    brand: {
+      name: 'BABESINCHENAI',
+      tagline: "Chennai's Premium Companion Directory",
+      phone: '+91 98765 43210',
+      phoneRaw: '919876543210',
+      email: 'support@babesinchennai.com',
+      telegram: '@BabesinChennai',
+      location: 'Chennai, Tamil Nadu, India',
+      logo: 'assets/logo.jpg'
+    },
+
+    heroSlides: [
+      {
+        kicker: "CHENNAI'S PREMIUM DIRECTORY • VERIFIED PROFILES",
+        title: 'BABESINCHENAI',
+        subtitle: 'Verified Chennai models, discreet booking, genuine profiles.',
+        ctaText: 'Explore Models →',
+        ctaHref: 'models.html',
+        image: 'assets/models/profile-01.png'
+      },
+      {
+        kicker: 'HANDPICKED • 100% DISCREET',
+        title: 'Glamour Models',
+        subtitle: 'Explore 40+ Verified Profiles & Private Concierge Bookings',
+        ctaText: 'Browse All Models →',
+        ctaHref: 'models.html',
+        image: 'assets/models/profile-02.png'
+      },
+      {
+        kicker: 'MEMBERS ONLY',
+        title: 'Exclusive Collections',
+        subtitle: 'Handpicked, Verified & Glamorous Independent Models in Chennai',
+        ctaText: 'Unlock Exclusive →',
+        ctaHref: 'exclusive.html',
+        image: 'assets/models/profile-03.png'
+      }
+    ],
+
+    models,
+    exclusiveItems
+  };
+})();

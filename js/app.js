@@ -329,9 +329,9 @@
           ${
             isPortfolio
               ? `<div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:8px;">
-                  <img src="assets/images/model-pooja.jpg" alt="Gallery 1" style="border-radius:8px; height:76px; width:100%; object-fit:cover; border:1px solid var(--border-gold);" />
-                  <img src="assets/images/model-anika.jpg" alt="Gallery 2" style="border-radius:8px; height:76px; width:100%; object-fit:cover; border:1px solid var(--border-gold);" />
-                  <img src="assets/images/model-meera.jpg" alt="Gallery 3" style="border-radius:8px; height:76px; width:100%; object-fit:cover; border:1px solid var(--border-gold);" />
+                  <img src="assets/models/profile-01.png" alt="Gallery 1" style="border-radius:8px; height:76px; width:100%; object-fit:cover; border:1px solid var(--border-gold);" />
+                  <img src="assets/models/profile-02.png" alt="Gallery 2" style="border-radius:8px; height:76px; width:100%; object-fit:cover; border:1px solid var(--border-gold);" />
+                  <img src="assets/models/profile-03.png" alt="Gallery 3" style="border-radius:8px; height:76px; width:100%; object-fit:cover; border:1px solid var(--border-gold);" />
                  </div>`
               : ''
           }

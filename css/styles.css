@@ -3363,3 +3363,24 @@ img {
 .showcase-brand-tag {
   z-index: 3;
 }
+
+
+/* ==========================================================================
+   HOME HERO SOFTLY BLURRED LOOPING VIDEO BACKGROUND
+   ========================================================================== */
+.hero-bg-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  filter: blur(5px) brightness(0.76) saturate(1.08);
+  transform: scale(1.06);
+  pointer-events: none;
+}
+
+/* Prevent double-blur overlay on the video hero since video already has a smooth full-frame light blur */
+.hero-video-layer::after {
+  display: none;
+}

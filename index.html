@@ -10,10 +10,12 @@
 <body>
   <div id="site-header-mount"></div>
 
-  <!-- Full-Bleed Luxury Hero Section -->
+  <!-- Full-Bleed Luxury Hero Section with Softly Blurred Video Background -->
   <section class="hero-home hero-fullscreen">
-    <div class="hero-bg-layer hero-bg-full">
-      <img id="hero-slide-img" src="assets/images/model-pooja.jpg" alt="BABESINCHENAI Featured Model" class="hero-bg-img hero-bg-img-full" />
+    <div class="hero-bg-layer hero-bg-full hero-video-layer">
+      <video class="hero-bg-video" autoplay muted loop playsinline preload="auto" poster="assets/models/profile-01.png">
+        <source src="assets/hero-bg.mp4" type="video/mp4" />
+      </video>
       <div class="hero-bg-overlay hero-bg-overlay-full"></div>
     </div>
 
@@ -155,7 +157,7 @@
       <!-- Who We Are 2-Col -->
       <div class="about-intro-grid">
         <div class="about-photo-frame">
-          <img src="assets/images/model-meera.jpg" alt="BABESINCHENAI — Chennai's Curated Model Directory" />
+          <img src="assets/models/profile-07.png" alt="BABESINCHENAI — Chennai's Curated Model Directory" />
         </div>
         <div>
           <span class="section-kicker">WHO WE ARE</span>
@@ -430,7 +432,7 @@
         </div>
 
         <div class="editorial-split-media">
-          <img src="assets/images/model-nisha.jpg" alt="BABESINCHENAI Luxury Evening Companionship" loading="lazy" />
+          <img src="assets/models/profile-14.png" alt="BABESINCHENAI Luxury Evening Companionship" loading="lazy" />
         </div>
       </div>
 
@@ -553,7 +555,7 @@
 
       <!-- Exclusive Photoshoots Promo Banner & Duo Cards -->
       <div class="promo-banner-card">
-        <img src="assets/images/model-meera.jpg" alt="Exclusive Photoshoots" />
+        <img src="assets/models/profile-19.png" alt="Exclusive Photoshoots" />
         <div class="promo-banner-overlay"></div>
         <div class="promo-banner-content">
           <h3 class="font-display gold-text" style="font-size: clamp(1.5rem, 2.8vw, 2.1rem); line-height: 1.15; margin-bottom: 8px;">
@@ -568,14 +570,14 @@
 
       <div class="promo-duo-grid">
         <a href="exclusive.html" class="promo-mini-card">
-          <img src="assets/images/model-anika.jpg" alt="Exclusive Collections" />
+          <img src="assets/models/profile-25.png" alt="Exclusive Collections" />
           <div class="promo-mini-content">
             <h4 class="font-display gold-text" style="font-size: 1.2rem; margin-bottom: 4px;">Exclusive Sets</h4>
             <p style="font-size: 0.8rem; color: var(--text-secondary);">Members-Only Collections →</p>
           </div>
         </a>
         <a href="models.html?cat=New%20Arrivals" class="promo-mini-card">
-          <img src="assets/images/model-pooja.jpg" alt="New Faces" />
+          <img src="assets/models/profile-31.png" alt="New Faces" />
           <div class="promo-mini-content">
             <h4 class="font-display gold-text" style="font-size: 1.2rem; margin-bottom: 4px;">New Faces</h4>
             <p style="font-size: 0.8rem; color: var(--text-secondary);">Latest Additions →</p>
@@ -774,7 +776,6 @@
       const cta = document.getElementById('hero-cta');
       cta.textContent = s.ctaText;
       cta.href = s.ctaHref;
-      document.getElementById('hero-slide-img').src = s.image;
 
       dotsWrap.innerHTML = slides
         .map(
