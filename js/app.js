@@ -73,33 +73,17 @@
   }
   window.showToast = showToast;
 
-  // Render Model Card
+  // Render Model Card (shared across Home, Models, and Profile Similar Models)
   window.renderModelCard = function (model, options = {}) {
     const favs = getFavorites();
     const isFav = favs.includes(model.id);
-    const showAge = options.showAge || false;
-    const mode = options.mode || 'directory'; // 'directory' | 'gallery' | 'mobile-models'
+    const mode = options.mode || 'directory';
     const badgeLabel = options.useMobileBadge ? model.mobileBadge : model.badge;
     const badgeIcon = badgeLabel === 'Verified' ? ICONS.check : ICONS.star;
-
-    let metaHtml = '';
-    let ctaText = 'View Profile →';
     const profileUrl = `profile.html?id=${encodeURIComponent(model.id)}`;
-
-    if (mode === 'gallery') {
-      metaHtml = `<span class="meta-photos">${ICONS.gallery} ${model.photoCount} Photos</span>`;
-      ctaText = 'View Portfolio →';
-    } else if (mode === 'mobile-models') {
-      metaHtml = `
-        <span class="meta-loc">${ICONS.pin} ${model.location}</span>
-        <span class="meta-photos">${ICONS.gallery} ${model.photoCount} Photos</span>
-      `;
-    } else {
-      metaHtml = `
-        <span class="meta-loc">${ICONS.pin} ${model.location}</span>
-        <span class="meta-status"><span class="status-dot"></span> Available</span>
-      `;
-    }
+    const phoneRaw = DATA.brand.phoneRaw;
+    const displayName = model.fullName || model.name;
+    const waText = encodeURIComponent(`Hi BABESINCHENAI, I would like to check availability for ${displayName} (${model.area}).`);
 
     return `
       <article class="model-card">
@@ -112,10 +96,27 @@
           </button>
         </div>
         <div class="model-card-overlay-body">
-          <h3 class="model-card-name"><a href="${profileUrl}">${model.name}${showAge ? ` <span>(${model.age})</span>` : ''}</a></h3>
+          <h3 class="model-card-name">
+            <a href="${profileUrl}">${model.name} <span>/ ${model.age}</span></a>
+          </h3>
           <p class="model-card-bio">${model.bio}</p>
-          <div class="model-card-meta">${metaHtml}</div>
-          <a href="${profileUrl}" class="btn-gold">${ctaText}</a>
+          <div class="model-card-meta">
+            <span class="meta-loc">${ICONS.pin} ${model.location}</span>
+            <span class="meta-nat">${model.nationality || 'Indian'}</span>
+          </div>
+          <div class="card-actions-wrap">
+            <a href="${profileUrl}" class="btn-gold card-view-btn">View Profile →</a>
+            <div class="card-contact-row">
+              <a href="tel:+${phoneRaw}" class="card-contact-btn card-call-btn" aria-label="Call ${model.name}" onclick="event.stopPropagation()">
+                ${ICONS.phone}
+                <span class="card-btn-label">Call Now</span>
+              </a>
+              <a href="https://wa.me/${phoneRaw}?text=${waText}" target="_blank" rel="noopener" class="card-contact-btn card-wa-btn" aria-label="WhatsApp ${model.name}" onclick="event.stopPropagation()">
+                ${ICONS.whatsapp}
+                <span class="card-btn-label">WhatsApp</span>
+              </a>
+            </div>
+          </div>
         </div>
       </article>
     `;
