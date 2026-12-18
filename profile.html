@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Model Profile — BABESINCHENAI</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="profile-detail-page">
+  <div id="site-header-mount"></div>
+
+  <main class="section-block profile-page-main">
+    <div class="container">
+      <!-- Top Back & Action Bar -->
+      <div class="profile-top-bar">
+        <a href="models.html" class="profile-back-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+          <span>Back to All Models</span>
+        </a>
+        <div class="profile-top-actions">
+          <button class="btn-outline-gold profile-mini-btn" id="profile-fav-btn" aria-label="Save to favorites">
+            <span id="profile-fav-icon"></span>
+            <span id="profile-fav-label">Favorite</span>
+          </button>
+          <button class="btn-outline-gold profile-mini-btn" id="profile-share-btn" aria-label="Share profile">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+            <span>Share</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Dynamic Profile Container -->
+      <div id="profile-hero-root"></div>
+
+      <!-- Services & Indicative Rates Strip -->
+      <div class="profile-info-panels" id="profile-extra-panels"></div>
+
+      <!-- Similar Verified Models -->
+      <section style="margin-top: 56px;">
+        <div class="section-heading-wrap">
+          <span class="section-heading-line"></span>
+          <h2 class="section-heading gold-text">More Verified Models in Chennai</h2>
+          <span class="section-heading-line right"></span>
+        </div>
+        <div class="models-grid" id="similar-models-grid"></div>
+      </section>
+    </div>
+  </main>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    initLayout('models');
+
+    const params = new URLSearchParams(window.location.search);
+    const requestedId = params.get('id');
+    const model = BABES_DATA.models.find((m) => m.id === requestedId) || BABES_DATA.models[0];
+    const displayName = model.fullName || model.name;
+    const phoneRaw = BABES_DATA.brand.phoneRaw;
+    const waText = encodeURIComponent(`Hi BABESINCHENAI, I would like to book or check live availability for ${displayName} (${model.area}).`);
+
+    document.title = `${displayName} — BABESINCHENAI`;
+
+    // Favorite Button Setup
+    const favBtn = document.getElementById('profile-fav-btn');
+    const favIcon = document.getElementById('profile-fav-icon');
+    const favLabel = document.getElementById('profile-fav-label');
+    favIcon.innerHTML = BABES_ICONS.heart;
+
+    function syncFavUI() {
+      const active = getFavorites().includes(model.id);
+      favBtn.classList.toggle('is-fav', active);
+      favLabel.textContent = active ? 'Saved' : 'Favorite';
+    }
+    syncFavUI();
+    favBtn.addEventListener('click', () => {
+      toggleFavorite(model.id);
+      syncFavUI();
+    });
+
+    // Share Button
+    document.getElementById('profile-share-btn').addEventListener('click', () => {
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(window.location.href).then(() => showToast('Profile link copied to clipboard!'));
+      } else {
+        showToast('Copy the browser URL to share this profile');
+      }
+    });
+
+    // Render Main Profile Hero Section
+    document.getElementById('profile-hero-root').innerHTML = `
+      <div class="profile-detail-grid">
+        <div class="profile-page-photo">
+          <img src="${model.image}" alt="${displayName} — ${model.area}" />
+          <span class="card-badge">${BABES_ICONS.check} Verified Profile</span>
+          <span class="showcase-brand-tag">BABESINCHENAI</span>
+        </div>
+
+        <div class="profile-detail-card">
+          <div class="profile-badges-row">
+            <span class="showcase-rating-pill">★ ${model.rating || '4.9'} Rated</span>
+            <span class="profile-cat-pill">${model.category}</span>
+            <span class="meta-status"><span class="status-dot"></span> Available Tonight</span>
+          </div>
+
+          <h1 class="font-display gold-text profile-page-name">${displayName}, ${model.age}</h1>
+          <p class="profile-page-tagline">${model.tagline || 'Verified Premium Companion in Chennai'}</p>
+
+          <p class="profile-page-loc">
+            ${BABES_ICONS.pin} ${model.area} &nbsp;•&nbsp; Incall &amp; Outcall Available
+          </p>
+
+          <div class="about-heading-line" style="margin: 14px 0 18px;"></div>
+
+          <p class="profile-page-bio">${model.bio}</p>
+
+          <div class="profile-specs-grid">
+            <div class="spec-box"><small>Age</small><strong>${model.age} Years</strong></div>
+            <div class="spec-box"><small>Height</small><strong>${model.height}</strong></div>
+            <div class="spec-box"><small>Nationality</small><strong>${model.nationality || 'Indian'}</strong></div>
+            <div class="spec-box"><small>Category</small><strong>${model.category}</strong></div>
+            <div class="spec-box"><small>Languages</small><strong>${model.languages}</strong></div>
+            <div class="spec-box"><small>Portfolio</small><strong>${model.photoCount} HD Photos</strong></div>
+          </div>
+
+          <div class="profile-cta-stack">
+            <a href="https://wa.me/${phoneRaw}?text=${waText}" target="_blank" rel="noopener" class="showcase-btn-wa profile-cta-lg">
+              ${BABES_ICONS.whatsapp} Book ${model.name} on WhatsApp
+            </a>
+            <a href="tel:+${phoneRaw}" class="showcase-btn-call profile-cta-lg">
+              ${BABES_ICONS.phone} Call Now (${BABES_DATA.brand.phone})
+            </a>
+          </div>
+
+          <div class="profile-trust-pills">
+            <span>✓ 100% Genuine Photos</span>
+            <span>✓ Strictly Confidential</span>
+            <span>✓ 24/7 Chennai Concierge</span>
+          </div>
+        </div>
+      </div>
+    `;
+
+    // Render Extra Info Panels (Rates & Booking Highlights)
+    document.getElementById('profile-extra-panels').innerHTML = `
+      <div class="profile-info-box">
+        <h3 class="font-display gold-text">Indicative Session Rates</h3>
+        <div class="rate-rows-stack" style="margin-top: 14px;">
+          <div class="rate-row-item">
+            <div class="rate-row-left"><span class="rupee-badge">₹</span><strong>1 Session (Incall)</strong></div>
+            <span class="rate-price-val gold-text">₹10,000 – ₹15,000</span>
+          </div>
+          <div class="rate-row-item">
+            <div class="rate-row-left"><span class="rupee-badge">₹</span><strong>2 Sessions</strong></div>
+            <span class="rate-price-val gold-text">₹20,000 – ₹30,000</span>
+          </div>
+          <div class="rate-row-item">
+            <div class="rate-row-left"><span class="rupee-badge">₹</span><strong>Full Evening</strong></div>
+            <span class="rate-price-val gold-text">₹35,000 – ₹50,000</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="profile-info-box">
+        <h3 class="font-display gold-text">Availability &amp; Etiquette</h3>
+        <ul class="pricing-checklist" style="margin-top: 14px;">
+          <li><span class="check-circle">✓</span><span>Available for private suite visits (Incall) and five-star hotel / residence visits (Outcall) around ${model.area}.</span></li>
+          <li><span class="check-circle">✓</span><span>Instant availability confirmation via WhatsApp within 10–15 minutes.</span></li>
+          <li><span class="check-circle">✓</span><span>Transparent rates confirmed upfront with zero hidden surprises.</span></li>
+          <li><span class="check-circle">✓</span><span>100% private and respectful booking experience guaranteed.</span></li>
+        </ul>
+      </div>
+    `;
+
+    // Render 4 Similar Models
+    const others = BABES_DATA.models.filter((m) => m.id !== model.id).slice(0, 4);
+    document.getElementById('similar-models-grid').innerHTML = others
+      .map((m) => renderModelCard(m, { showAge: false, mode: 'mobile-models', useMobileBadge: true }))
+      .join('');
+  </script>
+</body>
+</html>

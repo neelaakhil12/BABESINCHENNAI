@@ -84,12 +84,11 @@
 
     let metaHtml = '';
     let ctaText = 'View Profile →';
-    let onClickFn = `openProfileModal('${model.id}')`;
+    const profileUrl = `profile.html?id=${encodeURIComponent(model.id)}`;
 
     if (mode === 'gallery') {
       metaHtml = `<span class="meta-photos">${ICONS.gallery} ${model.photoCount} Photos</span>`;
       ctaText = 'View Portfolio →';
-      onClickFn = `openProfileModal('${model.id}', true)`;
     } else if (mode === 'mobile-models') {
       metaHtml = `
         <span class="meta-loc">${ICONS.pin} ${model.location}</span>
@@ -104,7 +103,7 @@
 
     return `
       <article class="model-card">
-        <div class="model-card-media">
+        <div class="model-card-media" style="cursor:pointer;" onclick="window.location.href='${profileUrl}'">
           <img src="${model.image}" alt="${model.name} — ${model.location}" loading="lazy" />
           <div class="model-card-gradient"></div>
           ${mode !== 'gallery' ? `<span class="card-badge">${badgeIcon} ${badgeLabel}</span>` : ''}
@@ -113,10 +112,10 @@
           </button>
         </div>
         <div class="model-card-overlay-body">
-          <h3 class="model-card-name">${model.name}${showAge ? ` <span>(${model.age})</span>` : ''}</h3>
+          <h3 class="model-card-name"><a href="${profileUrl}">${model.name}${showAge ? ` <span>(${model.age})</span>` : ''}</a></h3>
           <p class="model-card-bio">${model.bio}</p>
           <div class="model-card-meta">${metaHtml}</div>
-          <button class="btn-gold" onclick="${onClickFn}">${ctaText}</button>
+          <a href="${profileUrl}" class="btn-gold">${ctaText}</a>
         </div>
       </article>
     `;
@@ -300,49 +299,8 @@
     document.getElementById('global-modal-backdrop')?.classList.remove('open');
   };
 
-  window.openProfileModal = function (modelId, isPortfolio = false) {
-    const model = DATA.models.find((m) => m.id === modelId);
-    if (!model) return;
-    const content = document.getElementById('global-modal-content');
-    const backdrop = document.getElementById('global-modal-backdrop');
-
-    content.innerHTML = `
-      <div class="profile-modal-grid">
-        <div class="profile-modal-img-wrap">
-          <img src="${model.image}" alt="${model.name}" class="profile-modal-img" />
-        </div>
-        <div class="profile-modal-body">
-          <div>
-            <span class="card-badge" style="position:static; margin-bottom:10px;">${ICONS.check} Verified Profile</span>
-            <h2 class="font-display gold-text" style="font-size: 1.9rem;">${model.name}, ${model.age}</h2>
-            <p style="font-size:0.86rem; color: var(--text-secondary); display:flex; align-items:center; gap:6px; margin-top:4px;">
-              ${ICONS.pin} ${model.area} &nbsp;•&nbsp; <span style="color:var(--green-available);">● Available Now</span>
-            </p>
-          </div>
-          <p style="font-size: 0.92rem; color: #e6ddd0; line-height: 1.65;">${model.bio}</p>
-          <div class="profile-specs">
-            <div class="spec-box"><small>Category</small><strong>${model.category}</strong></div>
-            <div class="spec-box"><small>Height</small><strong>${model.height}</strong></div>
-            <div class="spec-box"><small>Languages</small><strong>${model.languages}</strong></div>
-            <div class="spec-box"><small>Portfolio</small><strong>${model.photoCount} HD Photos</strong></div>
-          </div>
-          ${
-            isPortfolio
-              ? `<div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:8px;">
-                  <img src="assets/models/profile-01.png" alt="Gallery 1" style="border-radius:8px; height:76px; width:100%; object-fit:cover; border:1px solid var(--border-gold);" />
-                  <img src="assets/models/profile-02.png" alt="Gallery 2" style="border-radius:8px; height:76px; width:100%; object-fit:cover; border:1px solid var(--border-gold);" />
-                  <img src="assets/models/profile-03.png" alt="Gallery 3" style="border-radius:8px; height:76px; width:100%; object-fit:cover; border:1px solid var(--border-gold);" />
-                 </div>`
-              : ''
-          }
-          <div style="display:flex; gap:10px; margin-top:auto; padding-top:8px;">
-            <button class="btn-gold" style="flex:1;" onclick="openBookingModal('${model.name}')">${ICONS.whatsapp} Book ${model.name}</button>
-            <a href="tel:${DATA.brand.phoneRaw}" class="btn-outline-gold">${ICONS.phone} Call</a>
-          </div>
-        </div>
-      </div>
-    `;
-    backdrop.classList.add('open');
+  window.openProfileModal = function (modelId) {
+    window.location.href = `profile.html?id=${encodeURIComponent(modelId)}`;
   };
 
   window.openBookingModal = function (modelName = '') {
