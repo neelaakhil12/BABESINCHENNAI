@@ -129,8 +129,8 @@
 
     const navLinks = [
       { id: 'home', label: 'Home', href: 'index.html', icon: ICONS.home },
+      { id: 'models', label: 'Models', href: 'models.html', icon: ICONS.grid },
       { id: 'about', label: 'About Us', href: 'about.html', icon: ICONS.info },
-      { id: 'gallery', label: 'Gallery', href: 'gallery.html', icon: ICONS.gallery },
       { id: 'contact', label: 'Contact Us', href: 'contact.html', icon: ICONS.phone }
     ];
 
@@ -175,7 +175,6 @@
           <nav class="drawer-nav">
             <a href="index.html" class="${activePage === 'home' ? 'active' : ''}">${ICONS.home} Home</a>
             <a href="models.html" class="${activePage === 'models' ? 'active' : ''}">${ICONS.grid} All Models</a>
-            <a href="gallery.html" class="${activePage === 'gallery' ? 'active' : ''}">${ICONS.gallery} Our Gallery</a>
             <a href="exclusive.html" class="${activePage === 'exclusive' ? 'active' : ''}">${ICONS.crown} Exclusive</a>
             <a href="about.html" class="${activePage === 'about' ? 'active' : ''}">${ICONS.info} About Us</a>
             <a href="contact.html" class="${activePage === 'contact' ? 'active' : ''}">${ICONS.phone} Contact Us</a>
@@ -193,10 +192,6 @@
           <a href="models.html" class="mobile-nav-item ${activePage === 'models' ? 'active' : ''}">
             ${ICONS.grid}
             <span>Models</span>
-          </a>
-          <a href="gallery.html" class="mobile-nav-item ${activePage === 'gallery' ? 'active' : ''}">
-            ${ICONS.gallery}
-            <span>Gallery</span>
           </a>
           <a href="exclusive.html" class="mobile-nav-item ${activePage === 'exclusive' ? 'active' : ''}">
             ${ICONS.crown}
@@ -247,7 +242,6 @@
                   <li><a href="index.html">Home</a></li>
                   <li><a href="about.html">About Us</a></li>
                   <li><a href="models.html">All Models</a></li>
-                  <li><a href="gallery.html">Gallery</a></li>
                   <li><a href="exclusive.html">Exclusive</a></li>
                   <li><a href="contact.html">Contact Us</a></li>
                 </ul>

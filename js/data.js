@@ -26,9 +26,9 @@ window.BABES_DATA = {
     {
       kicker: "CHENNAI'S PREMIUM",
       title: 'Glamour Models',
-      subtitle: 'Explore Stunning Profiles, Galleries & Exclusive Content',
+      subtitle: 'Explore Stunning Profiles & Exclusive Content',
       ctaText: 'Explore Now →',
-      ctaHref: 'gallery.html',
+      ctaHref: 'models.html',
       image: 'assets/images/model-meera.jpg'
     },
     {

@@ -1256,9 +1256,10 @@ img {
    ========================================================================== */
 .contact-grid {
   display: grid;
-  grid-template-columns: 1fr 1.35fr;
-  gap: 32px;
-  margin-bottom: 36px;
+  grid-template-columns: 1fr;
+  max-width: 780px;
+  margin: 0 auto 36px;
+  gap: 24px;
 }
 
 .contact-info-head {
@@ -1604,7 +1605,7 @@ img {
   background: rgba(8, 6, 5, 0.97);
   backdrop-filter: blur(14px);
   border-top: 1px solid var(--border-gold);
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   padding: 4px 6px env(safe-area-inset-bottom, 6px);
 }
 
