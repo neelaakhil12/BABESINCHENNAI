@@ -105,7 +105,7 @@
             <span class="meta-nat">${model.nationality || 'Indian'}</span>
           </div>
           <div class="card-actions-wrap">
-            <a href="${profileUrl}" class="btn-gold card-view-btn">View Profile →</a>
+            <a href="${profileUrl}" class="btn-gold card-view-btn"><span class="card-btn-label">View </span>Profile<span class="card-btn-label"> →</span></a>
             <div class="card-contact-row">
               <a href="tel:+${phoneRaw}" class="card-contact-btn card-call-btn" aria-label="Call ${model.name}" onclick="event.stopPropagation()">
                 ${ICONS.phone}
