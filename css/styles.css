@@ -1924,3 +1924,176 @@ img {
     width: 56%;
   }
 }
+
+/* ==========================================================================
+   OUR MODELS PAGE — Dedicated Mobile & Desktop Refinements
+   ========================================================================== */
+.models-mobile-topbar {
+  display: none;
+}
+
+.models-hero {
+  min-height: 290px;
+}
+
+.models-ornament {
+  justify-content: flex-start;
+}
+
+.models-main-section {
+  padding-top: 28px;
+}
+
+.models-pills-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.models-desktop-search {
+  width: 280px;
+  flex-shrink: 0;
+}
+
+.models-desktop-search .dark-input {
+  height: 40px;
+  border-radius: var(--radius-pill);
+}
+
+.models-collapsible-filters {
+  display: none;
+  margin-bottom: 16px;
+}
+
+.models-collapsible-filters.open {
+  display: block;
+}
+
+.collapsible-filters-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  border-radius: var(--radius-md);
+  background: #130f0b;
+  border: 1px solid var(--border-gold);
+}
+
+.models-results-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.models-found-count {
+  font-size: 0.96rem;
+  font-weight: 500;
+  color: #f0e8dc;
+}
+
+.sort-pill-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 12px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  background: #120e0a;
+  border: 1px solid var(--border-gold);
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+}
+
+.sort-pill-select {
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--text-primary);
+  font-size: 0.84rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.sort-pill-select option {
+  background: #120e0a;
+  color: var(--text-primary);
+}
+
+@media (max-width: 768px) {
+  .models-page .site-header {
+    display: none;
+  }
+
+  .models-mobile-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 900;
+    height: var(--mobile-header-height);
+    background: rgba(5, 4, 3, 0.96);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border-subtle);
+    padding: 0 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .models-hero {
+    min-height: 175px;
+  }
+
+  .models-hero-content {
+    max-width: 62%;
+    padding: 24px 0;
+    text-align: center;
+  }
+
+  .models-ornament {
+    justify-content: center;
+  }
+
+  .models-hero .page-hero-title {
+    font-size: 1.75rem;
+    margin-bottom: 6px;
+  }
+
+  .models-hero .page-hero-sub {
+    font-size: 0.78rem;
+    line-height: 1.35;
+  }
+
+  .models-main-section {
+    padding-top: 14px;
+  }
+
+  .models-pills-row {
+    margin-bottom: 14px;
+  }
+
+  .models-desktop-search,
+  .desktop-only-toggle {
+    display: none;
+  }
+
+  .models-results-bar {
+    margin-bottom: 14px;
+  }
+
+  .models-found-count {
+    font-size: 0.86rem;
+  }
+
+  .sort-pill-wrap {
+    height: 32px;
+    padding: 0 9px;
+    font-size: 0.76rem;
+  }
+
+  .sort-pill-select {
+    font-size: 0.76rem;
+  }
+}
