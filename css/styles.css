@@ -2132,8 +2132,8 @@ img {
   inset: 0;
   z-index: 1;
   background:
-    linear-gradient(90deg, rgba(6, 5, 4, 0.92) 0%, rgba(6, 5, 4, 0.72) 45%, rgba(6, 5, 4, 0.45) 75%, rgba(6, 5, 4, 0.78) 100%),
-    linear-gradient(180deg, rgba(6, 5, 4, 0.35) 0%, rgba(6, 5, 4, 0.12) 45%, rgba(6, 5, 4, 0.92) 100%);
+    linear-gradient(90deg, rgba(6, 5, 4, 0.48) 0%, rgba(6, 5, 4, 0.24) 50%, rgba(6, 5, 4, 0.34) 100%),
+    linear-gradient(180deg, rgba(6, 5, 4, 0.14) 0%, rgba(6, 5, 4, 0.08) 55%, rgba(6, 5, 4, 0.62) 100%);
 }
 
 .hero-grid-container {
@@ -3323,32 +3323,7 @@ img {
 }
 
 
-/* ==========================================================================
-   FACE PRIVACY BLUR — Cross-browser reliable blur over face/head region (top 42%)
-   Avoids backdrop-filter + mask-image compositor bug on Safari/Chrome
-   ========================================================================== */
-.page-hero .hero-bg-layer::after,
-.model-card-media::after,
-.showcase-card-photo::after,
-.about-photo-frame::after,
-.editorial-split-media::after,
-.promo-banner-card::after,
-.promo-mini-card::after,
-.profile-modal-img-wrap::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 42%;
-  background: linear-gradient(180deg, rgba(8, 6, 4, 0.22) 0%, rgba(8, 6, 4, 0.08) 75%, rgba(8, 6, 4, 0) 100%);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  pointer-events: none;
-  z-index: 1;
-}
-
-/* Keep all UI overlays, badges, text & buttons razor-sharp above the face blur */
+/* Face blur is now baked directly onto detected face ovals in each image (no rectangular CSS bar) */
 .hero-bg-overlay,
 .hero-bg-overlay-full,
 .promo-banner-overlay {
@@ -3367,8 +3342,8 @@ img {
 
 
 /* ==========================================================================
-   HOME HERO SOFTLY BLURRED LOOPING VIDEO BACKGROUND
-   Dual-layer blur (video filter + overlay backdrop-filter) for 100% browser support
+   HOME HERO LIGHTLY BLURRED LOOPING VIDEO BACKGROUND
+   Clear, vibrant video with only a light soft blur — no heavy black veil
    ========================================================================== */
 .hero-bg-video {
   position: absolute;
@@ -3377,15 +3352,21 @@ img {
   height: 100%;
   object-fit: cover;
   object-position: center center;
-  filter: blur(8px) brightness(0.76) saturate(1.06);
-  -webkit-filter: blur(8px) brightness(0.76) saturate(1.06);
-  transform: scale(1.08);
+  filter: blur(2.5px) brightness(0.95) saturate(1.06);
+  -webkit-filter: blur(2.5px) brightness(0.95) saturate(1.06);
+  transform: scale(1.04);
   pointer-events: none;
 }
 
 .hero-video-layer .hero-bg-overlay-full {
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.hero-mega-title,
+.hero-tagline-row p,
+.hero-lead-copy {
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.72);
 }
 
 
@@ -3469,21 +3450,6 @@ img {
   height: 100%;
   object-fit: cover;
   object-position: center 16%;
-}
-
-/* Cross-browser Face Privacy Blur on dedicated profile photo */
-.profile-page-photo::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 42%;
-  background: linear-gradient(180deg, rgba(8, 6, 4, 0.22) 0%, rgba(8, 6, 4, 0.08) 75%, rgba(8, 6, 4, 0) 100%);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  pointer-events: none;
-  z-index: 1;
 }
 
 .profile-detail-card {
