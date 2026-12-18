@@ -363,6 +363,77 @@
         </div>
       </div>
 
+      <!-- Interactive Incall & Outcall Experience + Transparent Pricing Tabs -->
+      <div class="pricing-tabs-panel" style="margin-top: 68px;" id="pricing-section">
+        <div class="section-heading-wrap" style="margin-bottom: 18px;">
+          <span class="section-heading-line"></span>
+          <h2 class="section-heading gold-text">Private Suites &amp; Hotel Visits — Transparent Rates</h2>
+          <span class="section-heading-line right"></span>
+        </div>
+        <p class="section-lead-center" style="margin-top: 0; margin-bottom: 28px;">
+          Switch between our serene Private Suites (Incall) and Five-Star Hotel &amp; Residence Visits (Outcall) to see how every appointment is prepared, what is included, and our straightforward Chennai pricing.
+        </p>
+
+        <div class="mode-tabs-bar" role="tablist" aria-label="Service Mode">
+          <button class="mode-tab-btn active" id="tab-incall" role="tab" aria-selected="true" onclick="switchServiceTab('incall')">
+            <span class="mode-tab-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </span>
+            <span class="mode-tab-text">
+              <strong>Incall</strong>
+              <small>Private suites in Chennai</small>
+            </span>
+          </button>
+
+          <button class="mode-tab-btn" id="tab-outcall" role="tab" aria-selected="false" onclick="switchServiceTab('outcall')">
+            <span class="mode-tab-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </span>
+            <span class="mode-tab-text">
+              <strong>Outcall</strong>
+              <small>Hotels &amp; residences across Chennai</small>
+            </span>
+          </button>
+        </div>
+
+        <div class="pricing-split-grid" id="pricing-tab-content"></div>
+      </div>
+
+      <!-- Editorial Split Feature Card: Evening Lounges & Private Gatherings -->
+      <div class="editorial-split-card" style="margin-top: 48px;">
+        <div class="editorial-split-body">
+          <span class="section-kicker">TAILORED CHENNAI HOSPITALITY</span>
+          <h3 class="font-display gold-text editorial-split-title">
+            Evening Lounges, Fine Dining &amp; Private Gatherings
+          </h3>
+          <p class="editorial-split-copy">
+            Our curated Chennai models are poised, articulate, and effortlessly comfortable in upscale social settings —
+            whether it is a rooftop lounge in Nungambakkam, a five-star dinner in Guindy, or a quiet private villa along ECR.
+            Share the ambiance you have in mind when you message us, and our concierge will recommend companions who match the occasion seamlessly.
+          </p>
+
+          <div class="editorial-highlight-block">
+            <h4>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e6b85c" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              Reserve Your Slot With Complete Peace of Mind
+            </h4>
+            <p>
+              Book for tonight or schedule ahead with our transparent, concierge-verified process. Every timing, location,
+              and rate detail is confirmed clearly on WhatsApp upfront — delivering reliability, punctuality, and total discretion every single time.
+            </p>
+          </div>
+
+          <div style="margin-top: 22px; display:flex; gap:12px; flex-wrap:wrap;">
+            <button class="btn-gold" onclick="openBookingModal()">Reserve Your Slot →</button>
+            <a href="models.html" class="btn-outline-gold">View Available Models</a>
+          </div>
+        </div>
+
+        <div class="editorial-split-media">
+          <img src="assets/images/model-nisha.jpg" alt="BABESINCHENAI Luxury Evening Companionship" loading="lazy" />
+        </div>
+      </div>
+
       <!-- Prime Chennai Locations Served -->
       <div class="locations-panel" style="margin-top: 56px;">
         <div style="text-align: center; max-width: 720px; margin: 0 auto 24px;">
@@ -604,6 +675,91 @@
       renderShowcaseCards(showcaseModels);
       showToast('Lineup refreshed with active Chennai profiles!');
     });
+
+    // Interactive Incall / Outcall Pricing Tabs
+    const SERVICE_MODES = {
+      incall: {
+        title: 'Private Suite Experience',
+        desc: 'Visit our curated, serene private suites in prime Chennai neighborhoods — freshly prepared, quiet, and ready before you arrive. Ideal when you want total comfort without hotel lobby formalities.',
+        pills: ['SERENE SPACE • ZERO LOBBY WAIT', 'TRANSPARENT SETTLEMENT UPON ARRIVAL'],
+        bullets: [
+          'Every suite is freshly sanitized, air-conditioned, and prepared right before your appointment.',
+          'Straightforward, transparent settlement once you meet — zero hidden extras.',
+          'Prefer chilled refreshments, soft lighting, or music? Mention it when booking and we will arrange it.',
+          'Need extra time or running slightly behind? Simply ping our concierge early for smooth coordination.'
+        ],
+        rates: [
+          { label: '1 Session', price: '₹10,000 – ₹15,000' },
+          { label: '2 Sessions', price: '₹20,000 – ₹30,000' },
+          { label: '3 Sessions', price: '₹30,000 – ₹45,000' },
+          { label: 'Full Evening', price: '₹35,000 – ₹50,000' }
+        ],
+        note: 'Indicative Chennai private suite rates — your WhatsApp concierge confirms the exact figure upfront with zero surprises.'
+      },
+      outcall: {
+        title: 'Hotel & Residence Visit',
+        desc: 'Enjoy punctual, discreet visits directly to leading five-star hotels or upscale private residences across Chennai — coordinated seamlessly by our 24/7 concierge team.',
+        pills: ['FIVE-STAR HOTEL READY', 'PUNCTUAL CHENNAI COORDINATION'],
+        bullets: [
+          'Discreet, well-dressed arrival tailored for luxury hotels in Guindy, Nungambakkam, Adyar, Alwarpet, and OMR.',
+          'Exact travel time and cab coordination are communicated clearly before dispatch.',
+          'Ideal for executive travelers, private dinners, rooftop lounges, or relaxed in-suite evenings.',
+          'Direct WhatsApp support remains available throughout for any schedule adjustments.'
+        ],
+        rates: [
+          { label: '1 Session', price: '₹12,000 – ₹18,000' },
+          { label: '2 Sessions', price: '₹24,000 – ₹34,000' },
+          { label: '3 Sessions', price: '₹34,000 – ₹48,000' },
+          { label: 'Full Evening', price: '₹40,000 – ₹55,000' }
+        ],
+        note: 'Indicative Chennai outcall rates — exact total including any long-distance travel is confirmed clearly on WhatsApp beforehand.'
+      }
+    };
+
+    window.switchServiceTab = function (mode) {
+      document.getElementById('tab-incall').classList.toggle('active', mode === 'incall');
+      document.getElementById('tab-outcall').classList.toggle('active', mode === 'outcall');
+      const d = SERVICE_MODES[mode];
+      document.getElementById('pricing-tab-content').innerHTML = `
+        <div class="pricing-exp-card">
+          <div class="pricing-exp-head">
+            <span class="pricing-exp-pill-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+            </span>
+            <h3 class="font-display gold-text">${d.title}</h3>
+          </div>
+          <p class="pricing-exp-desc">${d.desc}</p>
+          <div class="pricing-chip-list">
+            ${d.pills.map((p) => `<span class="pricing-gold-chip">${p}</span>`).join('')}
+          </div>
+          <ul class="pricing-checklist">
+            ${d.bullets.map((b) => `<li><span class="check-circle">✓</span><span>${b}</span></li>`).join('')}
+          </ul>
+        </div>
+
+        <div class="pricing-rates-card">
+          <h3 class="font-display gold-text" style="font-size: 1.5rem; margin-bottom: 18px;">Session Pricing</h3>
+          <div class="rate-rows-stack">
+            ${d.rates
+              .map(
+                (r) => `
+                  <div class="rate-row-item">
+                    <div class="rate-row-left">
+                      <span class="rupee-badge">₹</span>
+                      <strong>${r.label}</strong>
+                    </div>
+                    <span class="rate-price-val gold-text">${r.price}</span>
+                  </div>
+                `
+              )
+              .join('')}
+          </div>
+          <p class="pricing-footnote">${d.note}</p>
+        </div>
+      `;
+    };
+
+    switchServiceTab('incall');
 
     // Hero Carousel
     let currentSlide = 0;

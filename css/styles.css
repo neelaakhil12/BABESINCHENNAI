@@ -3005,3 +3005,319 @@ img {
     height: 42px;
   }
 }
+
+
+/* ==========================================================================
+   INTERACTIVE INCALL / OUTCALL PRICING TABS & EDITORIAL SPLIT CARD
+   ========================================================================== */
+.pricing-tabs-panel {
+  padding: 42px 32px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(180deg, #110d09 0%, #090705 100%);
+  border: 1px solid var(--border-gold);
+  box-shadow: var(--shadow-card);
+}
+
+.mode-tabs-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+}
+
+.mode-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 24px;
+  border-radius: var(--radius-pill);
+  background: #14100b;
+  border: 1px solid var(--border-gold);
+  color: var(--text-primary);
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.24s ease;
+}
+
+.mode-tab-btn:hover {
+  border-color: var(--gold-light);
+}
+
+.mode-tab-btn.active {
+  background: var(--gold-gradient);
+  border-color: transparent;
+  color: var(--text-dark);
+  box-shadow: 0 8px 28px rgba(223, 169, 76, 0.32);
+}
+
+.mode-tab-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(223, 169, 76, 0.16);
+  color: var(--gold-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.mode-tab-btn.active .mode-tab-icon {
+  background: rgba(20, 14, 6, 0.14);
+  color: var(--text-dark);
+}
+
+.mode-tab-text strong {
+  display: block;
+  font-size: 0.96rem;
+  line-height: 1.15;
+}
+
+.mode-tab-text small {
+  display: block;
+  font-size: 0.74rem;
+  opacity: 0.8;
+}
+
+.pricing-split-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 24px;
+  align-items: stretch;
+}
+
+.pricing-exp-card,
+.pricing-rates-card {
+  padding: 28px 26px;
+  border-radius: var(--radius-lg);
+  background: #0d0a07;
+  border: 1px solid var(--border-gold);
+}
+
+.pricing-exp-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.pricing-exp-pill-icon {
+  width: 36px;
+  height: 46px;
+  border-radius: var(--radius-pill);
+  background: var(--gold-gradient);
+  color: var(--text-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.pricing-exp-head h3 {
+  font-size: 1.48rem;
+}
+
+.pricing-exp-desc {
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  margin-bottom: 18px;
+}
+
+.pricing-chip-list {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.pricing-gold-chip {
+  display: inline-block;
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  background: rgba(223, 169, 76, 0.12);
+  border: 1px solid var(--border-gold);
+  color: var(--gold-light);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.pricing-checklist {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.pricing-checklist li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.89rem;
+  color: #e6ddd0;
+  line-height: 1.55;
+}
+
+.pricing-checklist .check-circle {
+  margin-top: 2px;
+}
+
+.rate-rows-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.rate-row-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 15px 18px;
+  border-radius: var(--radius-md);
+  background: #14100b;
+  border: 1px solid var(--border-subtle);
+  transition: border-color 0.2s ease;
+}
+
+.rate-row-item:hover {
+  border-color: var(--border-gold);
+}
+
+.rate-row-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.rupee-badge {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: rgba(223, 169, 76, 0.14);
+  border: 1px solid var(--border-gold);
+  color: var(--gold-light);
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.rate-price-val {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.pricing-footnote {
+  margin-top: 18px;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  text-align: center;
+  line-height: 1.6;
+}
+
+/* Editorial Split Feature Card */
+.editorial-split-card {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: linear-gradient(135deg, #15100b 0%, #0d0a07 100%);
+  border: 1px solid var(--border-gold-strong);
+  box-shadow: var(--shadow-card);
+}
+
+.editorial-split-body {
+  padding: 38px 36px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.editorial-split-title {
+  font-size: clamp(1.65rem, 2.8vw, 2.3rem);
+  line-height: 1.18;
+  margin: 8px 0 16px;
+}
+
+.editorial-split-copy {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  line-height: 1.72;
+  margin-bottom: 22px;
+}
+
+.editorial-highlight-block {
+  padding: 18px 20px;
+  border-radius: var(--radius-md);
+  background: rgba(223, 169, 76, 0.08);
+  border: 1px solid var(--border-gold);
+}
+
+.editorial-highlight-block h4 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 1rem;
+  color: var(--gold-light);
+  margin-bottom: 8px;
+}
+
+.editorial-highlight-block p {
+  font-size: 0.88rem;
+  color: #dfd5c7;
+  line-height: 1.65;
+}
+
+.editorial-split-media {
+  position: relative;
+  min-height: 360px;
+  overflow: hidden;
+}
+
+.editorial-split-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 16%;
+}
+
+@media (max-width: 960px) {
+  .pricing-split-grid,
+  .editorial-split-card {
+    grid-template-columns: 1fr;
+  }
+
+  .editorial-split-media {
+    min-height: 280px;
+  }
+}
+
+@media (max-width: 768px) {
+  .pricing-tabs-panel {
+    padding: 24px 14px;
+  }
+
+  .pricing-exp-card,
+  .pricing-rates-card {
+    padding: 20px 16px;
+  }
+
+  .mode-tab-btn {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .rate-price-val {
+    font-size: 1rem;
+  }
+
+  .editorial-split-body {
+    padding: 24px 18px;
+  }
+}
