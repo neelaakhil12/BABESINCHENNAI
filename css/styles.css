@@ -3324,10 +3324,9 @@ img {
 
 
 /* ==========================================================================
-   FACE PRIVACY BLUR — Smoothly blurs face/head region at top of portraits
-   while keeping the rest of the image crisp & clear
+   FACE PRIVACY BLUR — Cross-browser reliable blur over face/head region (top 42%)
+   Avoids backdrop-filter + mask-image compositor bug on Safari/Chrome
    ========================================================================== */
-.hero-bg-full::after,
 .page-hero .hero-bg-layer::after,
 .model-card-media::after,
 .showcase-card-photo::after,
@@ -3338,11 +3337,13 @@ img {
 .profile-modal-img-wrap::after {
   content: '';
   position: absolute;
-  inset: 0;
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  mask-image: linear-gradient(180deg, black 0%, black 34%, rgba(0, 0, 0, 0.72) 42%, transparent 52%, transparent 100%);
-  -webkit-mask-image: linear-gradient(180deg, black 0%, black 34%, rgba(0, 0, 0, 0.72) 42%, transparent 52%, transparent 100%);
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 42%;
+  background: linear-gradient(180deg, rgba(8, 6, 4, 0.22) 0%, rgba(8, 6, 4, 0.08) 75%, rgba(8, 6, 4, 0) 100%);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   pointer-events: none;
   z-index: 1;
 }
@@ -3367,6 +3368,7 @@ img {
 
 /* ==========================================================================
    HOME HERO SOFTLY BLURRED LOOPING VIDEO BACKGROUND
+   Dual-layer blur (video filter + overlay backdrop-filter) for 100% browser support
    ========================================================================== */
 .hero-bg-video {
   position: absolute;
@@ -3375,12 +3377,13 @@ img {
   height: 100%;
   object-fit: cover;
   object-position: center center;
-  filter: blur(5px) brightness(0.76) saturate(1.08);
-  transform: scale(1.06);
+  filter: blur(8px) brightness(0.76) saturate(1.06);
+  -webkit-filter: blur(8px) brightness(0.76) saturate(1.06);
+  transform: scale(1.08);
   pointer-events: none;
 }
 
-/* Prevent double-blur overlay on the video hero since video already has a smooth full-frame light blur */
-.hero-video-layer::after {
-  display: none;
+.hero-video-layer .hero-bg-overlay-full {
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
 }
