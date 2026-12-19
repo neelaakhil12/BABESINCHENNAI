@@ -46,7 +46,23 @@
     ['Maya', 'Maya Raghavan', 24, 'Kotturpuram, Chennai', 'Popular', 'Verified', '4.8', "5'5\"", 'English, Tamil, Malayalam', 'Graceful Companion in Kotturpuram'],
     ['Ira', 'Ira Deshpande', 22, 'Sholinganallur, Chennai', 'New Arrivals', 'New', '4.9', "5'6\"", 'English, Hindi', 'Fresh Verified Model on OMR'],
     ['Nidhi', 'Nidhi Varma', 26, 'Porur, Chennai', 'VIP', 'Featured', '4.9', "5'7\"", 'English, Hindi, Tamil', 'Premium Discreet Companion in Porur'],
-    ['Sana', 'Sana Mirza', 25, 'Nungambakkam, Chennai', 'VIP', 'Verified', '4.9', "5'8\"", 'English, Hindi, Tamil', 'Signature Luxury Model Available Tonight']
+    ['Sana', 'Sana Mirza', 25, 'Nungambakkam, Chennai', 'VIP', 'Verified', '4.9', "5'8\"", 'English, Hindi, Tamil', 'Signature Luxury Model Available Tonight'],
+    ['Aanya', 'Aanya Krishnan', 23, 'Nungambakkam, Chennai', 'New Arrivals', 'New', '4.9', "5'6\"", 'English, Tamil, Hindi', 'Fresh Glamour Companion in Nungambakkam'],
+    ['Meghna', 'Meghna Nair', 25, 'Adyar, Chennai', 'VIP', 'Featured', '4.9', "5'7\"", 'English, Tamil, Malayalam', 'Poised Luxury Companion in Adyar'],
+    ['Roshini', 'Roshini Iyer', 24, 'T. Nagar, Chennai', 'Popular', 'Verified', '4.8', "5'6\"", 'English, Tamil', 'Charming Verified Model in T. Nagar'],
+    ['Ananya', 'Ananya Reddy', 26, 'Guindy, Chennai', 'VIP', 'Featured', '4.9', "5'8\"", 'English, Telugu, Tamil', 'Five-Star Hotel Ready VIP Companion'],
+    ['Kajal', 'Kajal Sharma', 22, 'Alwarpet, Chennai', 'New Arrivals', 'New', '4.9', "5'5\"", 'English, Hindi', 'Radiant Young Model in Alwarpet'],
+    ['Devika', 'Devika Menon', 27, 'Boat Club, Chennai', 'VIP', 'Verified', '4.9', "5'7\"", 'English, Tamil, Malayalam', 'Exclusive Boat Club Evening Companion'],
+    ['Pari', 'Pari Kapoor', 23, 'Anna Nagar, Chennai', 'Popular', 'Popular', '4.8', "5'6\"", 'English, Hindi, Punjabi', 'Warm & Stylish Model in Anna Nagar'],
+    ['Swati', 'Swati Deshmukh', 25, 'OMR, Chennai', 'Featured', 'Verified', '4.9', "5'6\"", 'English, Hindi, Marathi', 'Executive Companion Along OMR Corridor'],
+    ['Ritisha', 'Ritisha Bose', 24, 'ECR, Chennai', 'New Arrivals', 'New', '4.9', "5'7\"", 'English, Bengali, Hindi', 'Coastal Resort & Weekend Companion'],
+    ['Charu', 'Charu Sundaram', 26, 'Besant Nagar, Chennai', 'Popular', 'Popular', '4.8', "5'6\"", 'English, Tamil', 'Graceful Seaside Companion Tonight'],
+    ['Navya', 'Navya Rao', 23, 'Velachery, Chennai', 'New Arrivals', 'New', '4.9', "5'5\"", 'English, Telugu, English', 'Fresh Independent Model in Velachery'],
+    ['Mahima', 'Mahima Patel', 25, 'Mylapore, Chennai', 'Featured', 'Featured', '4.9', "5'7\"", 'English, Hindi, Gujarati', 'Refined Dinner & Lounge Companion'],
+    ['Esha', 'Esha Kulkarni', 24, 'Teynampet, Chennai', 'VIP', 'Verified', '4.9', "5'6\"", 'English, Hindi, Tamil', 'Discreet VIP Companion in Teynampet'],
+    ['Rhea', 'Rhea Varghese', 26, 'Kilpauk, Chennai', 'Popular', 'Popular', '4.8', "5'7\"", 'English, Malayalam, Tamil', 'Articulate & Elegant Chennai Model'],
+    ['Tisha', 'Tisha Khanna', 22, 'Thiruvanmiyur, Chennai', 'New Arrivals', 'New', '4.9', "5'5\"", 'English, Hindi', 'Vibrant New Face Near ECR'],
+    ['Amaira', 'Amaira Gill', 25, 'Nungambakkam, Chennai', 'VIP', 'Featured', '4.9', "5'8\"", 'English, Hindi, Punjabi', 'Signature Elite Companion Available Tonight']
   ];
 
   const BIO_TEMPLATES = [
