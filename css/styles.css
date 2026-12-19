@@ -1751,3 +1751,216 @@ body.inner-page .site-header {
   .fab-btn { width: 42px; height: 42px; }
   .form-grid-2 { grid-template-columns: 1fr; }
 }
+
+
+/* ==========================================================================
+   GLOBAL LUXURY ANIMATIONS ACROSS ALL PAGES
+   (Scroll Progress, Page Enter, Ken Burns, Stagger Reveals, Shimmer, Pulse)
+   ========================================================================== */
+@keyframes pageEnter {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes kenBurnsSlow {
+  0% { transform: scale(1) translate3d(0, 0, 0); }
+  100% { transform: scale(1.09) translate3d(-1.5%, -1%, 0); }
+}
+
+@keyframes floatGentle {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+@keyframes pulseRing {
+  0% { transform: scale(1); opacity: 0.65; }
+  100% { transform: scale(1.55); opacity: 0; }
+}
+
+@keyframes tabFadeSlide {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+body {
+  animation: pageEnter 0.55s var(--ease-luxury) both;
+}
+
+/* Top Scroll Progress Indicator Bar */
+.scroll-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  background: linear-gradient(90deg, #d6b39d 0%, #f5dccb 50%, #a67c63 100%);
+  z-index: 1400;
+  pointer-events: none;
+  transition: width 0.08s linear;
+}
+
+/* Directional & Scale Scroll Reveal Variants */
+.reveal,
+.anim-item {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.8s var(--ease-luxury), transform 0.8s var(--ease-luxury);
+  will-change: opacity, transform;
+}
+
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-34px);
+  transition: opacity 0.85s var(--ease-luxury), transform 0.85s var(--ease-luxury);
+}
+
+.reveal-right {
+  opacity: 0;
+  transform: translateX(34px);
+  transition: opacity 0.85s var(--ease-luxury), transform 0.85s var(--ease-luxury);
+}
+
+.reveal-scale {
+  opacity: 0;
+  transform: scale(0.94);
+  transition: opacity 0.75s var(--ease-luxury), transform 0.75s var(--ease-luxury);
+}
+
+.reveal.visible,
+.anim-item.visible,
+.reveal-left.visible,
+.reveal-right.visible,
+.reveal-scale.visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Slow Ken Burns Motion on Inner Page Heroes (Models, About, Exclusive, Contact) */
+.page-hero .hero-bg-img {
+  animation: kenBurnsSlow 18s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.page-hero-content {
+  animation: heroFadeUp 0.9s var(--ease-luxury) both;
+}
+
+/* Luxury Shimmer Sweep on Primary Buttons */
+.btn-noir,
+.btn-gold,
+.showcase-btn-call,
+.showcase-btn-wa {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-noir::before,
+.btn-gold::before,
+.showcase-btn-call::before,
+.showcase-btn-wa::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 75%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent 0%, rgba(255, 255, 255, 0.24) 50%, transparent 100%);
+  transform: skewX(-22deg);
+  transition: left 0.65s var(--ease-luxury);
+  pointer-events: none;
+}
+
+.btn-noir:hover::before,
+.btn-gold:hover::before,
+.showcase-btn-call:hover::before,
+.showcase-btn-wa:hover::before {
+  left: 140%;
+}
+
+/* Full-Screen Menu Overlay Staggered Links */
+.luxury-menu-overlay .luxury-menu-links a {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.45s var(--ease-luxury), transform 0.45s var(--ease-luxury), color 0.25s ease;
+}
+
+.luxury-menu-overlay.open .luxury-menu-links a {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.luxury-menu-overlay.open .luxury-menu-links a:nth-child(1) { transition-delay: 0.06s; }
+.luxury-menu-overlay.open .luxury-menu-links a:nth-child(2) { transition-delay: 0.12s; }
+.luxury-menu-overlay.open .luxury-menu-links a:nth-child(3) { transition-delay: 0.18s; }
+.luxury-menu-overlay.open .luxury-menu-links a:nth-child(4) { transition-delay: 0.24s; }
+.luxury-menu-overlay.open .luxury-menu-links a:nth-child(5) { transition-delay: 0.30s; }
+
+/* Smooth Tab Content & Accordion Reveal */
+#pricing-tab-content > div {
+  animation: tabFadeSlide 0.45s var(--ease-luxury) both;
+}
+
+.blush-acc-item[open] p {
+  animation: tabFadeSlide 0.35s var(--ease-luxury) both;
+}
+
+/* Hover Lift on Info Boxes, Specs, Contact Cards & Rate Rows */
+.about-feature-item,
+.contact-row-card,
+.spec-box,
+.rate-row-item,
+.profile-info-box,
+.trust-item {
+  transition: transform 0.3s var(--ease-luxury), box-shadow 0.3s var(--ease-luxury), border-color 0.3s ease;
+}
+
+.contact-row-card:hover,
+.profile-info-box:hover,
+.rate-row-item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(29, 23, 20, 0.1);
+  border-color: var(--bg-champagne-deep);
+}
+
+.spec-box:hover {
+  transform: translateY(-2px);
+  border-color: var(--bg-champagne-deep);
+}
+
+/* Floating WhatsApp Pulse Ring */
+.fab-wa {
+  position: relative;
+}
+
+.fab-wa::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  border: 2px solid #22c55e;
+  animation: pulseRing 2.2s ease-out infinite;
+  pointer-events: none;
+}
+
+/* Subtle Image Hover Zoom on Profile & Editorial Photos */
+.profile-page-photo img,
+.prior-date-photo img,
+.about-photo-frame img,
+.landmark-photo img {
+  transition: transform 0.9s var(--ease-luxury);
+}
+
+.profile-page-photo:hover img,
+.prior-date-photo:hover img,
+.about-photo-frame:hover img,
+.landmark-photo:hover img {
+  transform: scale(1.04);
+}
+
+/* Respect Reduced Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

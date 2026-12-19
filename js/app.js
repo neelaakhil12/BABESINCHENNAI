@@ -227,23 +227,117 @@
       }, { passive: true });
     }
 
-    // Smooth Scroll-Reveal Observer
-    const revealEls = document.querySelectorAll('.reveal');
-    if (revealEls.length && 'IntersectionObserver' in window) {
-      const obs = new IntersectionObserver(
+    // =========================================================================
+    // UNIVERSAL LUXURY ANIMATION ENGINE (Works automatically on ALL pages)
+    // =========================================================================
+    if (!document.getElementById('scroll-progress-bar')) {
+      const bar = document.createElement('div');
+      bar.id = 'scroll-progress-bar';
+      bar.className = 'scroll-progress-bar';
+      document.body.appendChild(bar);
+    }
+
+    const progressBar = document.getElementById('scroll-progress-bar');
+    const heroContentEl = document.querySelector('.up-hero-content, .page-hero-content');
+
+    window.addEventListener(
+      'scroll',
+      () => {
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        if (progressBar && docHeight > 0) {
+          progressBar.style.width = `${Math.min(100, (scrollTop / docHeight) * 100)}%`;
+        }
+        // Subtle GPU parallax on hero text
+        if (heroContentEl && scrollTop < 700) {
+          heroContentEl.style.transform = `translate3d(0, ${scrollTop * 0.14}px, 0)`;
+          heroContentEl.style.opacity = `${Math.max(0.25, 1 - scrollTop / 680)}`;
+        }
+      },
+      { passive: true }
+    );
+
+    const AUTO_ANIMATE_SELECTORS = [
+      '.reveal',
+      '.reveal-left',
+      '.reveal-right',
+      '.reveal-scale',
+      '.model-card',
+      '.about-intro-grid',
+      '.about-feature-item',
+      '.landmark-banner',
+      '.contact-row-card',
+      '.profile-detail-grid',
+      '.profile-info-box',
+      '.spec-box',
+      '.trust-item',
+      '.exclusive-cta-banner',
+      '.section-heading-wrap',
+      '.models-pills-row',
+      '.models-results-bar',
+      '.pagination'
+    ].join(',');
+
+    let revealObserver = null;
+    if ('IntersectionObserver' in window) {
+      revealObserver = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
             if (entry.isIntersecting) {
               entry.target.classList.add('visible');
-              obs.unobserve(entry.target);
+              revealObserver.unobserve(entry.target);
             }
           });
         },
-        { threshold: 0.12 }
+        { threshold: 0.08, rootMargin: '0px 0px -30px 0px' }
       );
-      revealEls.forEach((el) => obs.observe(el));
-    } else {
-      revealEls.forEach((el) => el.classList.add('visible'));
+    }
+
+    function registerAnimations(root = document) {
+      const targets = root.querySelectorAll(AUTO_ANIMATE_SELECTORS);
+      let cardIndex = 0;
+      targets.forEach((el) => {
+        if (el.dataset.animBound) return;
+        el.dataset.animBound = '1';
+
+        if (!el.classList.contains('reveal') && !el.classList.contains('reveal-left') && !el.classList.contains('reveal-right') && !el.classList.contains('reveal-scale')) {
+          el.classList.add('anim-item');
+        }
+
+        // Smooth staggered cascade for grid cards & specs
+        if (el.classList.contains('model-card') || el.classList.contains('about-feature-item') || el.classList.contains('spec-box') || el.classList.contains('trust-item')) {
+          const delay = (cardIndex % 4) * 75;
+          el.style.transitionDelay = `${delay}ms`;
+          cardIndex++;
+        }
+
+        if (revealObserver) {
+          revealObserver.observe(el);
+        } else {
+          el.classList.add('visible');
+        }
+      });
+    }
+
+    // Run after initial page scripts render dynamic grids
+    requestAnimationFrame(() => {
+      registerAnimations(document);
+      setTimeout(() => registerAnimations(document), 120);
+    });
+
+    // Automatically animate newly rendered cards when filtering, sorting, or shuffling
+    if ('MutationObserver' in window) {
+      const mo = new MutationObserver((mutations) => {
+        let shouldScan = false;
+        for (const m of mutations) {
+          if (m.addedNodes.length > 0) {
+            shouldScan = true;
+            break;
+          }
+        }
+        if (shouldScan) registerAnimations(document);
+      });
+      mo.observe(document.body, { childList: true, subtree: true });
     }
 
     if (footerMount) {
