@@ -6,23 +6,29 @@
 @import url('https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
 
 :root {
-  --bg-ivory: #faf9f7;
-  --bg-champagne: #2c1119;
-  --bg-champagne-deep: #c8a258;
-  --bg-blush: #f4edf0;
-  --bg-espresso: #1c0c12;
-  --bg-noir: #12070b;
-  --bg-white: #ffffff;
+  --bg-ivory: #FFFAF5;
+  --bg-champagne: #650D1B;
+  --bg-champagne-deep: #D4AF77;
+  --bg-blush: #F5E3D0;
+  --bg-espresso: #650D1B;
+  --bg-noir: #120709;
+  --bg-white: #FFFFFF;
 
-  --accent-gold: #d4af63;
-  --accent-bronze: #8c2f47;
-  --border-light: rgba(44, 17, 25, 0.12);
-  --border-champagne: rgba(200, 162, 88, 0.45);
+  --crimson-deep: #650D1B;
+  --ruby-red: #B71C36;
+  --champagne-gold: #D4AF77;
+  --warm-cream: #F5E3D0;
+  --pure-warm-white: #FFFAF5;
 
-  --text-dark: #1d1115;
-  --text-body: #423137;
-  --text-muted: #786269;
-  --text-white: #ffffff;
+  --accent-gold: #D4AF77;
+  --accent-bronze: #B71C36;
+  --border-light: rgba(101, 13, 27, 0.12);
+  --border-champagne: rgba(212, 175, 119, 0.55);
+
+  --text-dark: #2A0810;
+  --text-body: #4A2830;
+  --text-muted: #7D5962;
+  --text-white: #FFFFFF;
 
   --whatsapp-green: #16a34a;
   --green-available: #16a34a;
@@ -2909,16 +2915,29 @@ body {
 
 
 /* ==========================================================================
-   ORIGINAL BABESINCHENAI PALETTE: ROYAL BURGUNDY VELVET & ANTIQUE GOLD
-   Replaces reference nude/tan color with signature Cartier-inspired luxury theme
+   CLIENT 5-COLOR LUXURY PALETTE
+   #650D1B (Deep Maroon) | #B71C36 (Ruby Red) | #D4AF77 (Champagne Gold)
+   #F5E3D0 (Soft Cream)  | #FFFAF5 (Warm White Background)
    ========================================================================== */
+html,
+body,
+body.profile-dark-page,
+.ivory-intro-section,
+.profiles-ivory-section,
+.prior-date-section,
+.pricing-section-ivory,
+.triptych-section,
+.triptych-center {
+  background-color: #FFFAF5 !important;
+}
+
 .split-champagne-section,
 .split-text-col,
 .companions-slider-section,
 .testimonials-champagne-section,
 .landmark-banner {
-  background: linear-gradient(135deg, #35131e 0%, #240c14 100%) !important;
-  color: #ffffff;
+  background: linear-gradient(135deg, #650D1B 0%, #4A0813 100%) !important;
+  color: #FFFAF5;
 }
 
 .split-text-col .editorial-heading,
@@ -2926,86 +2945,227 @@ body {
 .testimonials-champagne-section .editorial-heading,
 .landmark-body .editorial-heading,
 .landmark-body .font-display {
-  color: #f3d796 !important;
+  color: #F5E3D0 !important;
 }
 
 .split-text-col .split-lead {
-  color: #ffffff;
+  color: #D4AF77;
 }
 
 .split-text-col .split-copy,
 .companions-slider-section .split-copy,
 .landmark-body p,
 .landmark-body li {
-  color: rgba(255, 255, 255, 0.84);
+  color: rgba(255, 250, 245, 0.88);
 }
 
 .split-text-col .btn-outline-noir,
 .companions-slider-section .btn-outline-noir {
-  color: #f3d796;
-  border-color: #d4af63;
+  color: #FFFAF5;
+  border-color: #D4AF77;
 }
 
 .split-text-col .btn-outline-noir:hover,
 .companions-slider-section .btn-outline-noir:hover {
-  background: #d4af63;
-  color: #1c0c12;
-  border-color: #d4af63;
+  background: #D4AF77;
+  color: #650D1B;
+  border-color: #D4AF77;
 }
 
 .companions-slider-section .slider-arrow-btn {
-  border-color: rgba(243, 215, 150, 0.55);
-  color: #f3d796;
+  border-color: #D4AF77;
+  color: #F5E3D0;
 }
 
 .companions-slider-section .slider-arrow-btn:hover {
-  background: #d4af63;
-  color: #1c0c12;
-  border-color: #d4af63;
+  background: #D4AF77;
+  color: #650D1B;
+  border-color: #D4AF77;
 }
 
-.scroll-progress-bar {
-  background: linear-gradient(90deg, #8c2f47 0%, #d4af63 50%, #f3d796 100%);
+/* Primary Buttons: Deep Maroon (#650D1B) -> Ruby Red (#B71C36) on hover */
+.btn-noir,
+.btn-gold,
+.bio-btn-book,
+.showcase-btn-call,
+.pill-btn.active,
+.mode-tab-btn.active,
+.view-btn.active,
+.page-btn.active {
+  background: #650D1B;
+  border-color: #650D1B;
+  color: #FFFAF5;
 }
 
-.site-header.scrolled,
-body.inner-page .site-header {
-  background: rgba(5, 4, 3, 0.96);
-  border-bottom: 1px solid rgba(219, 173, 86, 0.22);
+.btn-noir:hover,
+.btn-gold:hover,
+.bio-btn-book:hover,
+.showcase-btn-call:hover,
+.pill-btn:hover {
+  background: #B71C36;
+  border-color: #B71C36;
+  color: #FFFAF5;
 }
 
-.site-footer {
-  background: #060504;
-  border-top: 1px solid rgba(219, 173, 86, 0.34);
+.btn-outline-noir,
+.btn-outline-gold,
+.bio-btn-call {
+  border-color: #650D1B;
+  color: #650D1B;
 }
 
-.footer-col h4 {
-  color: #fae4a6;
+.btn-outline-noir:hover,
+.btn-outline-gold:hover,
+.bio-btn-call:hover {
+  background: #650D1B;
+  border-color: #650D1B;
+  color: #FFFAF5;
 }
 
-.mobile-bottom-nav {
-  background: rgba(8, 6, 5, 0.97);
-  border-top-color: rgba(219, 173, 86, 0.34);
+/* Hero CTA buttons over dark video */
+.up-hero-buttons .btn-noir {
+  background: #650D1B;
+  border-color: #D4AF77;
+  color: #FFFAF5;
 }
 
-.mobile-nav-item.active {
-  color: #fae4a6;
+.up-hero-buttons .btn-noir:hover {
+  background: #B71C36;
+  border-color: #F5E3D0;
+  color: #FFFAF5;
 }
 
-.mobile-nav-item.active::after {
-  background: linear-gradient(135deg, #f6dc93 0%, #dca447 100%);
+/* Soft Cream (#F5E3D0) Accents: Marquee, Accordions, Service Pills, Badges */
+.blush-marquee-section,
+.blush-accordion-box,
+.pricing-exp-card,
+.trust-strip,
+.profile-service-pill,
+.bio-lang-chip {
+  background: #F5E3D0;
+}
+
+.profile-service-pill:hover {
+  background: #650D1B;
+  border-color: #650D1B;
+  color: #FFFAF5;
+}
+
+/* Editorial Headings, Dividers & Gold Accents (#D4AF77) */
+.editorial-heading,
+.section-heading {
+  color: #650D1B;
+}
+
+.section-divider-thin,
+.about-heading-line {
+  background: #D4AF77;
+}
+
+.ivory-intro-title-wrap {
+  border-left-color: #B71C36;
+}
+
+.service-num,
+.profile-page-tagline,
+.bio-card-name span,
+.profile-breadcrumb .crumb-current {
+  color: #B71C36;
+}
+
+.check-circle {
+  background: #650D1B;
+  color: #FFFAF5;
+}
+
+.why-pillar-card {
+  border-top: 3px solid #650D1B;
+  background: #FFFFFF;
+}
+
+.editorial-service-card,
+.pricing-rates-card,
+.profile-sticky-bio,
+.contact-row-card {
+  background: #FFFFFF;
+  border-color: rgba(212, 175, 119, 0.45);
 }
 
 .bio-tier-badge,
 .showcase-rating-pill {
-  background: linear-gradient(135deg, #e7c980 0%, #c8a258 100%);
-  color: #1c0c12;
+  background: #D4AF77;
+  color: #650D1B;
 }
 
-.why-pillar-card {
-  border-top-color: #8c2f47;
+.card-badge {
+  background: #F5E3D0;
+  color: #650D1B;
+}
+
+.card-view-btn {
+  background: #FFFAF5;
+  border-color: #D4AF77;
+  color: #650D1B;
+}
+
+.card-view-btn:hover {
+  background: #D4AF77;
+  border-color: #D4AF77;
+  color: #650D1B;
+}
+
+.luxury-menu-card .luxury-menu-links a {
+  color: #650D1B;
+}
+
+.luxury-menu-card .luxury-menu-links a:hover,
+.luxury-menu-card .luxury-menu-links a.active {
+  background: #F5E3D0;
+  color: #B71C36;
+}
+
+.scroll-progress-bar {
+  background: linear-gradient(90deg, #650D1B 0%, #B71C36 48%, #D4AF77 100%);
+}
+
+/* Love Blast Heart Color Matches Ruby Red (#B71C36) */
+.love-blast-center {
+  color: #B71C36;
+}
+
+.love-blast-ring {
+  border-color: rgba(183, 28, 54, 0.78);
 }
 
 .page-transition-curtain {
-  background: radial-gradient(circle at center, #f4edf0 0%, #faf9f7 70%);
+  background: radial-gradient(circle at center, #F5E3D0 0%, #FFFAF5 72%);
+}
+
+/* Keep Header, Footer & Mobile Bottom Nav in Original Obsidian Black & Gold */
+.site-header.scrolled,
+body.inner-page .site-header {
+  background: rgba(5, 4, 3, 0.96);
+  border-bottom: 1px solid rgba(212, 175, 119, 0.28);
+}
+
+.site-footer {
+  background: #060504;
+  border-top: 1px solid rgba(212, 175, 119, 0.35);
+}
+
+.footer-col h4 {
+  color: #D4AF77;
+}
+
+.mobile-bottom-nav {
+  background: rgba(8, 6, 5, 0.97);
+  border-top-color: rgba(212, 175, 119, 0.35);
+}
+
+.mobile-nav-item.active {
+  color: #D4AF77;
+}
+
+.mobile-nav-item.active::after {
+  background: #D4AF77;
 }
