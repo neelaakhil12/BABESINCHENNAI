@@ -3,599 +3,314 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BABESINCHENAI — Chennai's Premium Companion Directory</title>
-  <meta name="description" content="BABESINCHENAI is Chennai's premier directory of verified, handpicked independent glamour models. Enjoy 100% discreet, safe, and 24/7 concierge-assisted bookings across Chennai." />
+  <title>BABESINCHENAI — High-Class Luxury Companions in Chennai</title>
+  <meta name="description" content="BABESINCHENAI — Chennai's premier directory of verified, handpicked luxury companions. Discreet 24/7 concierge service across Chennai." />
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
   <div id="site-header-mount"></div>
 
-  <!-- Full-Bleed Luxury Hero Section with Softly Blurred Video Background -->
-  <section class="hero-home hero-fullscreen">
-    <div class="hero-bg-layer hero-bg-full hero-video-layer">
-      <video class="hero-bg-video" autoplay muted loop playsinline preload="auto" poster="assets/models/profile-01.png">
-        <source src="assets/hero-bg.mp4" type="video/mp4" />
-      </video>
-      <div class="hero-bg-overlay hero-bg-overlay-full"></div>
-    </div>
+  <!-- ======================================================================
+       HERO: FULL-SCREEN EDITORIAL VIDEO BANNER ("DON'T SETTLE FOR LESS")
+       ====================================================================== -->
+  <section class="up-hero">
+    <video class="up-hero-video" autoplay muted loop playsinline preload="auto" poster="assets/models/profile-01.png">
+      <source src="assets/hero-bg.mp4" type="video/mp4" />
+    </video>
+    <div class="up-hero-vignette"></div>
 
-    <div class="container hero-grid-container">
-      <div class="hero-two-col">
-        <!-- Left Content -->
-        <div class="hero-left-col">
-          <div class="hero-pill-badge">
-            <span class="hero-pill-dot"></span>
-            <span id="hero-kicker">CHENNAI'S PREMIUM DIRECTORY • VERIFIED PROFILES</span>
-          </div>
-
-          <h1 class="hero-mega-title">
-            <span class="hero-mega-white">Chennai's Finest</span>
-            <span id="hero-title" class="gold-text">BABESINCHENAI</span>
-          </h1>
-
-          <div class="hero-tagline-row">
-            <span class="hero-tagline-bar"></span>
-            <p id="hero-subtitle">Verified Chennai models, discreet booking, genuine profiles.</p>
-          </div>
-
-          <p class="hero-lead-copy">
-            Discover Chennai's most refined and trusted directory of handpicked, independently verified glamour models.
-            Every profile is carefully vetted for authenticity, elegance, and professionalism — offering you a completely
-            private, seamless, and unforgettable hospitality experience across Chennai, 24/7.
-          </p>
-
-          <div class="hero-cta-group">
-            <a id="hero-cta" href="models.html" class="btn-gold">Explore Models →</a>
-            <button class="btn-outline-gold" onclick="openBookingModal()">Book Now via WhatsApp</button>
-          </div>
-        </div>
-
-        <!-- Right Floating Stats + How It Works Card -->
-        <div class="hero-right-col">
-          <div class="hero-glass-panel">
-            <div class="hero-stats-grid">
-              <div class="hero-stat-box">
-                <strong class="gold-text">10+</strong>
-                <span>Years Trusted</span>
-              </div>
-              <div class="hero-stat-box">
-                <strong class="gold-text">24/7</strong>
-                <span>Available</span>
-              </div>
-              <div class="hero-stat-box">
-                <strong class="gold-text">100%</strong>
-                <span>Verified</span>
-              </div>
-              <div class="hero-stat-box">
-                <strong class="gold-text">100%</strong>
-                <span>Confidential</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="hero-glass-panel hero-how-card">
-            <h3 class="hero-how-title">HOW IT WORKS</h3>
-            <ul class="hero-how-list">
-              <li>
-                <span class="how-step-num">1</span>
-                <span>Browse verified profiles and shortlist your preferred model</span>
-              </li>
-              <li>
-                <span class="how-step-num">2</span>
-                <span>Message us on WhatsApp or call with your preferred time &amp; area</span>
-              </li>
-              <li>
-                <span class="how-step-num">3</span>
-                <span>Receive instant confirmation &amp; enjoy a discreet experience</span>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="hero-dots" id="hero-dots" aria-label="Hero slides"></div>
-  </section>
-
-  <!-- 4-Column Trust Strip -->
-  <section class="trust-strip">
-    <div class="container">
-      <div class="trust-grid">
-        <div class="trust-item">
-          <svg class="trust-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l4 6-10 13L2 9Z"/><path d="M11 3 8 9l4 13 4-13-3-6"/><path d="M2 9h20"/></svg>
-          <span class="trust-label">Verified Profiles</span>
-        </div>
-        <div class="trust-item">
-          <svg class="trust-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
-          <span class="trust-label">Discreet &amp; Safe</span>
-        </div>
-        <div class="trust-item">
-          <svg class="trust-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-          <span class="trust-label">100% Confidential</span>
-        </div>
-        <div class="trust-item">
-          <svg class="trust-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-          <span class="trust-label">Premium Experience</span>
+    <div class="container up-hero-inner">
+      <div class="up-hero-content">
+        <h1 class="up-hero-title">
+          <span>DON'T</span>
+          <span>SETTLE</span>
+          <span>FOR LESS</span>
+        </h1>
+        <div class="up-hero-buttons">
+          <a href="models.html" class="btn-noir">VIEW MODELS</a>
+          <button class="btn-noir" onclick="openBookingModal()">MAKE BOOKING</button>
         </div>
       </div>
     </div>
   </section>
-
-  <!-- Mobile Quick Categories -->
-  <div class="container">
-    <div class="mobile-quick-cats">
-      <a href="models.html?cat=Popular" class="quick-cat-card">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
-        <span>Trending</span>
-      </a>
-      <a href="models.html?cat=New%20Arrivals" class="quick-cat-card">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-        <span>New Faces</span>
-      </a>
-      <a href="models.html?cat=VIP" class="quick-cat-card">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7zm3 16h14"/></svg>
-        <span>VIP</span>
-      </a>
-      <a href="exclusive.html" class="quick-cat-card">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
-        <span>Exclusive</span>
-      </a>
-    </div>
-  </div>
 
   <!-- ======================================================================
-       EXTENSIVE ABOUT US SECTION (Immediately Below Home Banner)
+       SECTION 1: IVORY EDITORIAL INTRO STRIP
        ====================================================================== -->
-  <section class="section-block home-about-section" id="about-section">
+  <section class="ivory-intro-section">
     <div class="container">
-      <div class="section-heading-wrap">
-        <span class="section-heading-line"></span>
-        <h2 class="section-heading gold-text">About BABESINCHENAI</h2>
-        <span class="section-heading-line right"></span>
-      </div>
-
-      <!-- Who We Are 2-Col -->
-      <div class="about-intro-grid">
-        <div class="about-photo-frame">
-          <img src="assets/models/profile-07.png" alt="BABESINCHENAI — Chennai's Curated Model Directory" />
+      <div class="ivory-intro-grid reveal">
+        <div class="ivory-intro-title-wrap">
+          <h2 class="editorial-heading">HIGH CLASS<br />CHENNAI COMPANIONS</h2>
         </div>
+        <p class="ivory-intro-copy">
+          Curated and managed with uncompromising discretion in Chennai, <strong>BABESINCHENAI</strong> offers an elevated
+          companion experience across Nungambakkam, Adyar, Guindy, T. Nagar, Alwarpet, OMR, and ECR. Every single profile is
+          personally verified for authenticity, elegance, and warmth — bringing international standards of refined hospitality,
+          complete privacy, and punctual concierge coordination to every appointment.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       SECTION 2: 50/50 CHAMPAGNE SPLIT — "A WARM WELCOME"
+       ====================================================================== -->
+  <section class="split-champagne-section reveal">
+    <div class="split-media-col">
+      <img src="assets/models/profile-07.png" alt="BABESINCHENAI Warm Welcome" loading="lazy" />
+    </div>
+    <div class="split-text-col">
+      <h2 class="editorial-heading">A WARM WELCOME</h2>
+      <p class="split-lead">Glamorous, discreet and warm with a personal touch.</p>
+      <p class="split-copy">
+        You will appreciate BABESINCHENAI for our deep understanding of exclusivity, our discretion, our dedication,
+        and our lovely curated companions. Personal service is never just a slogan with us — we value honesty,
+        attentive guidance, and effortless comfort from your very first message.
+      </p>
+      <p class="split-copy">
+        It is our goal to exceed your expectations and set a refined new benchmark in Chennai: a truly seamless,
+        respectful, and memorable luxury experience tailored entirely to your pace.
+      </p>
+      <a href="about.html" class="btn-outline-noir" style="margin-top: 12px;">Get to know us</a>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       SECTION 3: BLUSH STANDARDS MARQUEE STRIP
+       ====================================================================== -->
+  <section class="blush-marquee-section">
+    <h3 class="blush-marquee-heading">CHENNAI'S TRUSTED STANDARDS</h3>
+    <div class="marquee-track">
+      <span class="marquee-item">100% VERIFIED PROFILES</span>
+      <span class="marquee-item">•</span>
+      <span class="marquee-item">24/7 CONCIERGE</span>
+      <span class="marquee-item">•</span>
+      <span class="marquee-item">FIVE-STAR HOTEL READY</span>
+      <span class="marquee-item">•</span>
+      <span class="marquee-item">COMPLETE DISCRETION</span>
+      <span class="marquee-item">•</span>
+      <span class="marquee-item">43+ CURATED MODELS</span>
+      <span class="marquee-item">•</span>
+      <span class="marquee-item">NUNGAMBAKKAM • ADYAR • GUINDY</span>
+      <span class="marquee-item">•</span>
+      <span class="marquee-item">100% VERIFIED PROFILES</span>
+      <span class="marquee-item">•</span>
+      <span class="marquee-item">24/7 CONCIERGE</span>
+      <span class="marquee-item">•</span>
+      <span class="marquee-item">FIVE-STAR HOTEL READY</span>
+      <span class="marquee-item">•</span>
+      <span class="marquee-item">COMPLETE DISCRETION</span>
+      <span class="marquee-item">•</span>
+      <span class="marquee-item">43+ CURATED MODELS</span>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       SECTION 4: CHAMPAGNE INTERACTIVE SLIDER — "OUR LOVELY COMPANIONS"
+       ====================================================================== -->
+  <section class="companions-slider-section">
+    <div class="container">
+      <div class="companions-slider-grid reveal">
         <div>
-          <span class="section-kicker">WHO WE ARE</span>
-          <h3 class="font-display gold-text" style="font-size: clamp(1.65rem, 2.8vw, 2.25rem); margin-top: 6px;">
-            Setting the Gold Standard for Discreet Companionship in Chennai
-          </h3>
-          <div class="about-heading-line"></div>
-          <p class="about-text" style="margin-bottom: 16px;">
-            <strong>BABESINCHENAI</strong> is Chennai's most respected and curated online directory showcasing handpicked,
-            verified, and glamorous independent models. Founded with a vision to replace unreliable listings with genuine
-            elegance, we connect discerning adults, business travelers, and luxury lifestyle enthusiasts with poised,
-            well-spoken companions who embody warmth, sophistication, and class.
+          <h2 class="editorial-heading">OUR LOVELY<br />COMPANIONS</h2>
+          <p class="split-copy" style="margin-top: 20px;">
+            We provide you with an exceptional selection of Chennai's most stylish, poised, and genuine companions.
+            Each model brings her own distinct charm, elegance, languages, and personality — whether you are planning
+            a five-star dinner date, an upscale lounge evening, a coastal weekend along ECR, or private suite relaxation.
           </p>
-          <p class="about-text" style="margin-bottom: 16px;">
-            Every single profile featured on our platform undergoes a strict multi-point verification process — ensuring
-            authentic photography, accurate details, and dependable availability. Whether you are visiting Chennai for an
-            executive conference, hosting a private gala dinner, or simply seeking refined company after a long week,
-            our concierge team makes every step effortless and completely confidential.
-          </p>
-          <p class="about-text">
-            We believe true luxury lies in the details: punctual coordination, courteous communication, spotless presentation,
-            and unwavering respect for your personal privacy from your very first message to the conclusion of your evening.
-          </p>
-        </div>
-      </div>
-
-      <!-- Why Choose Us — Detailed 6-Card Grid -->
-      <div style="margin-top: 64px;">
-        <div class="section-heading-wrap">
-          <span class="section-heading-line"></span>
-          <h2 class="section-heading gold-text">Why Choose Us?</h2>
-          <span class="section-heading-line right"></span>
-        </div>
-        <p class="section-lead-center">
-          Hundreds of returning clients across Chennai and South India trust BABESINCHENAI because we prioritize authenticity,
-          privacy, and a seamless concierge experience over everything else.
-        </p>
-
-        <div class="rich-cards-grid">
-          <div class="rich-feature-card">
-            <div class="rich-card-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
-            </div>
-            <h3 class="font-display gold-text">100% Genuine &amp; Verified Profiles</h3>
-            <p>
-              No recycled stock images or misleading ads. Every model listed on BABESINCHENAI is personally verified for
-              identity and photo accuracy so you always know exactly who you are connecting with.
-            </p>
-          </div>
-
-          <div class="rich-feature-card">
-            <div class="rich-card-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-            </div>
-            <h3 class="font-display gold-text">Absolute Privacy &amp; Discretion</h3>
-            <p>
-              Your identity, contact number, and booking preferences remain strictly confidential. We never share, store,
-              or sell client information — ensuring peace of mind for high-profile and executive guests.
-            </p>
-          </div>
-
-          <div class="rich-feature-card">
-            <div class="rich-card-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-            </div>
-            <h3 class="font-display gold-text">24/7 Responsive Concierge</h3>
-            <p>
-              Whether you are planning days ahead or looking for last-minute evening companionship, our dedicated Chennai
-              support desk responds promptly via WhatsApp, Telegram, or phone call at any hour.
-            </p>
-          </div>
-
-          <div class="rich-feature-card">
-            <div class="rich-card-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h12l4 6-10 13L2 9Z"/><path d="M2 9h20"/></svg>
-            </div>
-            <h3 class="font-display gold-text">Handpicked Elite Selection</h3>
-            <p>
-              From fresh fashion newcomers and charismatic college-educated models to sophisticated VIP companions, our
-              curated roster offers diverse personalities, languages, and styles tailored to your taste.
-            </p>
-          </div>
-
-          <div class="rich-feature-card">
-            <div class="rich-card-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-            </div>
-            <h3 class="font-display gold-text">Prime Chennai Coverage</h3>
-            <p>
-              Seamless availability across all upscale neighborhoods and five-star hospitality hubs in Chennai — including
-              Nungambakkam, T. Nagar, Adyar, Guindy, Anna Nagar, OMR, Velachery, and ECR.
-            </p>
-          </div>
-
-          <div class="rich-feature-card">
-            <div class="rich-card-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-            </div>
-            <h3 class="font-display gold-text">Transparent &amp; Hassle-Free Process</h3>
-            <p>
-              Zero hidden surprises, clear communication upfront, and punctual coordination. We value your time and make
-              sure every detail is confirmed smoothly before your appointment begins.
-            </p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Verified Chennai Profiles Showcase (Immediately After Why Choose Us) -->
-      <div id="featured-profiles" style="margin-top: 68px;">
-        <div class="section-heading-wrap">
-          <span class="section-heading-line"></span>
-          <h2 class="section-heading gold-text">Verified Chennai Profiles</h2>
-          <span class="section-heading-line right"></span>
+          <a href="models.html" class="btn-outline-noir" style="margin-top: 14px;">View all models</a>
         </div>
 
-        <p class="section-lead-center" style="margin-bottom: 20px;">
-          This lineup highlights active, verified profiles available across Chennai right now.
-          Refresh anytime to explore another curated mix — spot someone you like? Tap Call Now or WhatsApp for tonight's live availability.
-        </p>
-
-        <div class="showcase-toolbar">
-          <button class="btn-outline-gold shuffle-btn" id="shuffle-profiles-btn">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
-            Refresh Lineup
-          </button>
-        </div>
-
-        <div class="models-grid" id="featured-models-grid"></div>
-
-        <div style="text-align: center; margin-top: 34px;">
-          <a href="models.html" class="btn-outline-gold">View More →</a>
-        </div>
-      </div>
-
-      <!-- Chennai Landmark Promise Banner -->
-      <div class="landmark-banner" style="margin-top: 48px;">
-        <div class="landmark-photo">
-          <img src="assets/models/profile-22.png" alt="BABESINCHENAI Curated Chennai Companions" style="object-position: center 18%;" />
-        </div>
-        <div class="landmark-body">
-          <span class="section-kicker">THE BABESINCHENAI PROMISE</span>
-          <h3 class="font-display gold-text" style="font-size: clamp(1.6rem, 2.6vw, 2.15rem); margin-top: 6px;">
-            Crafted for Discerning Gentlemen in Chennai
-          </h3>
-          <p style="font-size: 0.94rem; color: var(--text-secondary); margin-top: 10px; line-height: 1.7;">
-            Chennai is a city of rich heritage, world-class hospitality, and vibrant nightlife. Our platform brings that same
-            level of sophistication to companion discovery — giving you an elevated, safe, and respectful experience every single time.
-          </p>
-          <ul class="checklist">
-            <li><span class="check-circle">✓</span> Real-time availability updates from active Chennai models</li>
-            <li><span class="check-circle">✓</span> Multilingual companions fluent in English, Tamil, Hindi &amp; Telugu</li>
-            <li><span class="check-circle">✓</span> Five-star hotel &amp; upscale residential area coordination</li>
-            <li><span class="check-circle">✓</span> Strict respect, hygiene, and safety standards upheld always</li>
-            <li><span class="check-circle">✓</span> Direct WhatsApp &amp; phone concierge with instant confirmation</li>
-          </ul>
-        </div>
-      </div>
-
-      <!-- Simple 4-Step Concierge Booking (Circular Numbered Steps in Gold Theme) -->
-      <div style="margin-top: 68px;">
-        <div class="section-heading-wrap">
-          <span class="section-heading-line"></span>
-          <h2 class="section-heading gold-text">Simple 4-Step Concierge Booking</h2>
-          <span class="section-heading-line right"></span>
-        </div>
-        <p class="section-lead-center">
-          Four effortless steps. Most Chennai enquiries receive live confirmation within 15 minutes —
-          even faster when you share your preferred neighborhood and timing upfront.
-        </p>
-
-        <div class="steps-circle-grid">
-          <div class="step-circle-card">
-            <div class="step-circle-badge step-c1">1</div>
-            <h4>Message Us on WhatsApp</h4>
-            <p>
-              Reach our concierge on +91 98765 43210 with what you have in mind — preferred style,
-              hotel or private venue, and rough timing. We respond quickly with the finest available matches.
-            </p>
-          </div>
-          <div class="step-circle-card">
-            <div class="step-circle-badge step-c2">2</div>
-            <h4>Check Live Availability</h4>
-            <p>
-              We share genuine, up-to-date profiles of verified models available in Chennai right now —
-              never outdated catalogues. Choose the face you love and we immediately hold your slot.
-            </p>
-          </div>
-          <div class="step-circle-card">
-            <div class="step-circle-badge step-c3">3</div>
-            <h4>Confirm Your Location</h4>
-            <p>
-              Share your five-star hotel, upscale residence, or preferred private location across Chennai.
-              We plan travel timing cleanly so arrival is smooth, discreet, and punctual.
-            </p>
-          </div>
-          <div class="step-circle-card">
-            <div class="step-circle-badge step-c4">4</div>
-            <h4>Relaxed, Transparent Finish</h4>
-            <p>
-              Settle smoothly once you meet — straightforward same-day coordination with zero surprises.
-              Your comfort, privacy, and satisfaction are always our top priority.
-            </p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Curated Experiences & Categories -->
-      <div style="margin-top: 64px;">
-        <div class="section-heading-wrap">
-          <span class="section-heading-line"></span>
-          <h2 class="section-heading gold-text">Curated Experiences</h2>
-          <span class="section-heading-line right"></span>
-        </div>
-
-        <div class="experiences-grid">
-          <div class="experience-card">
-            <h4 class="font-display gold-text">Dinner &amp; Fine Dining</h4>
-            <p>Share stimulating conversation and refined poise at Chennai's finest five-star restaurants, lounges, and rooftop venues.</p>
-          </div>
-          <div class="experience-card">
-            <h4 class="font-display gold-text">Corporate &amp; Social Events</h4>
-            <p>Make a lasting impression at executive galas, private receptions, and networking evenings with an articulate, impeccably dressed companion.</p>
-          </div>
-          <div class="experience-card">
-            <h4 class="font-display gold-text">Weekend &amp; Travel Getaways</h4>
-            <p>Planning a coastal retreat along ECR, Mahabalipuram, or Pondicherry? Arrange relaxed, attentive companionship for your trip.</p>
-          </div>
-          <div class="experience-card">
-            <h4 class="font-display gold-text">Private Hotel Hospitality</h4>
-            <p>Unwind in complete comfort and privacy at leading luxury hotels across Guindy, Nungambakkam, Alwarpet, and OMR.</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Interactive Incall & Outcall Experience + Transparent Pricing Tabs -->
-      <div class="pricing-tabs-panel" style="margin-top: 68px;" id="pricing-section">
-        <div class="section-heading-wrap" style="margin-bottom: 18px;">
-          <span class="section-heading-line"></span>
-          <h2 class="section-heading gold-text">Private Suites &amp; Hotel Visits — Transparent Rates</h2>
-          <span class="section-heading-line right"></span>
-        </div>
-        <p class="section-lead-center" style="margin-top: 0; margin-bottom: 28px;">
-          Switch between our serene Private Suites (Incall) and Five-Star Hotel &amp; Residence Visits (Outcall) to see how every appointment is prepared, what is included, and our straightforward Chennai pricing.
-        </p>
-
-        <div class="mode-tabs-bar" role="tablist" aria-label="Service Mode">
-          <button class="mode-tab-btn active" id="tab-incall" role="tab" aria-selected="true" onclick="switchServiceTab('incall')">
-            <span class="mode-tab-icon">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-            </span>
-            <span class="mode-tab-text">
-              <strong>Incall</strong>
-              <small>Private suites in Chennai</small>
-            </span>
+        <div class="companions-slider-stage">
+          <button class="slider-arrow-btn" id="comp-prev" aria-label="Previous model">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="15 18 9 12 15 6"/></svg>
           </button>
 
-          <button class="mode-tab-btn" id="tab-outcall" role="tab" aria-selected="false" onclick="switchServiceTab('outcall')">
-            <span class="mode-tab-icon">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-            </span>
-            <span class="mode-tab-text">
-              <strong>Outcall</strong>
-              <small>Hotels &amp; residences across Chennai</small>
-            </span>
+          <div class="companion-slide-frame" id="companion-slide-card" onclick="openCurrentSlideProfile()">
+            <img id="comp-slide-img" src="assets/models/profile-01.png" alt="Featured Companion" />
+            <div class="companion-slide-caption">
+              <div>
+                <h4 id="comp-slide-name">Riya / 25</h4>
+                <p id="comp-slide-area">T. Nagar, Chennai • Verified</p>
+              </div>
+              <span style="font-size:0.74rem; letter-spacing:0.12em; text-transform:uppercase; border-bottom:1px solid #fff;">View →</span>
+            </div>
+          </div>
+
+          <button class="slider-arrow-btn" id="comp-next" aria-label="Next model">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="9 18 15 12 9 6"/></svg>
           </button>
-        </div>
-
-        <div class="pricing-split-grid" id="pricing-tab-content"></div>
-      </div>
-
-      <!-- Editorial Split Feature Card: Evening Lounges & Private Gatherings -->
-      <div class="editorial-split-card" style="margin-top: 48px;">
-        <div class="editorial-split-body">
-          <span class="section-kicker">TAILORED CHENNAI HOSPITALITY</span>
-          <h3 class="font-display gold-text editorial-split-title">
-            Evening Lounges, Fine Dining &amp; Private Gatherings
-          </h3>
-          <p class="editorial-split-copy">
-            Our curated Chennai models are poised, articulate, and effortlessly comfortable in upscale social settings —
-            whether it is a rooftop lounge in Nungambakkam, a five-star dinner in Guindy, or a quiet private villa along ECR.
-            Share the ambiance you have in mind when you message us, and our concierge will recommend companions who match the occasion seamlessly.
-          </p>
-
-          <div class="editorial-highlight-block">
-            <h4>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e6b85c" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-              Reserve Your Slot With Complete Peace of Mind
-            </h4>
-            <p>
-              Book for tonight or schedule ahead with our transparent, concierge-verified process. Every timing, location,
-              and rate detail is confirmed clearly on WhatsApp upfront — delivering reliability, punctuality, and total discretion every single time.
-            </p>
-          </div>
-
-          <div style="margin-top: 22px; display:flex; gap:12px; flex-wrap:wrap;">
-            <button class="btn-gold" onclick="openBookingModal()">Reserve Your Slot →</button>
-            <a href="models.html" class="btn-outline-gold">View Available Models</a>
-          </div>
-        </div>
-
-        <div class="editorial-split-media">
-          <img src="assets/models/profile-14.png" alt="BABESINCHENAI Luxury Evening Companionship" loading="lazy" />
-        </div>
-      </div>
-
-      <!-- Prime Chennai Locations Served -->
-      <div class="locations-panel" style="margin-top: 56px;">
-        <div style="text-align: center; max-width: 720px; margin: 0 auto 24px;">
-          <span class="section-kicker">SERVICE COVERAGE</span>
-          <h3 class="font-display gold-text" style="font-size: clamp(1.5rem, 2.6vw, 2.1rem); margin: 6px 0 10px;">
-            Prime Locations Across Chennai
-          </h3>
-          <p style="font-size: 0.92rem; color: var(--text-secondary);">
-            Our verified models and concierge coordination cover all major residential, commercial, and five-star hotel districts in Chennai:
-          </p>
-        </div>
-
-        <div class="location-chips-grid">
-          <a href="models.html" class="location-chip">📍 Nungambakkam</a>
-          <a href="models.html" class="location-chip">📍 T. Nagar</a>
-          <a href="models.html" class="location-chip">📍 Adyar</a>
-          <a href="models.html" class="location-chip">📍 Anna Nagar</a>
-          <a href="models.html" class="location-chip">📍 Guindy</a>
-          <a href="models.html" class="location-chip">📍 Alwarpet</a>
-          <a href="models.html" class="location-chip">📍 Boat Club Road</a>
-          <a href="models.html" class="location-chip">📍 Velachery</a>
-          <a href="models.html" class="location-chip">📍 OMR IT Corridor</a>
-          <a href="models.html" class="location-chip">📍 ECR Coastal Road</a>
-          <a href="models.html" class="location-chip">📍 Besant Nagar</a>
-          <a href="models.html" class="location-chip">📍 Mylapore</a>
-          <a href="models.html" class="location-chip">📍 Kilpauk</a>
-          <a href="models.html" class="location-chip">📍 Porur</a>
-        </div>
-      </div>
-
-      <!-- Interactive FAQ Section -->
-      <div style="margin-top: 64px;">
-        <div class="section-heading-wrap">
-          <span class="section-heading-line"></span>
-          <h2 class="section-heading gold-text">Frequently Asked Questions</h2>
-          <span class="section-heading-line right"></span>
-        </div>
-
-        <div class="faq-list" id="faq-list">
-          <details class="faq-item" open>
-            <summary>Are all model profiles on BABESINCHENAI genuinely verified?</summary>
-            <p>Yes. Every profile displayed on our directory goes through a verification process to confirm authenticity, accurate details, and real availability in Chennai before going live.</p>
-          </details>
-
-          <details class="faq-item">
-            <summary>How do I book an appointment or check live availability?</summary>
-            <p>Simply click the "Book Now" button anywhere on the site, or message our 24/7 concierge directly on WhatsApp (+91 98765 43210) with your preferred model name, time, and Chennai location.</p>
-          </details>
-
-          <details class="faq-item">
-            <summary>Is my personal information kept completely private and confidential?</summary>
-            <p>Absolutely. Client discretion is our highest priority. All enquiries and conversations are handled privately and never shared with any third party.</p>
-          </details>
-
-          <details class="faq-item">
-            <summary>Which areas and hotels in Chennai do you cover?</summary>
-            <p>We cover all prime areas including Nungambakkam, T. Nagar, Guindy, Adyar, Alwarpet, Anna Nagar, Velachery, OMR, ECR, Besant Nagar, and all major five-star hotels across Chennai.</p>
-          </details>
-
-          <details class="faq-item">
-            <summary>Can I request a specific language or style preference?</summary>
-            <p>Yes! Our models speak English, Tamil, Hindi, Telugu, and Malayalam. Let our concierge know your preferences and we will recommend the ideal match for your evening.</p>
-          </details>
-
-          <details class="faq-item">
-            <summary>How far in advance should I make a booking?</summary>
-            <p>While we happily accommodate same-day and last-minute requests based on live availability, booking 2–4 hours in advance ensures the widest selection of your preferred VIP models.</p>
-          </details>
-        </div>
-      </div>
-
-      <!-- Bottom Luxury CTA -->
-      <div class="exclusive-cta-banner" style="margin-top: 56px;">
-        <div>
-          <span class="section-kicker">24/7 CHENNAI CONCIERGE</span>
-          <h3 class="font-display gold-text" style="font-size: clamp(1.45rem, 2.5vw, 2rem); margin-top: 4px;">
-            Ready to Explore Chennai's Finest Verified Profiles?
-          </h3>
-          <p style="font-size: 0.92rem; color: var(--text-secondary); margin-top: 4px;">
-            Discreet, fast, and personalized assistance available around the clock.
-          </p>
-        </div>
-        <div style="display:flex; gap:12px; flex-wrap:wrap;">
-          <a href="models.html" class="btn-outline-gold">Browse All Models →</a>
-          <button class="btn-gold" onclick="openBookingModal()">Book Now →</button>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Bottom Exclusive Photoshoots Promo Banner & Duo Cards -->
-  <section class="section-block" style="padding-top: 10px;">
+  <!-- ======================================================================
+       SECTION 5: VERIFIED CHENNAI PROFILES GRID (2/row Mobile, 4/row Desktop)
+       ====================================================================== -->
+  <section class="section-block profiles-ivory-section" id="featured-profiles">
     <div class="container">
-      <div class="promo-banner-card" style="margin-top: 0;">
-        <img src="assets/models/profile-19.png" alt="Exclusive Photoshoots" />
-        <div class="promo-banner-overlay"></div>
-        <div class="promo-banner-content">
-          <h3 class="font-display gold-text" style="font-size: clamp(1.5rem, 2.8vw, 2.1rem); line-height: 1.15; margin-bottom: 8px;">
-            Exclusive Photoshoots
-          </h3>
-          <p style="font-size: 0.9rem; color: #e6dcd0; margin-bottom: 18px;">
-            Premium &amp; Curated Glamour Collections in Chennai
-          </p>
-          <a href="exclusive.html" class="btn-gold">Explore Exclusive →</a>
+      <div class="section-header-center reveal">
+        <h2 class="editorial-heading">VERIFIED CHENNAI PROFILES</h2>
+        <div class="section-divider-thin"></div>
+        <p>
+          Explore active, verified profiles available across Chennai right now. Tap any profile for full details, or connect instantly via Call or WhatsApp.
+        </p>
+      </div>
+
+      <div class="showcase-toolbar">
+        <button class="btn-outline-noir" id="shuffle-profiles-btn" style="padding: 9px 18px; font-size: 0.74rem;">
+          Refresh Lineup
+        </button>
+      </div>
+
+      <div class="models-grid reveal" id="featured-models-grid"></div>
+
+      <div style="text-align: center; margin-top: 38px;">
+        <a href="models.html" class="btn-noir">View More Models →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       SECTION 6: CHAMPAGNE TESTIMONIAL SLIDER — "OUR CLIENTS SAY"
+       ====================================================================== -->
+  <section class="testimonials-champagne-section reveal">
+    <span class="quote-mark-deco top-left">“</span>
+    <span class="quote-mark-deco bottom-right">”</span>
+
+    <div class="container">
+      <div class="testimonials-grid">
+        <h2 class="editorial-heading">OUR<br />CLIENTS SAY</h2>
+        <div>
+          <p class="testimonial-quote-text" id="testi-quote"></p>
+          <span class="testimonial-author" id="testi-author"></span>
         </div>
       </div>
 
-      <div class="promo-duo-grid">
-        <a href="exclusive.html" class="promo-mini-card">
-          <img src="assets/models/profile-25.png" alt="Exclusive Collections" />
-          <div class="promo-mini-content">
-            <h4 class="font-display gold-text" style="font-size: 1.2rem; margin-bottom: 4px;">Exclusive Sets</h4>
-            <p style="font-size: 0.8rem; color: var(--text-secondary);">Members-Only Collections →</p>
-          </div>
-        </a>
-        <a href="models.html?cat=New%20Arrivals" class="promo-mini-card">
-          <img src="assets/models/profile-31.png" alt="New Faces" />
-          <div class="promo-mini-content">
-            <h4 class="font-display gold-text" style="font-size: 1.2rem; margin-bottom: 4px;">New Faces</h4>
-            <p style="font-size: 0.8rem; color: var(--text-secondary);">Latest Additions →</p>
-          </div>
-        </a>
+      <div class="testimonial-arrows">
+        <button class="slider-arrow-btn white" id="testi-prev" aria-label="Previous testimonial">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <button class="slider-arrow-btn white" id="testi-next" aria-label="Next testimonial">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
       </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       SECTION 7: 3-COLUMN TRIPTYCH — "YOUR BABESINCHENAI DATE"
+       ====================================================================== -->
+  <section class="triptych-section reveal">
+    <div class="triptych-photo">
+      <img src="assets/models/profile-14.png" alt="BABESINCHENAI Companion Style" loading="lazy" />
+    </div>
+
+    <div class="triptych-center">
+      <h2 class="editorial-heading">YOUR BABESINCHENAI<br />EXPERIENCE</h2>
+      <div class="section-divider-thin"></div>
+      <p>
+        Genuine warmth, poise, sincerity, and timeless style are the hallmarks of our curated Chennai companions.
+        Facilitated and guided by our dedicated 24/7 personal concierge, we ensure a smooth, respectful, and
+        unforgettable evening — before, during, and after your appointment.
+      </p>
+      <a href="models.html" class="btn-noir">Discover more</a>
+    </div>
+
+    <div class="triptych-photo">
+      <img src="assets/models/profile-19.png" alt="BABESINCHENAI Evening Elegance" loading="lazy" />
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       SECTION 8: SPLIT BLUSH ACCORDION — "PRIOR TO YOUR DATE"
+       ====================================================================== -->
+  <section class="prior-date-section">
+    <div class="container">
+      <div class="prior-date-grid reveal">
+        <div class="prior-date-photo">
+          <img src="assets/models/profile-22.png" alt="Prior to Your Date" loading="lazy" />
+        </div>
+
+        <div>
+          <h2 class="editorial-heading">PRIOR TO YOUR DATE</h2>
+          <p class="prior-lead">
+            What does a high-class appointment with BABESINCHENAI involve? Here is how we make choosing and confirming effortless and completely private.
+          </p>
+
+          <div class="blush-accordion-box">
+            <details class="blush-acc-item" open>
+              <summary>Contact</summary>
+              <p>Reach out directly to our Chennai concierge via WhatsApp (+91 98765 43210) or phone. Share your preferred time, Chennai neighborhood, and any preferences — we respond promptly with complete discretion.</p>
+            </details>
+
+            <details class="blush-acc-item">
+              <summary>Matching</summary>
+              <p>Based on your preferred look, languages (English, Tamil, Hindi, Telugu), and occasion — whether fine dining, lounge evening, or private suite — we recommend verified companions available live right now.</p>
+            </details>
+
+            <details class="blush-acc-item">
+              <summary>Booking</summary>
+              <p>Once you select your companion, we confirm exact timing, venue details (five-star hotel, upscale residence, or private suite), and transparent rates upfront with zero surprises.</p>
+            </details>
+
+            <details class="blush-acc-item">
+              <summary>Verification &amp; Privacy</summary>
+              <p>Every model on BABESINCHENAI is verified for authenticity. Your phone number, identity, and booking details are kept strictly confidential and never shared with any third party.</p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       SECTION 9: FULL-BLEED SCRIPT QUOTE BANNER
+       ====================================================================== -->
+  <section class="script-quote-banner reveal">
+    <img src="assets/models/profile-28.png" alt="Boutique Luxury Atmosphere" loading="lazy" />
+    <p class="script-quote-text">An unforgettable evening at a 5-star boutique hotel in Chennai.</p>
+  </section>
+
+  <!-- ======================================================================
+       SECTION 10: INTERACTIVE INCALL / OUTCALL RATES
+       ====================================================================== -->
+  <section class="pricing-section-ivory" id="pricing-section">
+    <div class="container">
+      <div class="section-header-center reveal">
+        <h2 class="editorial-heading">PRIVATE SUITES &amp; HOTEL VISITS</h2>
+        <div class="section-divider-thin"></div>
+        <p>Switch between our serene Private Suites (Incall) and Five-Star Hotel &amp; Residence Visits (Outcall) to view preparation details and transparent indicative rates.</p>
+      </div>
+
+      <div class="mode-tabs-bar">
+        <button class="mode-tab-btn active" id="tab-incall" onclick="switchServiceTab('incall')">
+          <span class="mode-tab-text">
+            <strong>Incall</strong>
+            <small>Private suites in Chennai</small>
+          </span>
+        </button>
+        <button class="mode-tab-btn" id="tab-outcall" onclick="switchServiceTab('outcall')">
+          <span class="mode-tab-text">
+            <strong>Outcall</strong>
+            <small>Hotels &amp; residences across Chennai</small>
+          </span>
+        </button>
+      </div>
+
+      <div class="pricing-split-grid reveal" id="pricing-tab-content"></div>
     </div>
   </section>
 
   <!-- Floating Scroll-to-Top & WhatsApp Quick Actions -->
   <div class="floating-fab-stack">
-    <button class="fab-btn fab-top" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" aria-label="Scroll to top">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+    <button class="fab-btn" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" aria-label="Scroll to top">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
     </button>
-    <a href="https://wa.me/919876543210?text=Hi%20BABESINCHENAI%2C%20I%20would%20like%20to%20check%20tonight's%20available%20profiles." target="_blank" rel="noopener" class="fab-btn fab-wa" aria-label="Chat on WhatsApp">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+    <a href="https://wa.me/919876543210?text=Hi%20BABESINCHENAI%2C%20I%20would%20like%20to%20enquire%20about%20tonight's%20available%20models." target="_blank" rel="noopener" class="fab-btn fab-wa" aria-label="Chat on WhatsApp">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
     </a>
   </div>
 
@@ -606,23 +321,43 @@
   <script>
     initLayout('home');
 
-    // Render Verified Chennai Profiles using exact same compact cards as Models page (2/row mobile, 4/row desktop)
+    // 1. Companions Interactive Portrait Slider
+    const sliderModels = BABES_DATA.models.slice(0, 12);
+    let compIdx = 0;
+
+    function updateCompSlide(idx) {
+      compIdx = (idx + sliderModels.length) % sliderModels.length;
+      const m = sliderModels[compIdx];
+      const img = document.getElementById('comp-slide-img');
+      img.style.opacity = '0.35';
+      setTimeout(() => {
+        img.src = m.image;
+        img.alt = m.fullName;
+        img.style.opacity = '1';
+      }, 140);
+      document.getElementById('comp-slide-name').textContent = `${m.name} / ${m.age}`;
+      document.getElementById('comp-slide-area').textContent = `${m.area} • Verified`;
+    }
+
+    window.openCurrentSlideProfile = function () {
+      const m = sliderModels[compIdx];
+      window.location.href = `profile.html?id=${encodeURIComponent(m.id)}`;
+    };
+
+    document.getElementById('comp-prev').addEventListener('click', () => updateCompSlide(compIdx - 1));
+    document.getElementById('comp-next').addEventListener('click', () => updateCompSlide(compIdx + 1));
+    updateCompSlide(0);
+
+    // 2. Verified Chennai Profiles Grid (8 cards, 2/row Mobile, 4/row Desktop)
     const featuredGrid = document.getElementById('featured-models-grid');
     let showcaseModels = [...BABES_DATA.models];
 
     function renderShowcaseCards(list) {
       featuredGrid.innerHTML = list
         .slice(0, 8)
-        .map((m) =>
-          renderModelCard(m, {
-            showAge: false,
-            mode: 'mobile-models',
-            useMobileBadge: true
-          })
-        )
+        .map((m) => renderModelCard(m, { mode: 'mobile-models', useMobileBadge: true }))
         .join('');
     }
-
     renderShowcaseCards(showcaseModels);
 
     document.getElementById('shuffle-profiles-btn').addEventListener('click', () => {
@@ -631,43 +366,65 @@
       showToast('Lineup refreshed with active Chennai profiles!');
     });
 
-    // Interactive Incall / Outcall Pricing Tabs
+    // 3. Testimonials Slider
+    const TESTIMONIALS = [
+      {
+        quote: 'Gentlemen look no further. Arranged a dinner evening in Nungambakkam last week which turned out to be the highlight of my Chennai trip. Everything coordinated with zero hassle and an extraordinary eye for detail.',
+        author: '- ANONYMOUS, CHENNAI -'
+      },
+      {
+        quote: 'Complete professionalism and genuine profiles from start to finish. Punctual arrival at my Guindy hotel and effortless, warm conversation throughout the evening. Easily the most refined directory in Chennai.',
+        author: '- BUSINESS TRAVELER, BENGALURU -'
+      },
+      {
+        quote: 'Discreet, courteous, and completely transparent. The concierge answered within five minutes on WhatsApp and matched me with an articulate, graceful companion who exceeded every expectation.',
+        author: '- EXECUTIVE GUEST, MUMBAI -'
+      }
+    ];
+    let testiIdx = 0;
+
+    function updateTesti(idx) {
+      testiIdx = (idx + TESTIMONIALS.length) % TESTIMONIALS.length;
+      document.getElementById('testi-quote').textContent = TESTIMONIALS[testiIdx].quote;
+      document.getElementById('testi-author').textContent = TESTIMONIALS[testiIdx].author;
+    }
+    document.getElementById('testi-prev').addEventListener('click', () => updateTesti(testiIdx - 1));
+    document.getElementById('testi-next').addEventListener('click', () => updateTesti(testiIdx + 1));
+    updateTesti(0);
+
+    // 4. Incall / Outcall Pricing Tabs
     const SERVICE_MODES = {
       incall: {
         title: 'Private Suite Experience',
-        desc: 'Visit our curated, serene private suites in prime Chennai neighborhoods — freshly prepared, quiet, and ready before you arrive. Ideal when you want total comfort without hotel lobby formalities.',
-        pills: ['SERENE SPACE • ZERO LOBBY WAIT', 'TRANSPARENT SETTLEMENT UPON ARRIVAL'],
+        desc: 'Visit our curated, serene private suites in prime Chennai neighborhoods — freshly prepared, quiet, and ready before you arrive.',
         bullets: [
-          'Every suite is freshly sanitized, air-conditioned, and prepared right before your appointment.',
-          'Straightforward, transparent settlement once you meet — zero hidden extras.',
-          'Prefer chilled refreshments, soft lighting, or music? Mention it when booking and we will arrange it.',
-          'Need extra time or running slightly behind? Simply ping our concierge early for smooth coordination.'
+          'Freshly prepared, spotless private suite ready ahead of your slot.',
+          'Transparent settlement once you meet — zero hidden extras.',
+          'Refreshments and ambient preferences arranged upon request.',
+          'Flexible schedule coordination with our 24/7 WhatsApp concierge.'
         ],
         rates: [
           { label: '1 Session', price: '₹10,000 – ₹15,000' },
           { label: '2 Sessions', price: '₹20,000 – ₹30,000' },
           { label: '3 Sessions', price: '₹30,000 – ₹45,000' },
           { label: 'Full Evening', price: '₹35,000 – ₹50,000' }
-        ],
-        note: 'Indicative Chennai private suite rates — your WhatsApp concierge confirms the exact figure upfront with zero surprises.'
+        ]
       },
       outcall: {
         title: 'Hotel & Residence Visit',
-        desc: 'Enjoy punctual, discreet visits directly to leading five-star hotels or upscale private residences across Chennai — coordinated seamlessly by our 24/7 concierge team.',
-        pills: ['FIVE-STAR HOTEL READY', 'PUNCTUAL CHENNAI COORDINATION'],
+        desc: 'Punctual, discreet visits directly to Chennai five-star hotels or upscale private residences across Guindy, Nungambakkam, Adyar, Alwarpet, OMR, and ECR.',
         bullets: [
-          'Discreet, well-dressed arrival tailored for luxury hotels in Guindy, Nungambakkam, Adyar, Alwarpet, and OMR.',
-          'Exact travel time and cab coordination are communicated clearly before dispatch.',
-          'Ideal for executive travelers, private dinners, rooftop lounges, or relaxed in-suite evenings.',
-          'Direct WhatsApp support remains available throughout for any schedule adjustments.'
+          'Discreet, impeccably dressed arrival tailored for luxury hotels.',
+          'Exact travel timing confirmed upfront before dispatch.',
+          'Ideal for fine dining, rooftop lounges, or private suites.',
+          'Continuous 24/7 concierge assistance throughout your evening.'
         ],
         rates: [
           { label: '1 Session', price: '₹12,000 – ₹18,000' },
           { label: '2 Sessions', price: '₹24,000 – ₹34,000' },
           { label: '3 Sessions', price: '₹34,000 – ₹48,000' },
           { label: 'Full Evening', price: '₹40,000 – ₹55,000' }
-        ],
-        note: 'Indicative Chennai outcall rates — exact total including any long-distance travel is confirmed clearly on WhatsApp beforehand.'
+        ]
       }
     };
 
@@ -677,70 +434,21 @@
       const d = SERVICE_MODES[mode];
       document.getElementById('pricing-tab-content').innerHTML = `
         <div class="pricing-exp-card">
-          <div class="pricing-exp-head">
-            <span class="pricing-exp-pill-icon">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
-            </span>
-            <h3 class="font-display gold-text">${d.title}</h3>
-          </div>
-          <p class="pricing-exp-desc">${d.desc}</p>
-          <div class="pricing-chip-list">
-            ${d.pills.map((p) => `<span class="pricing-gold-chip">${p}</span>`).join('')}
-          </div>
+          <h3 class="editorial-heading" style="font-size: 1.75rem;">${d.title}</h3>
+          <p style="margin-top: 12px; font-size: 0.94rem; color: var(--text-body);">${d.desc}</p>
           <ul class="pricing-checklist">
             ${d.bullets.map((b) => `<li><span class="check-circle">✓</span><span>${b}</span></li>`).join('')}
           </ul>
         </div>
-
         <div class="pricing-rates-card">
-          <h3 class="font-display gold-text" style="font-size: 1.5rem; margin-bottom: 18px;">Session Pricing</h3>
+          <h3 class="editorial-heading" style="font-size: 1.75rem;">Session Pricing</h3>
           <div class="rate-rows-stack">
-            ${d.rates
-              .map(
-                (r) => `
-                  <div class="rate-row-item">
-                    <div class="rate-row-left">
-                      <span class="rupee-badge">₹</span>
-                      <strong>${r.label}</strong>
-                    </div>
-                    <span class="rate-price-val gold-text">${r.price}</span>
-                  </div>
-                `
-              )
-              .join('')}
+            ${d.rates.map((r) => `<div class="rate-row-item"><strong>${r.label}</strong><span class="rate-price-val">${r.price}</span></div>`).join('')}
           </div>
-          <p class="pricing-footnote">${d.note}</p>
         </div>
       `;
     };
-
     switchServiceTab('incall');
-
-    // Hero Carousel
-    let currentSlide = 0;
-    const slides = BABES_DATA.heroSlides;
-    const dotsWrap = document.getElementById('hero-dots');
-
-    function renderSlide(idx) {
-      currentSlide = idx;
-      const s = slides[idx];
-      document.getElementById('hero-title').textContent = s.title;
-      document.getElementById('hero-subtitle').textContent = s.subtitle;
-      const cta = document.getElementById('hero-cta');
-      cta.textContent = s.ctaText;
-      cta.href = s.ctaHref;
-
-      dotsWrap.innerHTML = slides
-        .map(
-          (_, i) =>
-            `<button class="hero-dot ${i === idx ? 'active' : ''}" aria-label="Slide ${i + 1}" onclick="goHeroSlide(${i})"></button>`
-        )
-        .join('');
-    }
-
-    window.goHeroSlide = renderSlide;
-    renderSlide(0);
-    setInterval(() => renderSlide((currentSlide + 1) % slides.length), 7000);
   </script>
 </body>
 </html>

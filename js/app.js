@@ -135,54 +135,55 @@
     ];
 
     if (headerMount) {
+      if (activePage !== 'home') {
+        document.body.classList.add('inner-page');
+      }
+
       headerMount.innerHTML = `
-        <header class="site-header">
+        <header class="site-header" id="main-site-header">
           <div class="container header-inner">
-            <button class="mobile-icon-btn" id="open-drawer-btn" aria-label="Open menu">
-              ${ICONS.menu}
-            </button>
+            <div class="header-left-lang">
+              <span class="lang-box">EN</span>
+              <span class="lang-city">CHENNAI</span>
+            </div>
 
             <a href="index.html" class="brand-logo-link" aria-label="${DATA.brand.name} Home">
               <img src="${DATA.brand.logo}" alt="${DATA.brand.name}" class="brand-logo-img" />
             </a>
 
-            <nav class="desktop-nav" aria-label="Primary Navigation">
-              ${navLinks
-                .map(
-                  (link) =>
-                    `<a href="${link.href}" class="${activePage === link.id ? 'active' : ''}">${link.label}</a>`
-                )
-                .join('')}
-            </nav>
-
-            <div class="header-actions">
-              <button class="btn-gold header-desktop-cta" onclick="openBookingModal()">
-                ${ICONS.whatsapp} Book Now
+            <div class="header-right-menu">
+              <nav class="desktop-quick-links" aria-label="Quick Navigation">
+                <a href="index.html" class="${activePage === 'home' ? 'active' : ''}">Home</a>
+                <a href="models.html" class="${activePage === 'models' ? 'active' : ''}">Models</a>
+                <a href="about.html" class="${activePage === 'about' ? 'active' : ''}">About</a>
+                <a href="contact.html" class="${activePage === 'contact' ? 'active' : ''}">Contact</a>
+              </nav>
+              <button class="hamburger-btn" id="open-drawer-btn" aria-label="Open full menu">
+                ${ICONS.menu}
               </button>
-              <a href="https://wa.me/${DATA.brand.phoneRaw}" target="_blank" rel="noopener" class="mobile-icon-btn" aria-label="WhatsApp">
-                ${ICONS.whatsapp}
-              </a>
             </div>
           </div>
         </header>
 
-        <div class="mobile-drawer-overlay" id="drawer-overlay"></div>
-        <aside class="mobile-drawer" id="mobile-drawer" aria-label="Mobile Navigation">
-          <div class="drawer-header">
-            <img src="${DATA.brand.logo}" alt="${DATA.brand.name}" style="height: 36px; mix-blend-mode: lighten;" />
-            <button class="mobile-icon-btn" style="display:flex;" id="close-drawer-btn" aria-label="Close menu">${ICONS.close}</button>
-          </div>
-          <nav class="drawer-nav">
-            <a href="index.html" class="${activePage === 'home' ? 'active' : ''}">${ICONS.home} Home</a>
-            <a href="models.html" class="${activePage === 'models' ? 'active' : ''}">${ICONS.grid} All Models</a>
-            <a href="exclusive.html" class="${activePage === 'exclusive' ? 'active' : ''}">${ICONS.crown} Exclusive</a>
-            <a href="about.html" class="${activePage === 'about' ? 'active' : ''}">${ICONS.info} About Us</a>
-            <a href="contact.html" class="${activePage === 'contact' ? 'active' : ''}">${ICONS.phone} Contact Us</a>
+        <div class="luxury-menu-overlay" id="mobile-drawer" aria-label="Full Navigation Menu">
+          <button class="luxury-menu-close" id="close-drawer-btn" aria-label="Close menu">${ICONS.close}</button>
+          <img src="${DATA.brand.logo}" alt="${DATA.brand.name}" style="height: 52px; mix-blend-mode: lighten; margin-bottom: 34px;" />
+          <nav class="luxury-menu-links">
+            <a href="index.html" class="${activePage === 'home' ? 'active' : ''}">Home</a>
+            <a href="models.html" class="${activePage === 'models' ? 'active' : ''}">Our Models</a>
+            <a href="exclusive.html" class="${activePage === 'exclusive' ? 'active' : ''}">Exclusive</a>
+            <a href="about.html" class="${activePage === 'about' ? 'active' : ''}">About Us</a>
+            <a href="contact.html" class="${activePage === 'contact' ? 'active' : ''}">Contact</a>
           </nav>
-          <button class="btn-gold" style="width:100%; margin-top: 16px;" onclick="closeDrawer(); openBookingModal()">
-            ${ICONS.whatsapp} Book Now
-          </button>
-        </aside>
+          <div class="luxury-menu-footer">
+            <button class="btn-noir" style="background:var(--bg-champagne); color:var(--text-dark); border-color:var(--bg-champagne);" onclick="closeDrawer(); openBookingModal()">
+              Make Booking
+            </button>
+            <a href="https://wa.me/${DATA.brand.phoneRaw}" target="_blank" rel="noopener" class="btn-noir" style="border-color:rgba(255,255,255,0.4);">
+              ${ICONS.whatsapp} WhatsApp Concierge
+            </a>
+          </div>
+        </div>
 
         <nav class="mobile-bottom-nav" aria-label="Mobile Bottom Navigation">
           <a href="index.html" class="mobile-nav-item ${activePage === 'home' ? 'active' : ''}">
@@ -205,21 +206,44 @@
       `;
 
       const drawer = document.getElementById('mobile-drawer');
-      const overlay = document.getElementById('drawer-overlay');
       const openBtn = document.getElementById('open-drawer-btn');
       const closeBtn = document.getElementById('close-drawer-btn');
+      const siteHeader = document.getElementById('main-site-header');
 
       window.closeDrawer = function () {
         drawer.classList.remove('open');
-        overlay.classList.remove('open');
+        document.body.style.overflow = '';
       };
 
       openBtn?.addEventListener('click', () => {
         drawer.classList.add('open');
-        overlay.classList.add('open');
+        document.body.style.overflow = 'hidden';
       });
       closeBtn?.addEventListener('click', window.closeDrawer);
-      overlay?.addEventListener('click', window.closeDrawer);
+
+      window.addEventListener('scroll', () => {
+        if (!siteHeader) return;
+        siteHeader.classList.toggle('scrolled', window.scrollY > 40);
+      }, { passive: true });
+    }
+
+    // Smooth Scroll-Reveal Observer
+    const revealEls = document.querySelectorAll('.reveal');
+    if (revealEls.length && 'IntersectionObserver' in window) {
+      const obs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              obs.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+      revealEls.forEach((el) => obs.observe(el));
+    } else {
+      revealEls.forEach((el) => el.classList.add('visible'));
     }
 
     if (footerMount) {
