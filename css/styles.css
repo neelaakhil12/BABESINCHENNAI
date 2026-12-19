@@ -2123,11 +2123,11 @@ body {
 }
 
 /* ==========================================================================
-   LUXURY DARK BENTO PROFILE PAGE (Matches Client Video Reference)
+   LUXURY IVORY / WHITE BENTO PROFILE PAGE (Matches Unified Editorial Theme)
    ========================================================================== */
 body.profile-dark-page {
-  background: #141312;
-  color: #f3ede5;
+  background: var(--bg-ivory);
+  color: var(--text-dark);
 }
 
 .profile-lux-main {
@@ -2140,17 +2140,17 @@ body.profile-dark-page {
   align-items: center;
   gap: 10px;
   font-size: 0.84rem;
-  color: #a69c92;
+  color: var(--text-muted);
   margin-bottom: 24px;
 }
 
 .profile-breadcrumb a:hover {
-  color: #ffffff;
+  color: var(--text-dark);
 }
 
 .profile-breadcrumb .crumb-current {
-  color: #c9a76a;
-  font-weight: 500;
+  color: var(--accent-bronze);
+  font-weight: 600;
 }
 
 .profile-lux-layout {
@@ -2178,7 +2178,9 @@ body.profile-dark-page {
 .profile-gallery-tile {
   border-radius: 12px;
   overflow: hidden;
-  background: #1e1c1a;
+  background: #efe6df;
+  border: 1px solid rgba(166, 124, 99, 0.22);
+  box-shadow: 0 12px 30px rgba(29, 23, 20, 0.08);
   cursor: pointer;
 }
 
@@ -2229,16 +2231,16 @@ body.profile-dark-page {
 .profile-about-block h2,
 .profile-services-block h2,
 .profile-similar-block h2 {
-  font-size: 1.75rem;
+  font-size: 1.85rem;
   font-weight: 500;
-  color: #f5efe7;
+  color: var(--text-dark);
   margin-bottom: 14px;
 }
 
 .profile-about-block p {
-  font-size: 0.95rem;
-  color: #b7aea4;
-  line-height: 1.8;
+  font-size: 0.96rem;
+  color: var(--text-body);
+  line-height: 1.82;
 }
 
 .profile-services-grid {
@@ -2250,16 +2252,18 @@ body.profile-dark-page {
 .profile-service-pill {
   padding: 16px 18px;
   border-radius: 10px;
-  background: #23211f;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--bg-blush);
+  border: 1px solid rgba(166, 124, 99, 0.28);
   font-family: var(--font-display);
-  font-size: 1.02rem;
-  color: #ebe4db;
-  transition: border-color 0.25s ease, transform 0.25s ease;
+  font-size: 1.04rem;
+  font-weight: 600;
+  color: var(--text-dark);
+  transition: border-color 0.25s ease, transform 0.25s ease, background 0.25s ease;
 }
 
 .profile-service-pill:hover {
-  border-color: rgba(201, 167, 106, 0.5);
+  background: var(--bg-champagne);
+  border-color: var(--accent-bronze);
   transform: translateY(-2px);
 }
 
@@ -2274,7 +2278,8 @@ body.profile-dark-page {
   border-radius: 12px;
   overflow: hidden;
   aspect-ratio: 3 / 4;
-  background: #1d1b19;
+  background: #efe6df;
+  box-shadow: 0 12px 28px rgba(29, 23, 20, 0.12);
   display: block;
 }
 
@@ -2296,7 +2301,7 @@ body.profile-dark-page {
   right: 0;
   bottom: 0;
   padding: 18px 14px 14px;
-  background: linear-gradient(180deg, transparent 0%, rgba(14, 12, 10, 0.92) 100%);
+  background: linear-gradient(180deg, transparent 0%, rgba(17, 13, 10, 0.88) 100%);
   color: #ffffff;
 }
 
@@ -2308,18 +2313,18 @@ body.profile-dark-page {
 
 .similar-card-overlay span {
   font-size: 0.74rem;
-  color: #c9a76a;
+  color: var(--bg-champagne);
 }
 
-/* RIGHT STICKY BIO & RATES CARD */
+/* RIGHT STICKY WHITE LUXURY BIO & RATES CARD */
 .profile-sticky-bio {
   position: sticky;
   top: calc(var(--header-height) + 18px);
-  padding: 28px 26px;
+  padding: 30px 28px;
   border-radius: 14px;
-  background: #1e1d1b;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+  background: #ffffff;
+  border: 1px solid rgba(166, 124, 99, 0.32);
+  box-shadow: 0 18px 46px rgba(29, 23, 20, 0.08);
 }
 
 .bio-card-header {
@@ -2331,32 +2336,33 @@ body.profile-dark-page {
 }
 
 .bio-card-name {
-  font-size: 2.05rem;
-  font-weight: 500;
-  color: #ffffff;
+  font-size: 2.15rem;
+  font-weight: 600;
+  color: var(--text-dark);
   line-height: 1.1;
 }
 
 .bio-card-name span {
-  color: #c9a76a;
-  font-size: 1.55rem;
-  font-weight: 400;
+  color: var(--accent-bronze);
+  font-size: 1.5rem;
+  font-weight: 500;
 }
 
 .bio-tier-badge {
   padding: 5px 12px;
   border-radius: 6px;
-  background: #c9a76a;
-  color: #161310;
-  font-size: 0.78rem;
+  background: var(--bg-champagne);
+  color: var(--text-dark);
+  font-size: 0.76rem;
   font-weight: 700;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 .bio-card-intro {
   font-family: var(--font-display);
-  font-size: 1.06rem;
-  color: #bfb7ae;
+  font-size: 1.08rem;
+  color: var(--text-body);
   line-height: 1.5;
   margin-bottom: 14px;
 }
@@ -2365,15 +2371,16 @@ body.profile-dark-page {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  font-size: 0.82rem;
-  color: #d6d0c8;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #15803d;
   margin-bottom: 22px;
 }
 
 .bio-specs-2col {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 18px 16px;
+  gap: 16px;
   margin-bottom: 22px;
 }
 
@@ -2381,13 +2388,13 @@ body.profile-dark-page {
   display: block;
   font-size: 0.68rem;
   letter-spacing: 0.14em;
-  color: #8f877e;
+  color: var(--text-muted);
   margin-bottom: 3px;
 }
 
 .bio-spec-item strong {
   font-size: 0.96rem;
-  color: #f4efe8;
+  color: var(--text-dark);
   font-weight: 600;
 }
 
@@ -2395,7 +2402,7 @@ body.profile-dark-page {
   display: block;
   font-size: 0.68rem;
   letter-spacing: 0.14em;
-  color: #8f877e;
+  color: var(--text-muted);
   margin-bottom: 9px;
 }
 
@@ -2408,14 +2415,16 @@ body.profile-dark-page {
 .bio-lang-chip {
   padding: 5px 14px;
   border-radius: 99px;
-  background: #2b2926;
-  color: #e6dfd7;
+  background: var(--bg-blush);
+  border: 1px solid rgba(166, 124, 99, 0.25);
+  color: var(--text-dark);
   font-size: 0.8rem;
+  font-weight: 500;
 }
 
 .bio-divider {
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(201, 167, 106, 0.45), transparent);
+  background: linear-gradient(90deg, transparent, rgba(166, 124, 99, 0.4), transparent);
   margin: 22px 0;
 }
 
@@ -2423,15 +2432,15 @@ body.profile-dark-page {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 0.92rem;
-  color: #f3ede5;
-  font-weight: 600;
+  font-size: 0.94rem;
+  color: var(--text-dark);
+  font-weight: 700;
   margin-bottom: 14px;
 }
 
 .bio-currency-tag {
   font-size: 0.78rem;
-  color: #bfb7ae;
+  color: var(--text-muted);
   letter-spacing: 0.08em;
 }
 
@@ -2450,12 +2459,12 @@ body.profile-dark-page {
 }
 
 .bio-rate-row span {
-  color: #b7aea4;
+  color: var(--text-body);
 }
 
 .bio-rate-row strong {
-  color: #c9a76a;
-  font-weight: 600;
+  color: var(--text-dark);
+  font-weight: 700;
 }
 
 .bio-cta-stack {
@@ -2471,15 +2480,17 @@ body.profile-dark-page {
   width: 100%;
   padding: 14px 18px;
   border-radius: 8px;
-  background: #c9a76a;
-  color: #161310;
+  background: var(--bg-espresso);
+  color: #ffffff;
   font-weight: 700;
-  font-size: 0.94rem;
+  font-size: 0.88rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   transition: background 0.2s ease, transform 0.2s ease;
 }
 
 .bio-btn-book:hover {
-  background: #d8b87d;
+  background: #352922;
   transform: translateY(-2px);
 }
 
@@ -2492,15 +2503,18 @@ body.profile-dark-page {
   padding: 12px 18px;
   border-radius: 8px;
   background: transparent;
-  border: 1px solid rgba(201, 167, 106, 0.45);
-  color: #e6dfd7;
+  border: 1.5px solid var(--bg-espresso);
+  color: var(--text-dark);
   font-weight: 600;
-  font-size: 0.88rem;
+  font-size: 0.86rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   transition: all 0.2s ease;
 }
 
 .bio-btn-call:hover {
-  background: rgba(201, 167, 106, 0.14);
+  background: var(--bg-espresso);
+  color: #ffffff;
 }
 
 @media (max-width: 1024px) {
