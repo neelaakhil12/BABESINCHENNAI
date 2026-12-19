@@ -2083,3 +2083,461 @@ body {
     gap: 18px;
   }
 }
+
+
+/* ==========================================================================
+   SIDE-TO-SIDE DIRECTIONAL SCROLL ANIMATIONS (Enhanced Smooth Motion)
+   ========================================================================== */
+.reveal-left {
+  opacity: 0;
+  transform: translate3d(-56px, 0, 0);
+  transition: opacity 0.85s var(--ease-luxury), transform 0.9s var(--ease-luxury);
+  will-change: opacity, transform;
+}
+
+.reveal-right {
+  opacity: 0;
+  transform: translate3d(56px, 0, 0);
+  transition: opacity 0.85s var(--ease-luxury), transform 0.9s var(--ease-luxury);
+  will-change: opacity, transform;
+}
+
+.reveal-card-left {
+  opacity: 0;
+  transform: translate3d(-38px, 20px, 0) scale(0.97);
+  transition: opacity 0.78s var(--ease-luxury), transform 0.82s var(--ease-luxury);
+  will-change: opacity, transform;
+}
+
+.reveal-card-right {
+  opacity: 0;
+  transform: translate3d(38px, 20px, 0) scale(0.97);
+  transition: opacity 0.78s var(--ease-luxury), transform 0.82s var(--ease-luxury);
+  will-change: opacity, transform;
+}
+
+.reveal-card-left.visible,
+.reveal-card-right.visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* ==========================================================================
+   LUXURY DARK BENTO PROFILE PAGE (Matches Client Video Reference)
+   ========================================================================== */
+body.profile-dark-page {
+  background: #141312;
+  color: #f3ede5;
+}
+
+.profile-lux-main {
+  padding: calc(var(--header-height) + 28px) 0 72px;
+  min-height: 100vh;
+}
+
+.profile-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.84rem;
+  color: #a69c92;
+  margin-bottom: 24px;
+}
+
+.profile-breadcrumb a:hover {
+  color: #ffffff;
+}
+
+.profile-breadcrumb .crumb-current {
+  color: #c9a76a;
+  font-weight: 500;
+}
+
+.profile-lux-layout {
+  display: grid;
+  grid-template-columns: 1.55fr 0.92fr;
+  gap: 30px;
+  align-items: start;
+}
+
+.profile-lux-left {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Bento Top Grid: 1 Large Photo + 2 Stacked Right */
+.profile-bento-top {
+  display: grid;
+  grid-template-columns: 1.38fr 1fr;
+  gap: 14px;
+}
+
+.profile-bento-main,
+.profile-bento-sub,
+.profile-gallery-tile {
+  border-radius: 12px;
+  overflow: hidden;
+  background: #1e1c1a;
+  cursor: pointer;
+}
+
+.profile-bento-main {
+  aspect-ratio: 3 / 4;
+}
+
+.profile-bento-stack {
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  gap: 14px;
+}
+
+.profile-bento-main img,
+.profile-bento-sub img,
+.profile-gallery-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 16%;
+  transition: transform 0.7s var(--ease-luxury);
+}
+
+.profile-bento-main:hover img,
+.profile-bento-sub:hover img,
+.profile-gallery-tile:hover img {
+  transform: scale(1.05);
+}
+
+/* 3-Column Photo Row */
+.profile-gallery-row3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.profile-gallery-tile {
+  aspect-ratio: 3 / 4;
+}
+
+/* About, Services & Similar Companions on Left Column */
+.profile-about-block,
+.profile-services-block,
+.profile-similar-block {
+  margin-top: 16px;
+}
+
+.profile-about-block h2,
+.profile-services-block h2,
+.profile-similar-block h2 {
+  font-size: 1.75rem;
+  font-weight: 500;
+  color: #f5efe7;
+  margin-bottom: 14px;
+}
+
+.profile-about-block p {
+  font-size: 0.95rem;
+  color: #b7aea4;
+  line-height: 1.8;
+}
+
+.profile-services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.profile-service-pill {
+  padding: 16px 18px;
+  border-radius: 10px;
+  background: #23211f;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  color: #ebe4db;
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+.profile-service-pill:hover {
+  border-color: rgba(201, 167, 106, 0.5);
+  transform: translateY(-2px);
+}
+
+.profile-similar-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.similar-card {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  aspect-ratio: 3 / 4;
+  background: #1d1b19;
+  display: block;
+}
+
+.similar-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 16%;
+  transition: transform 0.65s var(--ease-luxury);
+}
+
+.similar-card:hover img {
+  transform: scale(1.06);
+}
+
+.similar-card-overlay {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 18px 14px 14px;
+  background: linear-gradient(180deg, transparent 0%, rgba(14, 12, 10, 0.92) 100%);
+  color: #ffffff;
+}
+
+.similar-card-overlay strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.18rem;
+}
+
+.similar-card-overlay span {
+  font-size: 0.74rem;
+  color: #c9a76a;
+}
+
+/* RIGHT STICKY BIO & RATES CARD */
+.profile-sticky-bio {
+  position: sticky;
+  top: calc(var(--header-height) + 18px);
+  padding: 28px 26px;
+  border-radius: 14px;
+  background: #1e1d1b;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+}
+
+.bio-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.bio-card-name {
+  font-size: 2.05rem;
+  font-weight: 500;
+  color: #ffffff;
+  line-height: 1.1;
+}
+
+.bio-card-name span {
+  color: #c9a76a;
+  font-size: 1.55rem;
+  font-weight: 400;
+}
+
+.bio-tier-badge {
+  padding: 5px 12px;
+  border-radius: 6px;
+  background: #c9a76a;
+  color: #161310;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.bio-card-intro {
+  font-family: var(--font-display);
+  font-size: 1.06rem;
+  color: #bfb7ae;
+  line-height: 1.5;
+  margin-bottom: 14px;
+}
+
+.bio-avail-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.82rem;
+  color: #d6d0c8;
+  margin-bottom: 22px;
+}
+
+.bio-specs-2col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px 16px;
+  margin-bottom: 22px;
+}
+
+.bio-spec-item small {
+  display: block;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  color: #8f877e;
+  margin-bottom: 3px;
+}
+
+.bio-spec-item strong {
+  font-size: 0.96rem;
+  color: #f4efe8;
+  font-weight: 600;
+}
+
+.bio-langs-section small {
+  display: block;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  color: #8f877e;
+  margin-bottom: 9px;
+}
+
+.bio-lang-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.bio-lang-chip {
+  padding: 5px 14px;
+  border-radius: 99px;
+  background: #2b2926;
+  color: #e6dfd7;
+  font-size: 0.8rem;
+}
+
+.bio-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(201, 167, 106, 0.45), transparent);
+  margin: 22px 0;
+}
+
+.bio-rates-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.92rem;
+  color: #f3ede5;
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+
+.bio-currency-tag {
+  font-size: 0.78rem;
+  color: #bfb7ae;
+  letter-spacing: 0.08em;
+}
+
+.bio-rates-list {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  margin-bottom: 24px;
+}
+
+.bio-rate-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.9rem;
+}
+
+.bio-rate-row span {
+  color: #b7aea4;
+}
+
+.bio-rate-row strong {
+  color: #c9a76a;
+  font-weight: 600;
+}
+
+.bio-cta-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.bio-btn-book {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 14px 18px;
+  border-radius: 8px;
+  background: #c9a76a;
+  color: #161310;
+  font-weight: 700;
+  font-size: 0.94rem;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.bio-btn-book:hover {
+  background: #d8b87d;
+  transform: translateY(-2px);
+}
+
+.bio-btn-call {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 12px 18px;
+  border-radius: 8px;
+  background: transparent;
+  border: 1px solid rgba(201, 167, 106, 0.45);
+  color: #e6dfd7;
+  font-weight: 600;
+  font-size: 0.88rem;
+  transition: all 0.2s ease;
+}
+
+.bio-btn-call:hover {
+  background: rgba(201, 167, 106, 0.14);
+}
+
+@media (max-width: 1024px) {
+  .profile-lux-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-sticky-bio {
+    position: static;
+  }
+}
+
+@media (max-width: 768px) {
+  .profile-lux-main {
+    padding: calc(var(--header-height) + 14px) 0 48px;
+  }
+
+  .profile-bento-top {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-bento-stack {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto;
+  }
+
+  .profile-gallery-row3,
+  .profile-similar-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .profile-services-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-sticky-bio {
+    padding: 22px 18px;
+  }
+}
