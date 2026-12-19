@@ -87,7 +87,7 @@
 
     return `
       <article class="model-card">
-        <div class="model-card-media" style="cursor:pointer;" onclick="window.location.href='${profileUrl}'">
+        <div class="model-card-media" style="cursor:pointer;" onclick="triggerLoveBlastAndNavigate(event.clientX, event.clientY, '${profileUrl}')">
           <img src="${model.image}" alt="${model.name} — ${model.location}" loading="lazy" />
           <div class="model-card-gradient"></div>
           ${mode !== 'gallery' ? `<span class="card-badge">${badgeIcon} ${badgeLabel}</span>` : ''}
@@ -469,9 +469,112 @@
     document.getElementById('global-modal-backdrop')?.classList.remove('open');
   };
 
-  window.openProfileModal = function (modelId) {
-    window.location.href = `profile.html?id=${encodeURIComponent(modelId)}`;
+  window.openProfileModal = function (modelId, ev) {
+    const url = `profile.html?id=${encodeURIComponent(modelId)}`;
+    const x = ev?.clientX ?? window.innerWidth / 2;
+    const y = ev?.clientY ?? window.innerHeight / 2;
+    triggerLoveBlastAndNavigate(x, y, url);
   };
+
+  // =========================================================================
+  // LUXURY LOVE SYMBOL BLAST + PAGE REVEAL TRANSITION
+  // =========================================================================
+  const HEART_SVG = `<svg viewBox="0 0 24 24" fill="currentColor" width="100%" height="100%"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>`;
+
+  function spawnLoveBlast(x, y) {
+    const layer = document.createElement('div');
+    layer.className = 'love-blast-layer';
+    document.body.appendChild(layer);
+
+    // Center blooming heart
+    const center = document.createElement('div');
+    center.className = 'love-blast-center';
+    center.style.left = `${x}px`;
+    center.style.top = `${y}px`;
+    center.innerHTML = HEART_SVG;
+    layer.appendChild(center);
+
+    // Expanding shockwave ring
+    const ring = document.createElement('div');
+    ring.className = 'love-blast-ring';
+    ring.style.left = `${x}px`;
+    ring.style.top = `${y}px`;
+    layer.appendChild(ring);
+
+    // 16 radial luxury rose & champagne hearts
+    const colors = ['#e11d48', '#f43f5e', '#d6b39d', '#fb7185', '#c9a76a', '#fda4af'];
+    const count = 16;
+    for (let i = 0; i < count; i++) {
+      const p = document.createElement('div');
+      p.className = 'love-blast-particle';
+      const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.28;
+      const dist = 62 + Math.random() * 88;
+      const size = 12 + Math.random() * 14;
+      const rot = Math.round((Math.random() - 0.5) * 70);
+      p.style.left = `${x}px`;
+      p.style.top = `${y}px`;
+      p.style.width = `${size}px`;
+      p.style.height = `${size}px`;
+      p.style.color = colors[i % colors.length];
+      p.style.setProperty('--tx', `${Math.round(Math.cos(angle) * dist)}px`);
+      p.style.setProperty('--ty', `${Math.round(Math.sin(angle) * dist)}px`);
+      p.style.setProperty('--rot', `${rot}deg`);
+      p.innerHTML = HEART_SVG;
+      layer.appendChild(p);
+    }
+
+    setTimeout(() => layer.remove(), 700);
+  }
+
+  let isNavigating = false;
+  window.triggerLoveBlastAndNavigate = function (x, y, url) {
+    if (isNavigating) return;
+    isNavigating = true;
+    spawnLoveBlast(x, y);
+
+    let curtain = document.getElementById('page-transition-curtain');
+    if (!curtain) {
+      curtain = document.createElement('div');
+      curtain.id = 'page-transition-curtain';
+      curtain.className = 'page-transition-curtain';
+      document.body.appendChild(curtain);
+    }
+
+    setTimeout(() => {
+      curtain.classList.add('active');
+    }, 240);
+
+    setTimeout(() => {
+      window.location.href = url;
+    }, 460);
+  };
+
+  // Attach global click interceptor for all internal page & profile links
+  document.addEventListener('click', (e) => {
+    if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const link = e.target.closest('a[href]');
+    if (!link) return;
+    const href = link.getAttribute('href');
+    if (
+      !href ||
+      href.startsWith('#') ||
+      href.startsWith('http') ||
+      href.startsWith('tel:') ||
+      href.startsWith('mailto:') ||
+      href.startsWith('javascript:') ||
+      link.target === '_blank'
+    ) {
+      return;
+    }
+    e.preventDefault();
+    triggerLoveBlastAndNavigate(e.clientX, e.clientY, href);
+  });
+
+  // Reset transition state if returning via browser Back button (bfcache)
+  window.addEventListener('pageshow', () => {
+    isNavigating = false;
+    document.getElementById('page-transition-curtain')?.classList.remove('active');
+  });
 
   window.openBookingModal = function (modelName = '') {
     const content = document.getElementById('global-modal-content');

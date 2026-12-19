@@ -2609,3 +2609,113 @@ body.profile-dark-page {
   opacity: 1;
   transform: translate3d(0, 0, 0) scale(1);
 }
+
+
+/* ==========================================================================
+   LOVE SYMBOL BLAST + LUXURY PAGE REVEAL TRANSITION
+   ========================================================================== */
+@keyframes pageRevealEntrance {
+  0% {
+    opacity: 0;
+    transform: scale(0.985) translateY(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+body {
+  animation: pageRevealEntrance 0.65s var(--ease-luxury) both;
+}
+
+.love-blast-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  overflow: hidden;
+}
+
+.love-blast-center {
+  position: fixed;
+  width: 44px;
+  height: 44px;
+  color: #e11d48;
+  transform: translate(-50%, -50%) scale(0.2);
+  filter: drop-shadow(0 0 14px rgba(225, 29, 72, 0.55));
+  animation: loveCenterPop 0.52s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.love-blast-ring {
+  position: fixed;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2.5px solid rgba(225, 29, 72, 0.72);
+  transform: translate(-50%, -50%) scale(0.4);
+  animation: loveRingExpand 0.52s ease-out forwards;
+}
+
+.love-blast-particle {
+  position: fixed;
+  transform: translate(-50%, -50%) scale(0.3);
+  filter: drop-shadow(0 2px 8px rgba(225, 29, 72, 0.35));
+  animation: loveParticleFly 0.58s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes loveCenterPop {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.2);
+  }
+  45% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.45);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(2.1);
+  }
+}
+
+@keyframes loveRingExpand {
+  0% {
+    opacity: 0.9;
+    transform: translate(-50%, -50%) scale(0.4);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(6.5);
+  }
+}
+
+@keyframes loveParticleFly {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) translate3d(0, 0, 0) scale(0.4) rotate(0deg);
+  }
+  65% {
+    opacity: 1;
+    transform: translate(-50%, -50%) translate3d(var(--tx), var(--ty), 0) scale(1.15) rotate(var(--rot));
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) translate3d(calc(var(--tx) * 1.25), calc(var(--ty) * 1.25), 0) scale(0.35) rotate(var(--rot));
+  }
+}
+
+.page-transition-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 9990;
+  background: radial-gradient(circle at center, #fdede3 0%, #fbf8f4 70%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.24s ease;
+}
+
+.page-transition-curtain.active {
+  opacity: 1;
+  pointer-events: auto;
+}

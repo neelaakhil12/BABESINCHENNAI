@@ -127,7 +127,7 @@
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="15 18 9 12 15 6"/></svg>
           </button>
 
-          <div class="companion-slide-frame" id="companion-slide-card" onclick="openCurrentSlideProfile()">
+          <div class="companion-slide-frame" id="companion-slide-card" onclick="openCurrentSlideProfile(event)">
             <img id="comp-slide-img" src="assets/models/profile-01.png" alt="Featured Companion" />
             <div class="companion-slide-caption">
               <div>
@@ -339,9 +339,9 @@
       document.getElementById('comp-slide-area').textContent = `${m.area} • Verified`;
     }
 
-    window.openCurrentSlideProfile = function () {
+    window.openCurrentSlideProfile = function (ev) {
       const m = sliderModels[compIdx];
-      window.location.href = `profile.html?id=${encodeURIComponent(m.id)}`;
+      triggerLoveBlastAndNavigate(ev?.clientX ?? window.innerWidth / 2, ev?.clientY ?? window.innerHeight / 2, `profile.html?id=${encodeURIComponent(m.id)}`);
     };
 
     document.getElementById('comp-prev').addEventListener('click', () => updateCompSlide(compIdx - 1));
