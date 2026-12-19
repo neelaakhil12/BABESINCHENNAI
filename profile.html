@@ -274,16 +274,25 @@
     ];
 
     let revStart = 0;
+    let revAutoTimer = null;
+
+    function getVisibleReviewCount() {
+      return window.innerWidth <= 768 ? 1 : window.innerWidth <= 1024 ? 2 : 3;
+    }
+
+    function updateReviewTrackPosition() {
+      const track = document.getElementById('reviews-cards-track');
+      if (!track) return;
+      const vis = getVisibleReviewCount();
+      const maxIndex = Math.max(0, profileReviews.length - vis);
+      if (revStart > maxIndex) revStart = 0;
+      if (revStart < 0) revStart = maxIndex;
+      const stepPct = 100 / vis;
+      track.style.transform = `translate3d(-${revStart * stepPct}%, 0, 0)`;
+    }
 
     function renderReviewsSection() {
       const root = document.getElementById('profile-reviews-root');
-      const visibleCount = window.innerWidth <= 768 ? 1 : window.innerWidth <= 1024 ? 2 : 3;
-      const cards = [];
-      for (let i = 0; i < visibleCount; i++) {
-        const idx = (revStart + i) % profileReviews.length;
-        cards.push({ ...profileReviews[idx], idx });
-      }
-
       root.innerHTML = `
         <div class="container">
           <div class="reviews-header reveal-down">
@@ -305,42 +314,46 @@
               <button class="reviews-write-btn" onclick="openWriteReviewModal()">Write a review</button>
             </div>
 
-            <!-- Right 3-Card Animated Carousel -->
+            <!-- Right Smooth Auto-Sliding Review Carousel -->
             <div class="reviews-carousel-wrap reveal-right">
-              <button class="rev-nav-arrow prev" onclick="shiftReviews(-1)" aria-label="Previous reviews">
+              <button class="rev-nav-arrow prev" onclick="shiftReviews(-1)" aria-label="Previous review">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
               </button>
 
-              <div class="reviews-cards-track" id="reviews-cards-track">
-                ${cards
-                  .map(
-                    (r, pos) => `
-                      <article class="review-card-item" style="animation-delay: ${pos * 90}ms;">
-                        <div class="rev-card-head">
-                          <div class="rev-author-wrap">
-                            <span class="rev-avatar" style="background:${r.color};">${r.initials}</span>
-                            <div>
-                              <strong>${r.name}</strong>
-                              <small>${r.time}</small>
+              <div class="reviews-viewport">
+                <div class="reviews-cards-track" id="reviews-cards-track">
+                  ${profileReviews
+                    .map(
+                      (r, idx) => `
+                        <div class="review-slide-slot">
+                          <article class="review-card-item">
+                            <div class="rev-card-head">
+                              <div class="rev-author-wrap">
+                                <span class="rev-avatar" style="background:${r.color};">${r.initials}</span>
+                                <div>
+                                  <strong>${r.name}</strong>
+                                  <small>${r.time}</small>
+                                </div>
+                              </div>
+                              <span class="rev-verified-g" title="Verified Client Review">★</span>
                             </div>
-                          </div>
-                          <span class="rev-verified-g" title="Verified Client Review">★</span>
-                        </div>
 
-                        <div class="rev-stars-row">
-                          <span class="reviews-stars">★★★★★</span>
-                          <span class="rev-blue-check" title="Verified">✓</span>
-                        </div>
+                            <div class="rev-stars-row">
+                              <span class="reviews-stars">★★★★★</span>
+                              <span class="rev-blue-check" title="Verified">✓</span>
+                            </div>
 
-                        <p class="rev-text" id="rev-text-${r.idx}">${r.short}</p>
-                        <button class="rev-read-more" onclick="toggleReviewFull(${r.idx}, this)">Read more</button>
-                      </article>
-                    `
-                  )
-                  .join('')}
+                            <p class="rev-text" id="rev-text-${idx}">${r.short}</p>
+                            <button class="rev-read-more" onclick="toggleReviewFull(${idx}, this)">Read more</button>
+                          </article>
+                        </div>
+                      `
+                    )
+                    .join('')}
+                </div>
               </div>
 
-              <button class="rev-nav-arrow next" onclick="shiftReviews(1)" aria-label="Next reviews">
+              <button class="rev-nav-arrow next" onclick="shiftReviews(1)" aria-label="Next review">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
               </button>
             </div>
@@ -351,11 +364,21 @@
           </div>
         </div>
       `;
+      updateReviewTrackPosition();
+    }
+
+    function startReviewAutoSlide() {
+      clearInterval(revAutoTimer);
+      revAutoTimer = setInterval(() => {
+        revStart += 1;
+        updateReviewTrackPosition();
+      }, 3800);
     }
 
     window.shiftReviews = function (dir) {
-      revStart = (revStart + dir + profileReviews.length) % profileReviews.length;
-      renderReviewsSection();
+      revStart += dir;
+      updateReviewTrackPosition();
+      startReviewAutoSlide();
     };
 
     window.toggleReviewFull = function (idx, btn) {
@@ -400,17 +423,18 @@
         revStart = 0;
         closeGlobalModal();
         renderReviewsSection();
+        startReviewAutoSlide();
         showToast('Thank you! Your review has been added.');
       });
       backdrop.classList.add('open');
     };
 
     renderReviewsSection();
-    let revTimer = setInterval(() => shiftReviews(1), 5500);
-    document.getElementById('profile-reviews-root').addEventListener('mouseenter', () => clearInterval(revTimer));
-    document.getElementById('profile-reviews-root').addEventListener('mouseleave', () => {
-      revTimer = setInterval(() => shiftReviews(1), 5500);
-    });
+    startReviewAutoSlide();
+    window.addEventListener('resize', updateReviewTrackPosition);
+    const revRootEl = document.getElementById('profile-reviews-root');
+    revRootEl.addEventListener('mouseenter', () => clearInterval(revAutoTimer));
+    revRootEl.addEventListener('mouseleave', startReviewAutoSlide);
   </script>
 </body>
 </html>

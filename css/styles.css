@@ -5556,3 +5556,49 @@ section {
   white-space: nowrap;
   flex-shrink: 0;
 }
+
+
+/* ==========================================================================
+   SMOOTH CONTINUOUS HORIZONTAL SLIDE TRACK FOR PROFILE REVIEWS
+   ========================================================================== */
+.reviews-viewport {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  padding: 6px 0;
+}
+
+.reviews-cards-track {
+  display: flex !important;
+  gap: 0 !important;
+  transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.review-slide-slot {
+  flex: 0 0 33.3333%;
+  width: 33.3333%;
+  padding: 0 9px;
+  box-sizing: border-box;
+  display: flex;
+}
+
+.review-slide-slot .review-card-item {
+  width: 100%;
+  animation: none;
+}
+
+@media (max-width: 1024px) {
+  .review-slide-slot {
+    flex: 0 0 50%;
+    width: 50%;
+  }
+}
+
+@media (max-width: 768px) {
+  .review-slide-slot {
+    flex: 0 0 100%;
+    width: 100%;
+    padding: 0 4px;
+  }
+}
