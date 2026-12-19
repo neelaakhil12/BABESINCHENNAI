@@ -6,22 +6,22 @@
 @import url('https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
 
 :root {
-  --bg-ivory: #fbf8f4;
-  --bg-champagne: #d6b39d;
-  --bg-champagne-deep: #c79f87;
-  --bg-blush: #fdede3;
-  --bg-espresso: #1e1713;
-  --bg-noir: #110d0a;
+  --bg-ivory: #faf9f7;
+  --bg-champagne: #2c1119;
+  --bg-champagne-deep: #c8a258;
+  --bg-blush: #f4edf0;
+  --bg-espresso: #1c0c12;
+  --bg-noir: #12070b;
   --bg-white: #ffffff;
 
-  --accent-gold: #c79f87;
-  --accent-bronze: #a67c63;
-  --border-light: rgba(30, 23, 19, 0.14);
-  --border-champagne: rgba(166, 124, 99, 0.36);
+  --accent-gold: #d4af63;
+  --accent-bronze: #8c2f47;
+  --border-light: rgba(44, 17, 25, 0.12);
+  --border-champagne: rgba(200, 162, 88, 0.45);
 
-  --text-dark: #1d1714;
-  --text-body: #3e342e;
-  --text-muted: #76675e;
+  --text-dark: #1d1115;
+  --text-body: #423137;
+  --text-muted: #786269;
   --text-white: #ffffff;
 
   --whatsapp-green: #16a34a;
@@ -2894,4 +2894,105 @@ body {
 .luxury-menu-overlay.open .luxury-menu-card .luxury-menu-footer {
   opacity: 1;
   transform: translate3d(0, 0, 0);
+}
+
+
+/* ==========================================================================
+   ORIGINAL BABESINCHENAI PALETTE: ROYAL BURGUNDY VELVET & ANTIQUE GOLD
+   Replaces reference nude/tan color with signature Cartier-inspired luxury theme
+   ========================================================================== */
+.split-champagne-section,
+.split-text-col,
+.companions-slider-section,
+.testimonials-champagne-section,
+.landmark-banner {
+  background: linear-gradient(135deg, #35131e 0%, #240c14 100%) !important;
+  color: #ffffff;
+}
+
+.split-text-col .editorial-heading,
+.companions-slider-section .editorial-heading,
+.testimonials-champagne-section .editorial-heading,
+.landmark-body .editorial-heading,
+.landmark-body .font-display {
+  color: #f3d796 !important;
+}
+
+.split-text-col .split-lead {
+  color: #ffffff;
+}
+
+.split-text-col .split-copy,
+.companions-slider-section .split-copy,
+.landmark-body p,
+.landmark-body li {
+  color: rgba(255, 255, 255, 0.84);
+}
+
+.split-text-col .btn-outline-noir,
+.companions-slider-section .btn-outline-noir {
+  color: #f3d796;
+  border-color: #d4af63;
+}
+
+.split-text-col .btn-outline-noir:hover,
+.companions-slider-section .btn-outline-noir:hover {
+  background: #d4af63;
+  color: #1c0c12;
+  border-color: #d4af63;
+}
+
+.companions-slider-section .slider-arrow-btn {
+  border-color: rgba(243, 215, 150, 0.55);
+  color: #f3d796;
+}
+
+.companions-slider-section .slider-arrow-btn:hover {
+  background: #d4af63;
+  color: #1c0c12;
+  border-color: #d4af63;
+}
+
+.scroll-progress-bar {
+  background: linear-gradient(90deg, #8c2f47 0%, #d4af63 50%, #f3d796 100%);
+}
+
+.site-header.scrolled,
+body.inner-page .site-header {
+  background: rgba(24, 9, 14, 0.95);
+}
+
+.site-footer {
+  background: #14070b;
+}
+
+.footer-col h4 {
+  color: #e5c377;
+}
+
+.mobile-bottom-nav {
+  background: rgba(20, 7, 11, 0.97);
+  border-top-color: rgba(212, 175, 99, 0.35);
+}
+
+.mobile-nav-item.active {
+  color: #f3d796;
+}
+
+.mobile-nav-item.active::after {
+  background: #d4af63;
+}
+
+.bio-tier-badge,
+.showcase-rating-pill {
+  background: linear-gradient(135deg, #e7c980 0%, #c8a258 100%);
+  color: #1c0c12;
+}
+
+.why-pillar-card {
+  border-top-color: #8c2f47;
+}
+
+.page-transition-curtain {
+  background: radial-gradient(circle at center, #f4edf0 0%, #faf9f7 70%);
 }
