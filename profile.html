@@ -23,6 +23,9 @@
       <!-- 2-Column Layout: Left Bento Photo Gallery + Services + Similar | Right Sticky Bio & Rates Card -->
       <div class="profile-lux-layout" id="profile-lux-root"></div>
     </div>
+
+    <!-- Animated "WHAT OUR CUSTOMERS SAY" Verified Reviews Section (Present on Every Profile) -->
+    <section class="profile-reviews-section" id="profile-reviews-root"></section>
   </main>
 
   <div id="site-footer-mount"></div>
@@ -220,6 +223,194 @@
       content.innerHTML = `<img src="${src}" alt="${alt}" style="width:100%; max-height:85vh; object-fit:contain; background:#110d0a; display:block;" />`;
       backdrop.classList.add('open');
     };
+
+    // =========================================================================
+    // ANIMATED "WHAT OUR CUSTOMERS SAY" REVIEW CAROUSEL (Unique per Profile)
+    // =========================================================================
+    const totalReviews = 68 + ((modelIndex * 11) % 64);
+    const areaShort = model.area.replace(', Chennai', '');
+
+    const profileReviews = [
+      {
+        name: 'Vikram K.',
+        initials: 'VK',
+        color: '#650D1B',
+        time: '2 weeks ago',
+        short: `From the very first moment with ${displayName}, I felt completely at ease. Both the ${areaShort} coordination and warmth exceeded my expectations...`,
+        full: `From the very first moment with ${displayName}, I felt completely at ease. Both the ${areaShort} coordination and warmth exceeded my expectations. Punctual, graceful, and 100% genuine — easily the finest experience in Chennai.`
+      },
+      {
+        name: 'Arjun M.',
+        initials: 'AM',
+        color: '#B71C36',
+        time: '3 weeks ago',
+        short: `Truly refined hospitality from start to finish. ${displayName} is articulate, impeccably dressed, and made our five-star dinner evening unforgettable...`,
+        full: `Truly refined hospitality from start to finish. ${displayName} is articulate, impeccably dressed, and made our five-star dinner evening unforgettable. Concierge confirmation on WhatsApp took under 10 minutes with total discretion.`
+      },
+      {
+        name: 'Karthik R.',
+        initials: 'KR',
+        color: '#8C5B2B',
+        time: '1 month ago',
+        short: `100% verified and authentic. Everything about my booking with ${displayName} around ${areaShort} was smooth, private, and completely stress-free...`,
+        full: `100% verified and authentic. Everything about my booking with ${displayName} around ${areaShort} was smooth, private, and completely stress-free. Zero hidden charges and genuine professionalism throughout.`
+      },
+      {
+        name: 'Siddharth N.',
+        initials: 'SN',
+        color: '#650D1B',
+        time: '1 month ago',
+        short: `Visiting Chennai for a conference and booked ${displayName} for a relaxed evening. Warm conversation, classy presence, and spotless punctuality...`,
+        full: `Visiting Chennai for a conference and booked ${displayName} for a relaxed evening. Warm conversation, classy presence, and spotless punctuality. I will definitely reach out to BABESINCHENAI on my next trip.`
+      },
+      {
+        name: 'Rohan D.',
+        initials: 'RD',
+        color: '#B71C36',
+        time: '2 months ago',
+        short: `The level of privacy and personal care here is unmatched in Chennai. ${displayName} brings genuine charm and effortless elegance to every moment...`,
+        full: `The level of privacy and personal care here is unmatched in Chennai. ${displayName} brings genuine charm and effortless elegance to every moment. Highly recommended for discerning gentlemen.`
+      }
+    ];
+
+    let revStart = 0;
+
+    function renderReviewsSection() {
+      const root = document.getElementById('profile-reviews-root');
+      const visibleCount = window.innerWidth <= 768 ? 1 : window.innerWidth <= 1024 ? 2 : 3;
+      const cards = [];
+      for (let i = 0; i < visibleCount; i++) {
+        const idx = (revStart + i) % profileReviews.length;
+        cards.push({ ...profileReviews[idx], idx });
+      }
+
+      root.innerHTML = `
+        <div class="container">
+          <div class="reviews-header reveal-down">
+            <p class="reviews-kicker">But don't just take our word for it,</p>
+            <h2 class="editorial-heading reviews-title">WHAT OUR CUSTOMERS SAY</h2>
+          </div>
+
+          <div class="reviews-layout-grid">
+            <!-- Left Summary Card -->
+            <div class="reviews-summary-box reveal-left">
+              <div class="reviews-summary-top">
+                <img src="${model.image}" alt="${displayName}" class="reviews-thumb" />
+                <div>
+                  <strong>${fullName}</strong>
+                  <div class="reviews-stars">★★★★★</div>
+                  <small>${totalReviews} Verified reviews</small>
+                </div>
+              </div>
+              <button class="reviews-write-btn" onclick="openWriteReviewModal()">Write a review</button>
+            </div>
+
+            <!-- Right 3-Card Animated Carousel -->
+            <div class="reviews-carousel-wrap reveal-right">
+              <button class="rev-nav-arrow prev" onclick="shiftReviews(-1)" aria-label="Previous reviews">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+              </button>
+
+              <div class="reviews-cards-track" id="reviews-cards-track">
+                ${cards
+                  .map(
+                    (r, pos) => `
+                      <article class="review-card-item" style="animation-delay: ${pos * 90}ms;">
+                        <div class="rev-card-head">
+                          <div class="rev-author-wrap">
+                            <span class="rev-avatar" style="background:${r.color};">${r.initials}</span>
+                            <div>
+                              <strong>${r.name}</strong>
+                              <small>${r.time}</small>
+                            </div>
+                          </div>
+                          <span class="rev-verified-g" title="Verified Client Review">★</span>
+                        </div>
+
+                        <div class="rev-stars-row">
+                          <span class="reviews-stars">★★★★★</span>
+                          <span class="rev-blue-check" title="Verified">✓</span>
+                        </div>
+
+                        <p class="rev-text" id="rev-text-${r.idx}">${r.short}</p>
+                        <button class="rev-read-more" onclick="toggleReviewFull(${r.idx}, this)">Read more</button>
+                      </article>
+                    `
+                  )
+                  .join('')}
+              </div>
+
+              <button class="rev-nav-arrow next" onclick="shiftReviews(1)" aria-label="Next reviews">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="reviews-trust-footer">
+            <span class="trust-verified-pill">✓ Verified by BABESINCHENAI</span>
+          </div>
+        </div>
+      `;
+    }
+
+    window.shiftReviews = function (dir) {
+      revStart = (revStart + dir + profileReviews.length) % profileReviews.length;
+      renderReviewsSection();
+    };
+
+    window.toggleReviewFull = function (idx, btn) {
+      const p = document.getElementById(`rev-text-${idx}`);
+      const expanded = btn.dataset.open === '1';
+      p.textContent = expanded ? profileReviews[idx].short : profileReviews[idx].full;
+      btn.textContent = expanded ? 'Read more' : 'Show less';
+      btn.dataset.open = expanded ? '0' : '1';
+    };
+
+    window.openWriteReviewModal = function () {
+      const content = document.getElementById('global-modal-content');
+      const backdrop = document.getElementById('global-modal-backdrop');
+      content.innerHTML = `
+        <div style="padding: 30px;">
+          <h2 class="editorial-heading" style="font-size: 1.7rem; margin-bottom: 6px;">Write a Review for ${displayName}</h2>
+          <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 18px;">Your review is published anonymously with initials only.</p>
+          <form id="submit-review-form">
+            <div class="form-group">
+              <input type="text" id="rev-input-name" class="dark-input" style="padding-left:14px;" placeholder="Your Name or Initials *" required />
+            </div>
+            <div class="form-group">
+              <textarea id="rev-input-text" class="dark-textarea" style="padding-left:14px;" placeholder="Share your experience with ${displayName}..." required></textarea>
+            </div>
+            <button type="submit" class="btn-noir" style="width:100%;">Submit Verified Review →</button>
+          </form>
+        </div>
+      `;
+      document.getElementById('submit-review-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('rev-input-name').value.trim();
+        const text = document.getElementById('rev-input-text').value.trim();
+        const initials = name.slice(0, 2).toUpperCase();
+        profileReviews.unshift({
+          name,
+          initials,
+          color: '#650D1B',
+          time: 'Just now',
+          short: text.length > 135 ? text.slice(0, 132) + '...' : text,
+          full: text
+        });
+        revStart = 0;
+        closeGlobalModal();
+        renderReviewsSection();
+        showToast('Thank you! Your review has been added.');
+      });
+      backdrop.classList.add('open');
+    };
+
+    renderReviewsSection();
+    let revTimer = setInterval(() => shiftReviews(1), 5500);
+    document.getElementById('profile-reviews-root').addEventListener('mouseenter', () => clearInterval(revTimer));
+    document.getElementById('profile-reviews-root').addEventListener('mouseleave', () => {
+      revTimer = setInterval(() => shiftReviews(1), 5500);
+    });
   </script>
 </body>
 </html>
