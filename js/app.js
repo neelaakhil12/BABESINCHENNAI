@@ -156,25 +156,27 @@
           </div>
         </header>
 
-        <div class="luxury-menu-overlay" id="mobile-drawer" aria-label="Full Navigation Menu">
-          <button class="luxury-menu-close" id="close-drawer-btn" aria-label="Close menu">${ICONS.close}</button>
-          <img src="${DATA.brand.logo}" alt="${DATA.brand.name}" style="height: 54px; margin-bottom: 26px; object-fit: contain;" />
-          <nav class="luxury-menu-links">
-            <a href="index.html" class="${activePage === 'home' ? 'active' : ''}">Home</a>
-            <a href="services.html" class="${activePage === 'services' ? 'active' : ''}">Services</a>
-            <a href="models.html" class="${activePage === 'models' ? 'active' : ''}">Profiles</a>
-            <a href="why-us.html" class="${activePage === 'why-us' ? 'active' : ''}">Why Us</a>
-            <a href="blogs.html" class="${activePage === 'blogs' ? 'active' : ''}">Blogs</a>
-            <a href="faq.html" class="${activePage === 'faq' ? 'active' : ''}">FAQ</a>
-            <a href="about.html" class="${activePage === 'about' ? 'active' : ''}">About</a>
-          </nav>
-          <div class="luxury-menu-footer">
-            <button class="btn-noir" style="background:var(--bg-champagne); color:var(--text-dark); border-color:var(--bg-champagne);" onclick="closeDrawer(); openBookingModal()">
-              Make Booking
-            </button>
-            <a href="https://wa.me/${DATA.brand.phoneRaw}" target="_blank" rel="noopener" class="btn-noir" style="border-color:rgba(255,255,255,0.4);">
-              ${ICONS.whatsapp} WhatsApp Concierge
-            </a>
+        <div class="luxury-menu-overlay" id="mobile-drawer" aria-label="Full Navigation Menu" onclick="if(event.target===this) closeDrawer()">
+          <div class="luxury-menu-card">
+            <button class="luxury-menu-close" id="close-drawer-btn" aria-label="Close menu">${ICONS.close}</button>
+            <img src="${DATA.brand.logo}" alt="${DATA.brand.name}" class="luxury-menu-logo" />
+            <nav class="luxury-menu-links">
+              <a href="index.html" class="${activePage === 'home' ? 'active' : ''}">Home</a>
+              <a href="services.html" class="${activePage === 'services' ? 'active' : ''}">Services</a>
+              <a href="models.html" class="${activePage === 'models' ? 'active' : ''}">Profiles</a>
+              <a href="why-us.html" class="${activePage === 'why-us' ? 'active' : ''}">Why Us</a>
+              <a href="blogs.html" class="${activePage === 'blogs' ? 'active' : ''}">Blogs</a>
+              <a href="faq.html" class="${activePage === 'faq' ? 'active' : ''}">FAQ</a>
+              <a href="about.html" class="${activePage === 'about' ? 'active' : ''}">About</a>
+            </nav>
+            <div class="luxury-menu-footer">
+              <button class="btn-noir" style="width:100%;" onclick="closeDrawer(); openBookingModal()">
+                Make Booking
+              </button>
+              <a href="https://wa.me/${DATA.brand.phoneRaw}" target="_blank" rel="noopener" class="showcase-btn-wa" style="width:100%; border-radius:0;">
+                ${ICONS.whatsapp} WhatsApp Concierge
+              </a>
+            </div>
           </div>
         </div>
 
