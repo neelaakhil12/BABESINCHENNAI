@@ -142,26 +142,14 @@
       headerMount.innerHTML = `
         <header class="site-header" id="main-site-header">
           <div class="container header-inner">
-            <div class="header-left-lang">
-              <span class="lang-box">EN</span>
-              <span class="lang-city">CHENNAI</span>
-            </div>
+            <div class="header-left-spacer" aria-hidden="true"></div>
 
             <a href="index.html" class="brand-logo-link" aria-label="${DATA.brand.name} Home">
               <img src="${DATA.brand.logo}" alt="${DATA.brand.name}" class="brand-logo-img" />
             </a>
 
             <div class="header-right-menu">
-              <nav class="desktop-quick-links" aria-label="Quick Navigation">
-                <a href="index.html" class="${activePage === 'home' ? 'active' : ''}">Home</a>
-                <a href="services.html" class="${activePage === 'services' ? 'active' : ''}">Services</a>
-                <a href="models.html" class="${activePage === 'models' ? 'active' : ''}">Profiles</a>
-                <a href="why-us.html" class="${activePage === 'why-us' ? 'active' : ''}">Why Us</a>
-                <a href="blogs.html" class="${activePage === 'blogs' ? 'active' : ''}">Blogs</a>
-                <a href="faq.html" class="${activePage === 'faq' ? 'active' : ''}">FAQ</a>
-                <a href="about.html" class="${activePage === 'about' ? 'active' : ''}">About</a>
-              </nav>
-              <button class="hamburger-btn" id="open-drawer-btn" aria-label="Open full menu">
+              <button class="hamburger-btn" id="open-drawer-btn" aria-label="Open menu">
                 ${ICONS.menu}
               </button>
             </div>
