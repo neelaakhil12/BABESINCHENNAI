@@ -262,33 +262,32 @@
       { passive: true }
     );
 
-    const LEFT_SELECTORS = '.split-media-col, .prior-date-photo, .about-photo-frame, .landmark-photo, .ivory-intro-title-wrap, .pricing-exp-card, .triptych-photo:first-child';
-    const RIGHT_SELECTORS = '.split-text-col, .prior-date-grid > div:last-child, .landmark-body, .ivory-intro-copy, .pricing-rates-card, .triptych-photo:last-child, .companions-slider-stage';
+    const LEFT_SELECTORS = '.split-media-col, .prior-date-photo, .about-photo-frame, .landmark-photo, .ivory-intro-title-wrap, .pricing-exp-card, .triptych-photo:first-child, .profile-bento-main, .profile-gallery-tile:first-child';
+    const RIGHT_SELECTORS = '.split-text-col, .prior-date-grid > div:last-child, .landmark-body, .ivory-intro-copy, .pricing-rates-card, .triptych-photo:last-child, .companions-slider-stage, .profile-sticky-bio, .profile-bento-stack, .profile-gallery-tile:last-child';
+    const DROP_TOP_SELECTORS = '.section-header-center, .section-heading-wrap, .editorial-heading, .blush-marquee-heading, .models-pills-row, .models-results-bar, .mode-tabs-bar, .triptych-center';
+    const POP_SELECTORS = '.rate-row-item, .profile-service-pill, .blush-acc-item, .contact-row-card, .spec-box, .about-feature-item, .trust-item, .exclusive-cta-banner, .similar-card';
 
     const AUTO_ANIMATE_SELECTORS = [
       '.reveal',
       '.reveal-left',
       '.reveal-right',
+      '.reveal-down',
+      '.reveal-pop',
       '.reveal-scale',
       '.model-card',
       '.editorial-service-card',
       '.why-pillar-card',
       '.about-intro-grid',
-      '.about-feature-item',
       '.landmark-banner',
-      '.contact-row-card',
       '.profile-info-box',
-      '.spec-box',
-      '.trust-item',
-      '.exclusive-cta-banner',
-      '.section-heading-wrap',
-      '.models-pills-row',
-      '.models-results-bar',
       '.pagination',
       LEFT_SELECTORS,
-      RIGHT_SELECTORS
+      RIGHT_SELECTORS,
+      DROP_TOP_SELECTORS,
+      POP_SELECTORS
     ].join(',');
 
+    // Re-trigger animations EVERY TIME elements enter/leave viewport while scrolling up or down
     let revealObserver = null;
     if ('IntersectionObserver' in window) {
       revealObserver = new IntersectionObserver(
@@ -296,11 +295,13 @@
           entries.forEach((entry) => {
             if (entry.isIntersecting) {
               entry.target.classList.add('visible');
-              revealObserver.unobserve(entry.target);
+            } else {
+              // Reset once scrolled well out of view so it animates fresh on next scroll
+              entry.target.classList.remove('visible');
             }
           });
         },
-        { threshold: 0.08, rootMargin: '0px 0px -24px 0px' }
+        { threshold: 0.08, rootMargin: '0px 0px -16px 0px' }
       );
     }
 
@@ -312,38 +313,48 @@
         el.dataset.animBound = '1';
 
         const hasExplicit =
-          el.classList.contains('reveal') ||
           el.classList.contains('reveal-left') ||
           el.classList.contains('reveal-right') ||
+          el.classList.contains('reveal-down') ||
+          el.classList.contains('reveal-pop') ||
           el.classList.contains('reveal-scale');
 
         if (!hasExplicit) {
           if (el.matches(LEFT_SELECTORS)) {
+            el.classList.remove('reveal');
             el.classList.add('reveal-left');
           } else if (el.matches(RIGHT_SELECTORS)) {
+            el.classList.remove('reveal');
             el.classList.add('reveal-right');
+          } else if (el.matches(DROP_TOP_SELECTORS)) {
+            el.classList.remove('reveal');
+            el.classList.add('reveal-down');
+          } else if (el.matches(POP_SELECTORS)) {
+            el.classList.remove('reveal');
+            el.classList.add('reveal-pop');
           } else if (
             el.classList.contains('model-card') ||
             el.classList.contains('editorial-service-card') ||
             el.classList.contains('why-pillar-card')
           ) {
-            // Alternate left & right diagonal slide-in for grid cards
+            el.classList.remove('reveal');
             el.classList.add(cardIndex % 2 === 0 ? 'reveal-card-left' : 'reveal-card-right');
-          } else {
+          } else if (!el.classList.contains('reveal')) {
             el.classList.add('anim-item');
           }
         }
 
-        // Smooth staggered cascade for grid cards & specs
+        // Crisp staggered wave timing for grids & lists
         if (
           el.classList.contains('model-card') ||
           el.classList.contains('editorial-service-card') ||
           el.classList.contains('why-pillar-card') ||
-          el.classList.contains('about-feature-item') ||
-          el.classList.contains('spec-box') ||
-          el.classList.contains('trust-item')
+          el.classList.contains('rate-row-item') ||
+          el.classList.contains('profile-service-pill') ||
+          el.classList.contains('blush-acc-item') ||
+          el.classList.contains('similar-card')
         ) {
-          const delay = (cardIndex % 4) * 85;
+          const delay = (cardIndex % 4) * 75;
           el.style.transitionDelay = `${delay}ms`;
           cardIndex++;
         }

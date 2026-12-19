@@ -2555,3 +2555,57 @@ body.profile-dark-page {
     padding: 22px 18px;
   }
 }
+
+
+/* ==========================================================================
+   REPEATABLE EVERY-SCROLL SIDE-SLIDE & TOP-DOWN POP-UP ANIMATIONS
+   ========================================================================== */
+.reveal-left {
+  opacity: 0;
+  transform: translate3d(-72px, 0, 0);
+  transition: opacity 0.72s var(--ease-luxury), transform 0.78s var(--ease-luxury);
+}
+
+.reveal-right {
+  opacity: 0;
+  transform: translate3d(72px, 0, 0);
+  transition: opacity 0.72s var(--ease-luxury), transform 0.78s var(--ease-luxury);
+}
+
+/* Top-down drop-in pop-up animation for headings & headers */
+.reveal-down {
+  opacity: 0;
+  transform: translate3d(0, -44px, 0) scale(0.93);
+  transition: opacity 0.68s var(--ease-luxury), transform 0.76s cubic-bezier(0.34, 1.4, 0.64, 1);
+  will-change: opacity, transform;
+}
+
+/* Springy pop-up scale animation for pills, rates, FAQ & cards */
+.reveal-pop {
+  opacity: 0;
+  transform: translate3d(0, -24px, 0) scale(0.88);
+  transition: opacity 0.62s var(--ease-luxury), transform 0.72s cubic-bezier(0.34, 1.45, 0.64, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-card-left {
+  opacity: 0;
+  transform: translate3d(-52px, 18px, 0) scale(0.95);
+  transition: opacity 0.68s var(--ease-luxury), transform 0.76s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-card-right {
+  opacity: 0;
+  transform: translate3d(52px, 18px, 0) scale(0.95);
+  transition: opacity 0.68s var(--ease-luxury), transform 0.76s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-down.visible,
+.reveal-pop.visible,
+.reveal-left.visible,
+.reveal-right.visible,
+.reveal-card-left.visible,
+.reveal-card-right.visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
