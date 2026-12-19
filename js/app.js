@@ -179,25 +179,6 @@
             </div>
           </div>
         </div>
-
-        <nav class="mobile-bottom-nav" aria-label="Mobile Bottom Navigation">
-          <a href="index.html" class="mobile-nav-item ${activePage === 'home' ? 'active' : ''}">
-            ${ICONS.home}
-            <span>Home</span>
-          </a>
-          <a href="services.html" class="mobile-nav-item ${activePage === 'services' ? 'active' : ''}">
-            ${ICONS.crown}
-            <span>Services</span>
-          </a>
-          <a href="models.html" class="mobile-nav-item ${activePage === 'models' ? 'active' : ''}">
-            ${ICONS.grid}
-            <span>Profiles</span>
-          </a>
-          <a href="contact.html" class="mobile-nav-item ${activePage === 'contact' || activePage === 'about' || activePage === 'faq' || activePage === 'blogs' || activePage === 'why-us' ? 'active' : ''}">
-            ${ICONS.phone}
-            <span>Contact</span>
-          </a>
-        </nav>
       `;
 
       const drawer = document.getElementById('mobile-drawer');
