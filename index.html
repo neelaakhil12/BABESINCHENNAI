@@ -127,15 +127,8 @@
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="15 18 9 12 15 6"/></svg>
           </button>
 
-          <div class="companion-slide-frame" id="companion-slide-card" onclick="openCurrentSlideProfile(event)">
-            <img id="comp-slide-img" src="assets/models/profile-01.png" alt="Featured Companion" />
-            <div class="companion-slide-caption">
-              <div>
-                <h4 id="comp-slide-name">Riya / 25</h4>
-                <p id="comp-slide-area">T. Nagar, Chennai • Verified</p>
-              </div>
-              <span style="font-size:0.74rem; letter-spacing:0.12em; text-transform:uppercase; border-bottom:1px solid #fff;">View →</span>
-            </div>
+          <div class="companion-slide-frame" id="companion-slide-card">
+            <div class="companion-slides-track" id="companion-slides-track"></div>
           </div>
 
           <button class="slider-arrow-btn" id="comp-next" aria-label="Next model">
@@ -321,31 +314,52 @@
   <script>
     initLayout('home');
 
-    // 1. Companions Interactive Portrait Slider
-    const sliderModels = BABES_DATA.models.slice(0, 12);
+    // 1. Companions Slow-Motion Auto-Sliding Carousel (One After Another)
+    const sliderModels = BABES_DATA.models.slice(0, 16);
+    const compTrack = document.getElementById('companion-slides-track');
+    const compFrame = document.getElementById('companion-slide-card');
     let compIdx = 0;
+
+    compTrack.innerHTML = sliderModels
+      .map(
+        (m) => `
+          <div class="companion-slide-item" onclick="triggerLoveBlastAndNavigate(event.clientX, event.clientY, 'profile.html?id=${encodeURIComponent(m.id)}')">
+            <img src="${m.image}" alt="${m.fullName}" loading="lazy" />
+            <div class="companion-slide-caption">
+              <div>
+                <h4>${m.name} / ${m.age}</h4>
+                <p>${m.area} • Verified</p>
+              </div>
+              <span class="slide-view-link">VIEW →</span>
+            </div>
+          </div>
+        `
+      )
+      .join('');
 
     function updateCompSlide(idx) {
       compIdx = (idx + sliderModels.length) % sliderModels.length;
-      const m = sliderModels[compIdx];
-      const img = document.getElementById('comp-slide-img');
-      img.style.opacity = '0.35';
-      setTimeout(() => {
-        img.src = m.image;
-        img.alt = m.fullName;
-        img.style.opacity = '1';
-      }, 140);
-      document.getElementById('comp-slide-name').textContent = `${m.name} / ${m.age}`;
-      document.getElementById('comp-slide-area').textContent = `${m.area} • Verified`;
+      compTrack.style.transform = `translate3d(-${compIdx * 100}%, 0, 0)`;
     }
 
-    window.openCurrentSlideProfile = function (ev) {
-      const m = sliderModels[compIdx];
-      triggerLoveBlastAndNavigate(ev?.clientX ?? window.innerWidth / 2, ev?.clientY ?? window.innerHeight / 2, `profile.html?id=${encodeURIComponent(m.id)}`);
-    };
+    let compAutoTimer = setInterval(() => updateCompSlide(compIdx + 1), 3400);
 
-    document.getElementById('comp-prev').addEventListener('click', () => updateCompSlide(compIdx - 1));
-    document.getElementById('comp-next').addEventListener('click', () => updateCompSlide(compIdx + 1));
+    function resetCompTimer() {
+      clearInterval(compAutoTimer);
+      compAutoTimer = setInterval(() => updateCompSlide(compIdx + 1), 3400);
+    }
+
+    document.getElementById('comp-prev').addEventListener('click', () => {
+      updateCompSlide(compIdx - 1);
+      resetCompTimer();
+    });
+    document.getElementById('comp-next').addEventListener('click', () => {
+      updateCompSlide(compIdx + 1);
+      resetCompTimer();
+    });
+
+    compFrame.addEventListener('mouseenter', () => clearInterval(compAutoTimer));
+    compFrame.addEventListener('mouseleave', resetCompTimer);
     updateCompSlide(0);
 
     // 2. Verified Chennai Profiles Grid (8 cards, 2/row Mobile, 4/row Desktop)
