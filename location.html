@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Locations — BABESINCHENAI</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="inner-page">
+  <div id="site-header-mount"></div>
+
+  <!-- Hero -->
+  <section class="page-hero">
+    <div class="hero-bg-layer">
+      <img src="assets/models/profile-16.png" alt="BABESINCHENAI Chennai Locations" class="hero-bg-img" />
+      <div class="hero-bg-overlay"></div>
+    </div>
+    <div class="container">
+      <div class="page-hero-content">
+        <h1 class="page-hero-title">CHENNAI LOCATIONS</h1>
+        <p class="page-hero-sub">Prime Five-Star Hotels, Private Suites &amp; Upscale Neighborhoods Across Chennai</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Editorial Intro -->
+  <section class="ivory-intro-section">
+    <div class="container">
+      <div class="ivory-intro-grid reveal">
+        <div class="ivory-intro-title-wrap">
+          <h2 class="editorial-heading">PRIME AREAS<br />WE SERVE</h2>
+        </div>
+        <p class="ivory-intro-copy">
+          Whether you are staying at a five-star business hotel in Guindy or Nungambakkam, hosting a private evening in
+          Alwarpet or Boat Club, or relaxing along ECR and OMR, <strong>BABESINCHENAI</strong> offers punctual, completely
+          discreet Incall &amp; Outcall coordination across every major neighborhood in Chennai, 24/7.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 14 Chennai Areas Grid -->
+  <section class="section-block" style="background: #FFFAF5; padding-top: 24px;">
+    <div class="container">
+      <div class="section-header-center reveal">
+        <h2 class="editorial-heading">EXPLORE BY NEIGHBORHOOD</h2>
+        <div class="section-divider-thin"></div>
+        <p>Select your preferred Chennai area to browse available verified profiles or check live availability on WhatsApp.</p>
+      </div>
+
+      <div class="editorial-cards-grid-3" id="locations-grid"></div>
+    </div>
+  </section>
+
+  <!-- 50/50 Deep Maroon Split: Five-Star Hotel Coordination -->
+  <section class="split-champagne-section reveal">
+    <div class="split-media-col">
+      <img src="assets/models/profile-25.png" alt="Five-Star Hotel Coordination in Chennai" loading="lazy" />
+    </div>
+    <div class="split-text-col">
+      <h2 class="editorial-heading">FIVE-STAR HOTEL<br />&amp; SUITE READY</h2>
+      <p class="split-lead">Punctual, discreet arrival across Chennai's finest hospitality hubs.</p>
+      <p class="split-copy">
+        Our concierge coordinates smoothly with every major hotel district — from Anna Salai, Nungambakkam, and Guindy
+        to OMR IT Corridor and ECR beachfront resorts. Simply share your area and timing on WhatsApp for live confirmation within 15 minutes.
+      </p>
+      <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top: 14px;">
+        <a href="models.html" class="btn-outline-noir">Browse All Profiles</a>
+        <a href="https://wa.me/919876543210?text=Hi%20BABESINCHENAI%2C%20I%20would%20like%20to%20check%20available%20models%20in%20my%20Chennai%20area." target="_blank" rel="noopener" class="showcase-btn-wa" style="padding:12px 24px;">
+          WhatsApp Concierge
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    initLayout('location');
+
+    const CHENNAI_AREAS = [
+      { name: 'Nungambakkam', tag: 'Five-Star Hotels & Fine Dining', eta: '15–25 mins', desc: 'Premier upscale hub for luxury hotels, rooftop lounges, and discreet private suites.' },
+      { name: 'T. Nagar', tag: 'Central Chennai & Suites', eta: '15–25 mins', desc: 'Centrally connected with serene private Incall suites and quick Outcall coordination.' },
+      { name: 'Adyar', tag: 'South Chennai Elegance', eta: '20–30 mins', desc: 'Peaceful leafy neighborhood ideal for refined private evenings and upscale residences.' },
+      { name: 'Guindy', tag: 'Five-Star Business Hub', eta: '15–25 mins', desc: 'Home to Chennai’s iconic luxury five-star hotels — popular with executive travelers.' },
+      { name: 'Alwarpet', tag: 'Boutique Dining & Residences', eta: '15–25 mins', desc: 'Exclusive central locality featuring boutique lounges and private luxury hospitality.' },
+      { name: 'Anna Nagar', tag: 'West Chennai Upscale', eta: '20–30 mins', desc: 'Spacious, well-connected residential avenues with dedicated verified availability.' },
+      { name: 'Boat Club Road', tag: 'Ultra-Luxury Enclave', eta: '15–25 mins', desc: 'Chennai’s most prestigious residential enclave with VIP-tier discreet service.' },
+      { name: 'Velachery', tag: 'South Business & Hotels', eta: '20–35 mins', desc: 'Modern hotels and upscale apartments with swift evening dispatch.' },
+      { name: 'OMR IT Corridor', tag: 'Corporate & Tech Hubs', eta: '25–40 mins', desc: 'Serving Sholinganallur, Perungudi, and Thoraipakkam business hotels 24/7.' },
+      { name: 'ECR Coastal Road', tag: 'Beachfront Resorts & Villas', eta: '30–45 mins', desc: 'Ideal for coastal weekend getaways, private villas, and relaxed resort evenings.' },
+      { name: 'Besant Nagar', tag: 'Seaside Charm', eta: '20–30 mins', desc: 'Relaxed coastal ambiance near Elliot’s Beach with curated independent profiles.' },
+      { name: 'Mylapore', tag: 'Heritage & Central Access', eta: '15–25 mins', desc: 'Minutes from Alwarpet, Santhome, and Marina hospitality corridors.' },
+      { name: 'Kilpauk', tag: 'Central North Chennai', eta: '20–30 mins', desc: 'Convenient central neighborhood with verified profiles available day and night.' },
+      { name: 'Porur', tag: 'West Tech & Hotels', eta: '25–35 mins', desc: 'Quick, punctual Outcall coordination for western Chennai corporate stays.' }
+    ];
+
+    const phoneRaw = BABES_DATA.brand.phoneRaw;
+    document.getElementById('locations-grid').innerHTML = CHENNAI_AREAS.map((area) => {
+      const waText = encodeURIComponent(`Hi BABESINCHENAI, please share available verified models in ${area.name}, Chennai.`);
+      return `
+        <article class="why-pillar-card reveal">
+          <span class="service-num">${area.tag} • ETA ${area.eta}</span>
+          <h3 class="font-display">${area.name}</h3>
+          <p style="margin-bottom: 18px;">${area.desc}</p>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:auto;">
+            <a href="models.html" class="btn-noir" style="padding:9px 16px; font-size:0.74rem;">View Profiles →</a>
+            <a href="https://wa.me/${phoneRaw}?text=${waText}" target="_blank" rel="noopener" class="showcase-btn-wa" style="padding:9px 14px; font-size:0.74rem;">WhatsApp</a>
+          </div>
+        </article>
+      `;
+    }).join('');
+  </script>
+</body>
+</html>

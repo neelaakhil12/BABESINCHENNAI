@@ -163,6 +163,7 @@
               <a href="index.html" class="${activePage === 'home' ? 'active' : ''}">Home</a>
               <a href="services.html" class="${activePage === 'services' ? 'active' : ''}">Services</a>
               <a href="models.html" class="${activePage === 'models' ? 'active' : ''}">Profiles</a>
+              <a href="location.html" class="${activePage === 'location' ? 'active' : ''}">Locations</a>
               <a href="why-us.html" class="${activePage === 'why-us' ? 'active' : ''}">Why Us</a>
               <a href="blogs.html" class="${activePage === 'blogs' ? 'active' : ''}">Blogs</a>
               <a href="faq.html" class="${activePage === 'faq' ? 'active' : ''}">FAQ</a>
@@ -397,6 +398,7 @@
                   <li><a href="index.html">Home</a></li>
                   <li><a href="services.html">Services</a></li>
                   <li><a href="models.html">Profiles</a></li>
+                  <li><a href="location.html">Locations</a></li>
                   <li><a href="why-us.html">Why Us</a></li>
                   <li><a href="blogs.html">Blogs</a></li>
                   <li><a href="faq.html">FAQ</a></li>
