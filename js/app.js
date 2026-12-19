@@ -159,7 +159,6 @@
         <div class="luxury-menu-overlay" id="mobile-drawer" aria-label="Full Navigation Menu" onclick="if(event.target===this) closeDrawer()">
           <div class="luxury-menu-card">
             <button class="luxury-menu-close" id="close-drawer-btn" aria-label="Close menu">${ICONS.close}</button>
-            <img src="${DATA.brand.logo}" alt="${DATA.brand.name}" class="luxury-menu-logo" />
             <nav class="luxury-menu-links">
               <a href="index.html" class="${activePage === 'home' ? 'active' : ''}">Home</a>
               <a href="services.html" class="${activePage === 'services' ? 'active' : ''}">Services</a>
