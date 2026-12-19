@@ -3572,3 +3572,275 @@ body.inner-page .site-header {
     justify-content: center;
   }
 }
+
+
+/* ==========================================================================
+   BULLETPROOF MOBILE VIEWPORT & SMALL-SCREEN OVERFLOW PROTECTION
+   Guarantees zero horizontal overflow down to 320px small mobile screens
+   ========================================================================== */
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+section,
+main,
+header,
+footer,
+.container {
+  max-width: 100%;
+}
+
+section {
+  overflow-x: clip;
+}
+
+/* Prevent flex/grid children from forcing horizontal expansion */
+.models-grid > *,
+.editorial-cards-grid-3 > *,
+.pricing-split-grid > *,
+.profile-lux-layout > *,
+.profile-lux-left > *,
+.profile-bento-top > *,
+.profile-gallery-row3 > *,
+.profile-similar-grid > *,
+.reviews-layout-grid > *,
+.reviews-cards-track > *,
+.companions-slider-grid > *,
+.ivory-intro-grid > *,
+.prior-date-grid > *,
+.testimonials-grid > *,
+.footer-grid > * {
+  min-width: 0;
+}
+
+.editorial-heading,
+.section-heading,
+.page-hero-title,
+.up-hero-title,
+.bio-card-name,
+.rev-text,
+.ivory-intro-copy,
+.split-copy {
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 0 14px;
+  }
+
+  /* Tighter side-slide offsets on mobile so animations never push off-screen */
+  .reveal-left { transform: translate3d(-26px, 0, 0); }
+  .reveal-right { transform: translate3d(26px, 0, 0); }
+  .reveal-card-left { transform: translate3d(-20px, 14px, 0) scale(0.97); }
+  .reveal-card-right { transform: translate3d(20px, 14px, 0) scale(0.97); }
+
+  /* Hero on small mobile */
+  .up-hero-content {
+    max-width: 100%;
+    padding-top: 24px;
+  }
+
+  .up-hero-title {
+    font-size: clamp(2.15rem, 10.5vw, 2.9rem);
+  }
+
+  .up-hero-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+    gap: 10px;
+  }
+
+  .up-hero-buttons .btn-noir {
+    min-width: 0;
+    width: 100%;
+    padding: 12px 10px;
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    white-space: normal;
+    text-align: center;
+  }
+
+  /* Companions Slider fits cleanly inside 320px–430px */
+  .companions-slider-stage {
+    gap: 8px;
+    width: 100%;
+  }
+
+  .companions-slider-stage .slider-arrow-btn {
+    width: 34px;
+    height: 34px;
+  }
+
+  .companion-slide-frame {
+    flex: 1;
+    min-width: 0;
+    max-width: calc(100% - 84px);
+  }
+
+  /* 2-Column Model Cards cleanly fit on small mobile (320px+) */
+  .models-grid,
+  .models-grid.list-view {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .model-card-overlay-body {
+    padding: 8px;
+  }
+
+  .model-card-name {
+    font-size: 0.9rem;
+  }
+
+  .model-card-meta {
+    font-size: 0.64rem;
+    gap: 4px;
+  }
+
+  .card-actions-wrap {
+    gap: 4px;
+  }
+
+  .card-view-btn {
+    padding: 5px 4px;
+    font-size: 0.68rem;
+    height: 27px;
+  }
+
+  .card-contact-btn {
+    width: 27px;
+    height: 27px;
+  }
+
+  /* Models Page Toolbar & Pills */
+  .models-results-bar {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .pills-scroll {
+    max-width: 100%;
+  }
+
+  .pill-btn {
+    padding: 8px 14px;
+    font-size: 0.72rem;
+  }
+
+  /* Pricing, Contact & Footer wrap cleanly */
+  .mode-tabs-bar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    width: 100%;
+  }
+
+  .mode-tab-btn {
+    padding: 10px 12px;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .mode-tab-text strong { font-size: 0.8rem; }
+  .mode-tab-text small { font-size: 0.68rem; }
+
+  .pricing-exp-card,
+  .pricing-rates-card {
+    padding: 20px 16px;
+  }
+
+  .rate-row-item {
+    padding: 12px 14px;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .rate-price-val {
+    font-size: 1rem;
+  }
+
+  .contact-row-card {
+    padding: 14px;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  /* Profile Page Bento & Reviews Carousel on Small Screens */
+  .profile-breadcrumb {
+    flex-wrap: wrap;
+    font-size: 0.78rem;
+  }
+
+  .bio-card-header {
+    flex-wrap: wrap;
+  }
+
+  .bio-card-name {
+    font-size: 1.75rem;
+  }
+
+  .bio-rate-row {
+    font-size: 0.82rem;
+    gap: 8px;
+  }
+
+  .reviews-carousel-wrap {
+    gap: 6px;
+    width: 100%;
+  }
+
+  .rev-nav-arrow {
+    width: 30px;
+    height: 30px;
+  }
+
+  .review-card-item {
+    padding: 16px 14px;
+  }
+
+  /* Frosted Menu Box never touches edges */
+  .luxury-menu-card {
+    max-width: calc(100vw - 28px);
+    padding: 40px 20px 22px;
+  }
+
+  .luxury-menu-card .luxury-menu-links a {
+    font-size: 1.32rem;
+  }
+
+  /* Script quote & decorative quotes stay clipped inside bounds */
+  .quote-mark-deco {
+    font-size: 7rem;
+  }
+
+  .footer-bottom {
+    text-align: center;
+    font-size: 0.74rem;
+  }
+}
+
+@media (max-width: 375px) {
+  .container {
+    padding: 0 10px;
+  }
+
+  .models-grid,
+  .models-grid.list-view {
+    gap: 8px;
+  }
+
+  .card-contact-btn {
+    width: 24px;
+    height: 24px;
+  }
+
+  .card-view-btn {
+    font-size: 0.64rem;
+    height: 24px;
+  }
+}
