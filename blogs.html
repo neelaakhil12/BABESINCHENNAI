@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blogs &amp; Journal — BABESINCHENAI</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="inner-page">
+  <div id="site-header-mount"></div>
+
+  <!-- Hero -->
+  <section class="page-hero">
+    <div class="hero-bg-layer">
+      <img src="assets/models/profile-18.png" alt="BABESINCHENAI Luxury Journal" class="hero-bg-img" />
+      <div class="hero-bg-overlay"></div>
+    </div>
+    <div class="container">
+      <div class="page-hero-content">
+        <h1 class="page-hero-title">THE JOURNAL</h1>
+        <p class="page-hero-sub">Chennai Luxury Lifestyle, Etiquette Guides &amp; Five-Star Hospitality Insights</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Blog Articles Grid -->
+  <section class="section-block" style="background: var(--bg-ivory);">
+    <div class="container">
+      <div class="section-header-center reveal">
+        <h2 class="editorial-heading">LATEST EDITORIAL STORIES</h2>
+        <div class="section-divider-thin"></div>
+      </div>
+
+      <div class="editorial-cards-grid-3" id="blogs-grid"></div>
+    </div>
+  </section>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    initLayout('blogs');
+
+    const ARTICLES = [
+      {
+        id: 'fine-dining-chennai',
+        category: 'LIFESTYLE',
+        date: 'December 2026',
+        title: 'Best Five-Star Dining & Rooftop Lounges for an Evening in Chennai',
+        image: 'assets/models/profile-03.png',
+        excerpt: 'From candlelit coastal fine dining in Nungambakkam to skyline rooftop lounges in Guindy, discover Chennai’s most atmospheric venues.',
+        body: 'Chennai offers an extraordinary mix of heritage hospitality and contemporary luxury dining. Whether you prefer an intimate tasting menu in Nungambakkam, a quiet five-star lounge in Guindy, or a breezy seaside table along ECR, choosing the right ambiance elevates the entire evening. Our concierge is always happy to recommend venues and coordinate seamless arrival timing.'
+      },
+      {
+        id: 'first-booking-guide',
+        category: 'ETIQUETTE',
+        date: 'December 2026',
+        title: 'How to Arrange a Seamless, Discreet First Appointment in Chennai',
+        image: 'assets/models/profile-10.png',
+        excerpt: 'A calm, practical guide covering live availability, choosing between private suites and hotel outcalls, and effortless concierge communication.',
+        body: 'Planning your first luxury companion appointment should feel effortless. Simply message our WhatsApp concierge with your preferred Chennai area, approximate time, and the vibe you enjoy. We confirm live availability within 15 minutes, share transparent rates upfront, and ensure total privacy from first message to farewell.'
+      },
+      {
+        id: 'incall-vs-outcall',
+        category: 'CONCIERGE',
+        date: 'November 2026',
+        title: 'Private Suite (Incall) vs. Five-Star Hotel Visit (Outcall): Which Suits You?',
+        image: 'assets/models/profile-24.png',
+        excerpt: 'Comparing the serenity of our curated Chennai private suites with the convenience of punctual five-star hotel coordination.',
+        body: 'Both options are crafted for total comfort. Private Suites (Incall) are freshly prepared in quiet Chennai neighborhoods — ideal when you want zero hotel lobby formalities. Hotel & Residence Visits (Outcall) bring punctual, impeccably styled companionship directly to your suite in Guindy, Nungambakkam, Adyar, Alwarpet, or OMR.'
+      },
+      {
+        id: 'weekend-ecr-guide',
+        category: 'TRAVEL',
+        date: 'November 2026',
+        title: 'Planning a Relaxed Coastal Weekend Along ECR & Mahabalipuram',
+        image: 'assets/models/profile-29.png',
+        excerpt: 'Escape the city rush with private resort villas, oceanfront sunsets, and unhurried luxury companionship along East Coast Road.',
+        body: 'Just an hour south of central Chennai, East Coast Road opens into serene boutique resorts and private beachfront villas. Arranging a full-evening or weekend companion ahead of time lets you unwind completely with refined conversation, coastal dining, and personalized hospitality.'
+      },
+      {
+        id: 'privacy-standards',
+        category: 'DISCRETION',
+        date: 'October 2026',
+        title: 'Why Verified Profiles & Privacy Matter More Than Ever in Chennai',
+        image: 'assets/models/profile-35.png',
+        excerpt: 'Inside BABESINCHENAI’s strict verification process and how we protect both client confidentiality and model dignity.',
+        body: 'Trust is the foundation of every high-class directory. At BABESINCHENAI, we never recycle stock listings or share client contact details. Every profile undergoes personal verification, and every enquiry is handled privately through our dedicated Chennai concierge desk.'
+      },
+      {
+        id: 'executive-travelers',
+        category: 'BUSINESS',
+        date: 'October 2026',
+        title: 'An Executive Traveler’s Guide to Unwinding in Chennai After Conferences',
+        image: 'assets/models/profile-41.png',
+        excerpt: 'Flying into Chennai for business? How to turn a demanding conference week into a refined, restorative evening experience.',
+        body: 'Business trips to Chennai’s IT corridors and corporate hubs can leave little time to plan your evenings. With 24/7 WhatsApp coordination, multilingual verified companions, and rapid hotel dispatch across Guindy, OMR, and Nungambakkam, BABESINCHENAI turns any business stay into a genuinely memorable visit.'
+      }
+    ];
+
+    document.getElementById('blogs-grid').innerHTML = ARTICLES.map(
+      (a, idx) => `
+        <article class="editorial-service-card reveal" style="cursor:pointer;" onclick="openArticle(${idx})">
+          <div class="editorial-service-img">
+            <img src="${a.image}" alt="${a.title}" loading="lazy" />
+          </div>
+          <div class="editorial-service-body">
+            <span class="service-num">${a.category} • ${a.date}</span>
+            <h3 class="font-display" style="font-size: 1.4rem; margin-bottom: 10px;">${a.title}</h3>
+            <p style="margin-bottom: 16px;">${a.excerpt}</p>
+            <span style="font-size:0.78rem; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; border-bottom:1px solid var(--text-dark); padding-bottom:2px;">Read Article →</span>
+          </div>
+        </article>
+      `
+    ).join('');
+
+    window.openArticle = function (idx) {
+      const a = ARTICLES[idx];
+      const content = document.getElementById('global-modal-content');
+      const backdrop = document.getElementById('global-modal-backdrop');
+      content.innerHTML = `
+        <div>
+          <img src="${a.image}" alt="${a.title}" style="width:100%; height:260px; object-fit:cover; object-position:center 18%;" />
+          <div style="padding: 28px 30px;">
+            <span class="service-num">${a.category} • ${a.date}</span>
+            <h2 class="font-display" style="font-size: 1.9rem; line-height:1.2; margin: 8px 0 16px;">${a.title}</h2>
+            <p style="font-size: 0.96rem; color: var(--text-body); line-height: 1.85; margin-bottom: 22px;">${a.body}</p>
+            <div style="display:flex; gap:12px; flex-wrap:wrap;">
+              <a href="models.html" class="btn-noir">Explore Profiles</a>
+              <button class="btn-outline-noir" onclick="closeGlobalModal()">Close</button>
+            </div>
+          </div>
+        </div>
+      `;
+      backdrop.classList.add('open');
+    };
+  </script>
+</body>
+</html>

@@ -154,9 +154,12 @@
             <div class="header-right-menu">
               <nav class="desktop-quick-links" aria-label="Quick Navigation">
                 <a href="index.html" class="${activePage === 'home' ? 'active' : ''}">Home</a>
-                <a href="models.html" class="${activePage === 'models' ? 'active' : ''}">Models</a>
+                <a href="services.html" class="${activePage === 'services' ? 'active' : ''}">Services</a>
+                <a href="models.html" class="${activePage === 'models' ? 'active' : ''}">Profiles</a>
+                <a href="why-us.html" class="${activePage === 'why-us' ? 'active' : ''}">Why Us</a>
+                <a href="blogs.html" class="${activePage === 'blogs' ? 'active' : ''}">Blogs</a>
+                <a href="faq.html" class="${activePage === 'faq' ? 'active' : ''}">FAQ</a>
                 <a href="about.html" class="${activePage === 'about' ? 'active' : ''}">About</a>
-                <a href="contact.html" class="${activePage === 'contact' ? 'active' : ''}">Contact</a>
               </nav>
               <button class="hamburger-btn" id="open-drawer-btn" aria-label="Open full menu">
                 ${ICONS.menu}
@@ -167,13 +170,15 @@
 
         <div class="luxury-menu-overlay" id="mobile-drawer" aria-label="Full Navigation Menu">
           <button class="luxury-menu-close" id="close-drawer-btn" aria-label="Close menu">${ICONS.close}</button>
-          <img src="${DATA.brand.logo}" alt="${DATA.brand.name}" style="height: 54px; margin-bottom: 34px; object-fit: contain;" />
+          <img src="${DATA.brand.logo}" alt="${DATA.brand.name}" style="height: 54px; margin-bottom: 26px; object-fit: contain;" />
           <nav class="luxury-menu-links">
             <a href="index.html" class="${activePage === 'home' ? 'active' : ''}">Home</a>
-            <a href="models.html" class="${activePage === 'models' ? 'active' : ''}">Our Models</a>
-            <a href="exclusive.html" class="${activePage === 'exclusive' ? 'active' : ''}">Exclusive</a>
-            <a href="about.html" class="${activePage === 'about' ? 'active' : ''}">About Us</a>
-            <a href="contact.html" class="${activePage === 'contact' ? 'active' : ''}">Contact</a>
+            <a href="services.html" class="${activePage === 'services' ? 'active' : ''}">Services</a>
+            <a href="models.html" class="${activePage === 'models' ? 'active' : ''}">Profiles</a>
+            <a href="why-us.html" class="${activePage === 'why-us' ? 'active' : ''}">Why Us</a>
+            <a href="blogs.html" class="${activePage === 'blogs' ? 'active' : ''}">Blogs</a>
+            <a href="faq.html" class="${activePage === 'faq' ? 'active' : ''}">FAQ</a>
+            <a href="about.html" class="${activePage === 'about' ? 'active' : ''}">About</a>
           </nav>
           <div class="luxury-menu-footer">
             <button class="btn-noir" style="background:var(--bg-champagne); color:var(--text-dark); border-color:var(--bg-champagne);" onclick="closeDrawer(); openBookingModal()">
@@ -190,15 +195,15 @@
             ${ICONS.home}
             <span>Home</span>
           </a>
+          <a href="services.html" class="mobile-nav-item ${activePage === 'services' ? 'active' : ''}">
+            ${ICONS.crown}
+            <span>Services</span>
+          </a>
           <a href="models.html" class="mobile-nav-item ${activePage === 'models' ? 'active' : ''}">
             ${ICONS.grid}
-            <span>Models</span>
+            <span>Profiles</span>
           </a>
-          <a href="exclusive.html" class="mobile-nav-item ${activePage === 'exclusive' ? 'active' : ''}">
-            ${ICONS.crown}
-            <span>Exclusive</span>
-          </a>
-          <a href="contact.html" class="mobile-nav-item ${activePage === 'contact' || activePage === 'about' ? 'active' : ''}">
+          <a href="contact.html" class="mobile-nav-item ${activePage === 'contact' || activePage === 'about' || activePage === 'faq' || activePage === 'blogs' || activePage === 'why-us' ? 'active' : ''}">
             ${ICONS.phone}
             <span>Contact</span>
           </a>
@@ -358,10 +363,13 @@
                 <h4>Quick Links</h4>
                 <ul class="footer-links">
                   <li><a href="index.html">Home</a></li>
-                  <li><a href="about.html">About Us</a></li>
-                  <li><a href="models.html">All Models</a></li>
-                  <li><a href="exclusive.html">Exclusive</a></li>
-                  <li><a href="contact.html">Contact Us</a></li>
+                  <li><a href="services.html">Services</a></li>
+                  <li><a href="models.html">Profiles</a></li>
+                  <li><a href="why-us.html">Why Us</a></li>
+                  <li><a href="blogs.html">Blogs</a></li>
+                  <li><a href="faq.html">FAQ</a></li>
+                  <li><a href="about.html">About</a></li>
+                  <li><a href="contact.html">Contact</a></li>
                 </ul>
               </div>
 
