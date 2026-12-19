@@ -384,22 +384,28 @@
           <div class="container">
             <div class="footer-grid">
               <div class="footer-col">
-                <a href="index.html" style="display:inline-block; margin-bottom: 12px;">
-                  <img src="${DATA.brand.logo}" alt="${DATA.brand.name}" style="height: 48px; object-fit: contain;" />
+                <a href="index.html" style="display:inline-block; margin-bottom: 10px;">
+                  <img src="${DATA.brand.logo}" alt="${DATA.brand.name}" style="height: 46px; object-fit: contain;" />
                 </a>
-                <p style="font-size: 0.88rem; color: var(--text-secondary); max-width: 280px;">
-                  ${DATA.brand.tagline}
+                <div class="footer-gold-line"></div>
+                <p style="font-size: 0.86rem; color: rgba(255,250,245,0.74); line-height: 1.7; max-width: 290px; margin-bottom: 18px;">
+                  Providing discreet, high-end companionship across Chennai. Our curated directory connects discerning clients with verified, sophisticated independent models.
                 </p>
+                <div class="footer-social-row">
+                  <a href="https://wa.me/${DATA.brand.phoneRaw}" target="_blank" rel="noopener" class="footer-social-dot" aria-label="WhatsApp">${ICONS.whatsapp}</a>
+                  <a href="tel:+${DATA.brand.phoneRaw}" class="footer-social-dot" aria-label="Call">${ICONS.phone}</a>
+                  <a href="location.html" class="footer-social-dot" aria-label="Chennai Locations">${ICONS.pin}</a>
+                </div>
               </div>
 
               <div class="footer-col">
                 <h4>Quick Links</h4>
+                <div class="footer-gold-line"></div>
                 <ul class="footer-links">
                   <li><a href="index.html">Home</a></li>
+                  <li><a href="models.html">Our Profiles</a></li>
                   <li><a href="services.html">Services</a></li>
-                  <li><a href="models.html">Profiles</a></li>
-                  <li><a href="location.html">Locations</a></li>
-                  <li><a href="why-us.html">Why Us</a></li>
+                  <li><a href="why-us.html">Why Choose Us</a></li>
                   <li><a href="blogs.html">Blogs</a></li>
                   <li><a href="faq.html">FAQ</a></li>
                   <li><a href="about.html">About</a></li>
@@ -408,26 +414,41 @@
               </div>
 
               <div class="footer-col">
-                <h4>Contact Us</h4>
-                <p style="display:flex; align-items:center; gap:8px; color:var(--text-primary); font-size:0.92rem; margin-bottom: 14px;">
-                  <span style="color:var(--gold-mid);">${ICONS.whatsapp}</span> ${DATA.brand.phone}
-                </p>
-                <button class="btn-gold" onclick="openBookingModal()">Book Now</button>
+                <h4>Locations</h4>
+                <div class="footer-gold-line"></div>
+                <ul class="footer-links">
+                  <li><a href="location.html">Nungambakkam</a></li>
+                  <li><a href="location.html">T. Nagar</a></li>
+                  <li><a href="location.html">Adyar</a></li>
+                  <li><a href="location.html">Guindy</a></li>
+                  <li><a href="location.html">Alwarpet</a></li>
+                  <li><a href="location.html">Anna Nagar</a></li>
+                  <li><a href="location.html">OMR &amp; ECR</a></li>
+                </ul>
               </div>
 
               <div class="footer-col">
-                <h4>Policies</h4>
-                <ul class="footer-links">
-                  <li><a href="javascript:void(0)" onclick="openPolicyModal('Privacy Policy')">Privacy Policy</a></li>
-                  <li><a href="javascript:void(0)" onclick="openPolicyModal('Terms & Conditions')">Terms &amp; Conditions</a></li>
-                  <li><a href="javascript:void(0)" onclick="openPolicyModal('Disclaimer')">Disclaimer</a></li>
+                <h4>Contact Us</h4>
+                <div class="footer-gold-line"></div>
+                <ul class="footer-contact-list">
+                  <li><a href="https://wa.me/${DATA.brand.phoneRaw}" target="_blank" rel="noopener"><span class="fc-ico">${ICONS.whatsapp}</span> ${DATA.brand.phone}</a></li>
+                  <li><a href="mailto:${DATA.brand.email}"><span class="fc-ico">${ICONS.info}</span> ${DATA.brand.email}</a></li>
+                  <li><a href="location.html"><span class="fc-ico">${ICONS.pin}</span> ${DATA.brand.location}</a></li>
                 </ul>
+                <div class="footer-discreet-badge">
+                  ${ICONS.lock} 100% Discreet Service
+                </div>
               </div>
             </div>
 
-            <div class="footer-bottom">
-              <span>© 2025 ${DATA.brand.name}. All Rights Reserved.</span>
-              <span>18+ Only &nbsp;|&nbsp; For Adults Only</span>
+            <div class="footer-diamond-divider">
+              <span></span>
+              <i>◆</i>
+              <span></span>
+            </div>
+
+            <div class="footer-bottom" style="justify-content:center; border-top:none; padding-top:8px;">
+              <span>© 2026 ${DATA.brand.name}. All rights reserved. &nbsp;|&nbsp; 18+ Adults Only</span>
             </div>
           </div>
         </footer>

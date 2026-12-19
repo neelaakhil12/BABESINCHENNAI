@@ -3170,3 +3170,103 @@ body.inner-page .site-header {
 .mobile-nav-item.active::after {
   background: #D4AF77;
 }
+
+
+/* ==========================================================================
+   LUXURY 4-COLUMN FOOTER DETAILS (Quick Links, Chennai Locations, Discreet Badge)
+   ========================================================================== */
+.footer-gold-line {
+  width: 34px;
+  height: 2px;
+  background: #D4AF77;
+  margin-bottom: 16px;
+}
+
+.footer-col h4 {
+  margin-bottom: 8px;
+}
+
+.footer-social-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.footer-social-dot {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255, 250, 245, 0.08);
+  border: 1px solid rgba(212, 175, 119, 0.35);
+  color: #D4AF77;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.22s ease;
+}
+
+.footer-social-dot:hover {
+  background: #650D1B;
+  border-color: #D4AF77;
+  color: #FFFAF5;
+  transform: translateY(-2px);
+}
+
+.footer-contact-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  margin-bottom: 18px;
+}
+
+.footer-contact-list a {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 0.86rem;
+  color: rgba(255, 250, 245, 0.8);
+  transition: color 0.2s ease;
+}
+
+.footer-contact-list a:hover {
+  color: #D4AF77;
+}
+
+.fc-ico {
+  color: #D4AF77;
+  display: inline-flex;
+  align-items: center;
+}
+
+.footer-discreet-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: 6px;
+  border: 1px solid rgba(212, 175, 119, 0.35);
+  background: rgba(255, 250, 245, 0.04);
+  font-size: 0.82rem;
+  color: #F5E3D0;
+}
+
+.footer-diamond-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding-top: 8px;
+}
+
+.footer-diamond-divider span {
+  flex: 0 1 180px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(212, 175, 119, 0.45), transparent);
+}
+
+.footer-diamond-divider i {
+  font-style: normal;
+  font-size: 0.7rem;
+  color: #D4AF77;
+}
