@@ -102,7 +102,7 @@
       email: 'support@babesinchennai.com',
       telegram: '@BabesinChennai',
       location: 'Chennai, Tamil Nadu, India',
-      logo: 'assets/logo.jpg'
+      logo: 'assets/logo.png'
     },
 
     heroSlides: [

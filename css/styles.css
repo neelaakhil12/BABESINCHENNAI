@@ -274,11 +274,9 @@ body.inner-page .site-header {
 }
 
 .brand-logo-img {
-  height: 46px;
+  height: 48px;
   width: auto;
   object-fit: contain;
-  mix-blend-mode: lighten;
-  filter: contrast(1.06) brightness(1.06);
 }
 
 .header-right-menu {

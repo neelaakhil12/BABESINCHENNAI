@@ -167,7 +167,7 @@
 
         <div class="luxury-menu-overlay" id="mobile-drawer" aria-label="Full Navigation Menu">
           <button class="luxury-menu-close" id="close-drawer-btn" aria-label="Close menu">${ICONS.close}</button>
-          <img src="${DATA.brand.logo}" alt="${DATA.brand.name}" style="height: 52px; mix-blend-mode: lighten; margin-bottom: 34px;" />
+          <img src="${DATA.brand.logo}" alt="${DATA.brand.name}" style="height: 54px; margin-bottom: 34px; object-fit: contain;" />
           <nav class="luxury-menu-links">
             <a href="index.html" class="${activePage === 'home' ? 'active' : ''}">Home</a>
             <a href="models.html" class="${activePage === 'models' ? 'active' : ''}">Our Models</a>
@@ -347,7 +347,7 @@
             <div class="footer-grid">
               <div class="footer-col">
                 <a href="index.html" style="display:inline-block; margin-bottom: 12px;">
-                  <img src="${DATA.brand.logo}" alt="${DATA.brand.name}" style="height: 48px; mix-blend-mode: lighten;" />
+                  <img src="${DATA.brand.logo}" alt="${DATA.brand.name}" style="height: 48px; object-fit: contain;" />
                 </a>
                 <p style="font-size: 0.88rem; color: var(--text-secondary); max-width: 280px;">
                   ${DATA.brand.tagline}
