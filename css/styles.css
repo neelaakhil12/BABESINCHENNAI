@@ -5619,6 +5619,40 @@ section {
   }
 }
 
+/* Continuous Horizontal Auto-Scrolling Reviews Viewport (All Pages Above Footer) */
+.reviews-scroll-viewport {
+  overflow-x: auto !important;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.reviews-scroll-viewport::-webkit-scrollbar {
+  display: none;
+}
+
+.reviews-cards-track.reviews-auto-marquee {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  width: max-content !important;
+  gap: 16px !important;
+  transition: none !important;
+}
+
+.reviews-cards-track.reviews-auto-marquee .review-slide-slot {
+  flex: 0 0 300px !important;
+  width: 300px !important;
+  padding: 0 !important;
+}
+
+@media (max-width: 768px) {
+  .reviews-cards-track.reviews-auto-marquee .review-slide-slot {
+    flex: 0 0 264px !important;
+    width: 264px !important;
+  }
+}
+
 
 /* ==========================================================================
    MOBILE LUXURY VIDEO HERO STYLE ("Elegance Beyond Expectations")

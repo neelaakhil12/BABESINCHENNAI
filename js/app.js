@@ -233,8 +233,8 @@
       { passive: true }
     );
 
-    const LEFT_SELECTORS = '.split-media-col, .prior-date-photo, .about-photo-frame, .landmark-photo, .ivory-intro-title-wrap, .pricing-exp-card, .triptych-photo:first-child, .profile-bento-main, .profile-gallery-tile:first-child';
-    const RIGHT_SELECTORS = '.split-text-col, .prior-date-grid > div:last-child, .landmark-body, .ivory-intro-copy, .pricing-rates-card, .triptych-photo:last-child, .companions-slider-stage, .profile-sticky-bio, .profile-bento-stack, .profile-gallery-tile:last-child';
+    const LEFT_SELECTORS = '.split-media-col, .prior-date-photo, .about-photo-frame, .landmark-photo, .ivory-intro-title-wrap, .pricing-exp-card, .triptych-photo:first-child';
+    const RIGHT_SELECTORS = '.split-text-col, .prior-date-grid > div:last-child, .landmark-body, .ivory-intro-copy, .pricing-rates-card, .triptych-photo:last-child, .companions-slider-stage, .profile-sticky-bio';
     const DROP_TOP_SELECTORS = '.section-header-center, .section-heading-wrap, .editorial-heading, .blush-marquee-heading, .models-pills-row, .models-results-bar, .mode-tabs-bar, .triptych-center';
     const POP_SELECTORS = '.rate-row-item, .profile-service-pill, .blush-acc-item, .contact-row-card, .spec-box, .about-feature-item, .trust-item, .exclusive-cta-banner, .similar-card';
 
@@ -360,7 +360,9 @@
     }
 
     if (footerMount) {
+      const hasProfileReviews = !!document.getElementById('profile-reviews-root');
       footerMount.innerHTML = `
+        ${hasProfileReviews ? '' : '<section class="profile-reviews-section global-reviews-section" id="global-reviews-root"></section>'}
         <footer class="site-footer">
           <div class="container">
             <div class="footer-grid">
@@ -436,8 +438,248 @@
       `;
     }
 
+    if (!document.getElementById('profile-reviews-root')) {
+      initGlobalReviewsBar();
+    }
+
     injectGlobalModals();
   };
+
+  // =========================================================================
+  // GLOBAL HORIZONTAL AUTO-SCROLLING REVIEWS (Above Footer on Every Page)
+  // =========================================================================
+  function initGlobalReviewsBar() {
+    const root = document.getElementById('global-reviews-root');
+    if (!root) return;
+
+    const globalReviews = [
+      {
+        name: 'Vikram S.',
+        initials: 'VS',
+        color: '#650D1B',
+        time: '2 weeks ago',
+        short: 'From the very first WhatsApp message to meeting in Nungambakkam, everything was effortless, punctual, and 100% genuine...',
+        full: 'From the very first WhatsApp message to meeting in Nungambakkam, everything was effortless, punctual, and 100% genuine. Easily the most refined luxury directory in Chennai.'
+      },
+      {
+        name: 'Arjun M.',
+        initials: 'AM',
+        color: '#B71C36',
+        time: '3 weeks ago',
+        short: 'Truly refined hospitality from start to finish. Articulate, impeccably dressed, and made our five-star dinner evening in Guindy unforgettable...',
+        full: 'Truly refined hospitality from start to finish. Articulate, impeccably dressed, and made our five-star dinner evening in Guindy unforgettable. Concierge confirmation took under 10 minutes.'
+      },
+      {
+        name: 'Karthik R.',
+        initials: 'KR',
+        color: '#8C5B2B',
+        time: '1 month ago',
+        short: '100% verified and authentic profiles. My booking around T. Nagar & Alwarpet was smooth, private, and completely stress-free...',
+        full: '100% verified and authentic profiles. My booking around T. Nagar & Alwarpet was smooth, private, and completely stress-free. Zero hidden charges and genuine professionalism throughout.'
+      },
+      {
+        name: 'Siddharth N.',
+        initials: 'SN',
+        color: '#650D1B',
+        time: '1 month ago',
+        short: 'Visiting Chennai for a conference and booked through BABESINCHENAI for a relaxed evening. Warm conversation, classy presence, and spotless punctuality...',
+        full: 'Visiting Chennai for a conference and booked through BABESINCHENAI for a relaxed evening. Warm conversation, classy presence, and spotless punctuality. Highly recommended for travelers.'
+      },
+      {
+        name: 'Rohan D.',
+        initials: 'RD',
+        color: '#B71C36',
+        time: '2 months ago',
+        short: 'The level of privacy and personal care here is unmatched in Chennai. Every detail from OMR to ECR resorts is handled with complete discretion...',
+        full: 'The level of privacy and personal care here is unmatched in Chennai. Every detail from OMR to ECR resorts is handled with complete discretion and class.'
+      }
+    ];
+
+    let rafId = null;
+    let paused = false;
+    let resumeTimeout = null;
+
+    function buildCardHtml(r, idx, cloneSuffix) {
+      const id = `grev-text-${idx}-${cloneSuffix}`;
+      return `
+        <div class="review-slide-slot">
+          <article class="review-card-item">
+            <div class="rev-card-head">
+              <div class="rev-author-wrap">
+                <span class="rev-avatar" style="background:${r.color};">${r.initials}</span>
+                <div>
+                  <strong>${r.name}</strong>
+                  <small>${r.time}</small>
+                </div>
+              </div>
+              <span class="rev-verified-g" title="Verified Client Review">★</span>
+            </div>
+            <div class="rev-stars-row">
+              <span class="reviews-stars">★★★★★</span>
+              <span class="rev-blue-check" title="Verified">✓</span>
+            </div>
+            <p class="rev-text" id="${id}">${r.short}</p>
+            <button class="rev-read-more" onclick="toggleGlobalReviewFull(${idx}, '${id}', this)">Read more</button>
+          </article>
+        </div>
+      `;
+    }
+
+    function renderGlobalReviews() {
+      const cardsA = globalReviews.map((r, i) => buildCardHtml(r, i, 'a')).join('');
+      const cardsB = globalReviews.map((r, i) => buildCardHtml(r, i, 'b')).join('');
+
+      root.innerHTML = `
+        <div class="container">
+          <div class="reviews-header">
+            <p class="reviews-kicker">But don't just take our word for it,</p>
+            <h2 class="editorial-heading reviews-title">WHAT OUR CUSTOMERS SAY</h2>
+          </div>
+
+          <div class="reviews-layout-grid">
+            <div class="reviews-summary-box">
+              <div class="reviews-summary-top">
+                <img src="${DATA.brand.logo}" alt="${DATA.brand.name}" class="reviews-thumb" style="background:#080605; object-fit:contain; padding:6px;" />
+                <div>
+                  <strong>${DATA.brand.name}</strong>
+                  <div class="reviews-stars">★★★★★</div>
+                  <small>${320 + globalReviews.length} Verified reviews</small>
+                </div>
+              </div>
+              <button class="reviews-write-btn" onclick="openGlobalWriteReviewModal()">Write a review</button>
+            </div>
+
+            <div class="reviews-carousel-wrap" id="global-reviews-carousel">
+              <button class="rev-nav-arrow prev" onclick="nudgeGlobalReviews(-1)" aria-label="Previous review">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+              </button>
+
+              <div class="reviews-viewport reviews-scroll-viewport" id="global-reviews-viewport">
+                <div class="reviews-cards-track reviews-auto-marquee" id="global-reviews-track">
+                  ${cardsA}${cardsB}
+                </div>
+              </div>
+
+              <button class="rev-nav-arrow next" onclick="nudgeGlobalReviews(1)" aria-label="Next review">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="reviews-trust-footer">
+            <span class="trust-verified-pill">✓ Verified by ${DATA.brand.name}</span>
+          </div>
+        </div>
+      `;
+
+      startContinuousScroll();
+    }
+
+    function startContinuousScroll() {
+      cancelAnimationFrame(rafId);
+      const viewport = document.getElementById('global-reviews-viewport');
+      const track = document.getElementById('global-reviews-track');
+      if (!viewport || !track) return;
+
+      const pauseNow = () => {
+        paused = true;
+        clearTimeout(resumeTimeout);
+      };
+      const resumeSoon = () => {
+        clearTimeout(resumeTimeout);
+        resumeTimeout = setTimeout(() => { paused = false; }, 1200);
+      };
+
+      viewport.addEventListener('mouseenter', pauseNow);
+      viewport.addEventListener('mouseleave', () => { paused = false; });
+      viewport.addEventListener('touchstart', pauseNow, { passive: true });
+      viewport.addEventListener('touchend', resumeSoon, { passive: true });
+
+      let acc = 0;
+      function tick() {
+        if (!paused) {
+          const half = track.scrollWidth / 2;
+          if (half > 0) {
+            acc += 0.65;
+            if (acc >= 1) {
+              const step = Math.floor(acc);
+              viewport.scrollLeft += step;
+              acc -= step;
+            }
+            if (viewport.scrollLeft >= half) {
+              viewport.scrollLeft -= half;
+            }
+          }
+        }
+        rafId = requestAnimationFrame(tick);
+      }
+      rafId = requestAnimationFrame(tick);
+    }
+
+    window.nudgeGlobalReviews = function (dir) {
+      const viewport = document.getElementById('global-reviews-viewport');
+      const track = document.getElementById('global-reviews-track');
+      if (!viewport || !track) return;
+      paused = true;
+      clearTimeout(resumeTimeout);
+      const half = track.scrollWidth / 2;
+      if (dir < 0 && viewport.scrollLeft < 20 && half > 0) {
+        viewport.scrollLeft += half;
+      }
+      viewport.scrollBy({ left: dir * 310, behavior: 'smooth' });
+      resumeTimeout = setTimeout(() => { paused = false; }, 2200);
+    };
+
+    window.toggleGlobalReviewFull = function (idx, elId, btn) {
+      const p = document.getElementById(elId);
+      if (!p || !globalReviews[idx]) return;
+      const expanded = btn.dataset.open === '1';
+      p.textContent = expanded ? globalReviews[idx].short : globalReviews[idx].full;
+      btn.textContent = expanded ? 'Read more' : 'Show less';
+      btn.dataset.open = expanded ? '0' : '1';
+    };
+
+    window.openGlobalWriteReviewModal = function () {
+      const content = document.getElementById('global-modal-content');
+      const backdrop = document.getElementById('global-modal-backdrop');
+      if (!content || !backdrop) return;
+      content.innerHTML = `
+        <div style="padding: 30px;">
+          <h2 class="editorial-heading" style="font-size: 1.7rem; margin-bottom: 6px;">Write a Verified Review</h2>
+          <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 18px;">Your review is published anonymously with initials only.</p>
+          <form id="submit-global-review-form">
+            <div class="form-group">
+              <input type="text" id="grev-input-name" class="dark-input" style="padding-left:14px;" placeholder="Your Name or Initials *" required />
+            </div>
+            <div class="form-group">
+              <textarea id="grev-input-text" class="dark-textarea" style="padding-left:14px;" placeholder="Share your experience with BABESINCHENAI..." required></textarea>
+            </div>
+            <button type="submit" class="btn-noir" style="width:100%;">Submit Verified Review →</button>
+          </form>
+        </div>
+      `;
+      document.getElementById('submit-global-review-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('grev-input-name').value.trim();
+        const text = document.getElementById('grev-input-text').value.trim();
+        const initials = name.slice(0, 2).toUpperCase();
+        globalReviews.unshift({
+          name,
+          initials,
+          color: '#650D1B',
+          time: 'Just now',
+          short: text.length > 135 ? text.slice(0, 132) + '...' : text,
+          full: text
+        });
+        closeGlobalModal();
+        renderGlobalReviews();
+        showToast('Thank you! Your review has been added.');
+      });
+      backdrop.classList.add('open');
+    };
+
+    renderGlobalReviews();
+  }
 
   function injectGlobalModals() {
     if (document.getElementById('babes-modal-root')) return;
