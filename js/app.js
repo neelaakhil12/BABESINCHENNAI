@@ -442,8 +442,72 @@
       initGlobalReviewsBar();
     }
 
+    initColorWipeAndParallax();
     injectGlobalModals();
   };
+
+  // =========================================================================
+  // WHITE-TO-COLOR HORIZONTAL WIPE & SMOOTH SCROLL-LINKED IMAGE PARALLAX
+  // =========================================================================
+  function initColorWipeAndParallax() {
+    const wipeTargets = document.querySelectorAll(
+      '.split-champagne-section, .companions-slider-section, .blush-marquee-section, .landmark-banner, .prior-date-accordion'
+    );
+
+    if (wipeTargets.length && 'IntersectionObserver' in window) {
+      const wipeObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('wipe-active');
+            } else {
+              entry.target.classList.remove('wipe-active');
+            }
+          });
+        },
+        { threshold: 0.16, rootMargin: '0px 0px -40px 0px' }
+      );
+      wipeTargets.forEach((el) => wipeObserver.observe(el));
+    } else {
+      wipeTargets.forEach((el) => el.classList.add('wipe-active'));
+    }
+
+    // Smooth GPU Scroll-Linked Image Parallax Glide
+    const parallaxImgs = document.querySelectorAll(
+      '.split-media-col img, .prior-date-photo img, .triptych-photo img, .landmark-photo img, .about-photo-frame img'
+    );
+    if (!parallaxImgs.length) return;
+
+    let ticking = false;
+    function updateParallax() {
+      ticking = false;
+      const vh = window.innerHeight || 800;
+      parallaxImgs.forEach((img) => {
+        const parent = img.parentElement;
+        if (!parent) return;
+        const rect = parent.getBoundingClientRect();
+        if (rect.bottom < -60 || rect.top > vh + 60) return;
+        // Skip parallax until parent section finishes its horizontal entry wipe
+        const wipeParent = img.closest('.split-champagne-section, .landmark-banner');
+        if (wipeParent && !wipeParent.classList.contains('wipe-active')) return;
+        const progress = (rect.top + rect.height / 2 - vh / 2) / (vh / 2);
+        const shiftY = Math.max(-22, Math.min(22, progress * 20));
+        img.style.transform = `translate3d(0, ${shiftY.toFixed(1)}px, 0) scale(1.07)`;
+      });
+    }
+
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(updateParallax);
+        }
+      },
+      { passive: true }
+    );
+    updateParallax();
+  }
 
   // =========================================================================
   // GLOBAL HORIZONTAL AUTO-SCROLLING REVIEWS (Above Footer on Every Page)
