@@ -76,31 +76,34 @@
     document.getElementById('profile-lux-root').innerHTML = `
       <!-- LEFT COLUMN: Bento Gallery + About + Services + Similar Companions -->
       <div class="profile-lux-left">
-        <!-- Bento Top Row: 1 Large Left + 2 Stacked Right -->
-        <div class="profile-bento-top">
-          <div class="profile-bento-main reveal-left" onclick="openLightbox('${galleryPhotos[0]}', '${fullName}')">
-            <img src="${galleryPhotos[0]}" alt="${fullName} Portrait 1" />
-          </div>
-          <div class="profile-bento-stack reveal-right">
-            <div class="profile-bento-sub" onclick="openLightbox('${galleryPhotos[1]}', '${fullName}')">
-              <img src="${galleryPhotos[1]}" alt="${fullName} Portrait 2" loading="lazy" />
+        <!-- Seamless Continuous Photo Mosaic (Zero Gaps) -->
+        <div class="profile-gallery-mosaic">
+          <!-- Bento Top Row: 1 Large Left + 2 Stacked Right -->
+          <div class="profile-bento-top">
+            <div class="profile-bento-main" onclick="openLightbox('${galleryPhotos[0]}', '${fullName}')">
+              <img src="${galleryPhotos[0]}" alt="${fullName} Portrait 1" />
             </div>
-            <div class="profile-bento-sub" onclick="openLightbox('${galleryPhotos[2]}', '${fullName}')">
-              <img src="${galleryPhotos[2]}" alt="${fullName} Portrait 3" loading="lazy" />
+            <div class="profile-bento-stack">
+              <div class="profile-bento-sub" onclick="openLightbox('${galleryPhotos[1]}', '${fullName}')">
+                <img src="${galleryPhotos[1]}" alt="${fullName} Portrait 2" loading="lazy" />
+              </div>
+              <div class="profile-bento-sub" onclick="openLightbox('${galleryPhotos[2]}', '${fullName}')">
+                <img src="${galleryPhotos[2]}" alt="${fullName} Portrait 3" loading="lazy" />
+              </div>
             </div>
           </div>
-        </div>
 
-        <!-- 3-Column Photo Row -->
-        <div class="profile-gallery-row3">
-          <div class="profile-gallery-tile reveal-left" onclick="openLightbox('${galleryPhotos[3]}', '${fullName}')">
-            <img src="${galleryPhotos[3]}" alt="${fullName} Portrait 4" loading="lazy" />
-          </div>
-          <div class="profile-gallery-tile reveal" onclick="openLightbox('${galleryPhotos[4]}', '${fullName}')">
-            <img src="${galleryPhotos[4]}" alt="${fullName} Portrait 5" loading="lazy" />
-          </div>
-          <div class="profile-gallery-tile reveal-right" onclick="openLightbox('${galleryPhotos[5]}', '${fullName}')">
-            <img src="${galleryPhotos[5]}" alt="${fullName} Portrait 6" loading="lazy" />
+          <!-- 3-Column Photo Row -->
+          <div class="profile-gallery-row3">
+            <div class="profile-gallery-tile" onclick="openLightbox('${galleryPhotos[3]}', '${fullName}')">
+              <img src="${galleryPhotos[3]}" alt="${fullName} Portrait 4" loading="lazy" />
+            </div>
+            <div class="profile-gallery-tile" onclick="openLightbox('${galleryPhotos[4]}', '${fullName}')">
+              <img src="${galleryPhotos[4]}" alt="${fullName} Portrait 5" loading="lazy" />
+            </div>
+            <div class="profile-gallery-tile" onclick="openLightbox('${galleryPhotos[5]}', '${fullName}')">
+              <img src="${galleryPhotos[5]}" alt="${fullName} Portrait 6" loading="lazy" />
+            </div>
           </div>
         </div>
 

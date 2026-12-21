@@ -2938,22 +2938,32 @@ body.profile-dark-page {
   gap: 20px;
 }
 
-/* Bento Top Grid: 1 Large Photo + 2 Stacked Right */
+/* Seamless Continuous Photo Mosaic Wrapper */
+.profile-gallery-mosaic {
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 12px 30px rgba(29, 23, 20, 0.08);
+  border: 1px solid rgba(212, 175, 119, 0.28);
+  background: #14080a;
+}
+
+/* Bento Top Grid: 1 Large Photo + 2 Stacked Right (Continuous, Zero Gap) */
 .profile-bento-top {
   display: grid;
   grid-template-columns: 1.38fr 1fr;
-  gap: 14px;
+  gap: 0;
 }
 
 .profile-bento-main,
 .profile-bento-sub,
 .profile-gallery-tile {
-  border-radius: 12px;
+  border-radius: 0;
   overflow: hidden;
-  background: #efe6df;
-  border: 1px solid rgba(166, 124, 99, 0.22);
-  box-shadow: 0 12px 30px rgba(29, 23, 20, 0.08);
+  background: #14080a;
+  border: none;
+  box-shadow: none;
   cursor: pointer;
+  display: block;
 }
 
 .profile-bento-main {
@@ -2963,12 +2973,13 @@ body.profile-dark-page {
 .profile-bento-stack {
   display: grid;
   grid-template-rows: 1fr 1fr;
-  gap: 14px;
+  gap: 0;
 }
 
 .profile-bento-main img,
 .profile-bento-sub img,
 .profile-gallery-tile img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -2982,11 +2993,11 @@ body.profile-dark-page {
   transform: scale(1.05);
 }
 
-/* 3-Column Photo Row */
+/* 3-Column Photo Row (Continuous, Zero Gap) */
 .profile-gallery-row3 {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 14px;
+  gap: 0;
 }
 
 .profile-gallery-tile {
@@ -3314,7 +3325,11 @@ body.profile-dark-page {
     grid-template-rows: auto;
   }
 
-  .profile-gallery-row3,
+  .profile-gallery-row3 {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+  }
+
   .profile-similar-grid {
     grid-template-columns: repeat(2, 1fr);
     gap: 10px;
