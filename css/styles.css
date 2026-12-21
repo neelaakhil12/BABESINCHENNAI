@@ -6129,6 +6129,42 @@ section {
   color: #1c0c12;
 }
 
+/* Mobile-fitted Splash Screen (prevents left/right cropping on portrait phones) */
+@media (max-width: 768px) {
+  .splash-screen-overlay {
+    height: 100vh;
+    height: 100dvh;
+    background: #050506;
+  }
+
+  .splash-screen-video {
+    width: 100%;
+    height: auto;
+    max-height: 100dvh;
+    object-fit: contain;
+    object-position: center center;
+    transform: scale(1.06);
+    clip-path: inset(0 0 11% 0);
+  }
+
+  .splash-skip-btn {
+    right: 16px;
+    bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+    padding: 7px 15px;
+    font-size: 0.72rem;
+  }
+}
+
+@media (max-width: 900px) and (orientation: landscape) {
+  .splash-screen-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1.18);
+    clip-path: none;
+  }
+}
+
 
 /* Larger, clearer BABESINCHENAI logo on Desktop & Mobile */
 :root {

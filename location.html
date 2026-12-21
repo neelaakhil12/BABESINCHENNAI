@@ -39,13 +39,30 @@
     </div>
   </section>
 
-  <!-- 14 Chennai Areas Grid -->
+  <!-- 58 Chennai Areas Grid -->
   <section class="section-block" style="background: #FFFAF5; padding-top: 24px;">
     <div class="container">
       <div class="section-header-center reveal">
-        <h2 class="editorial-heading">EXPLORE BY NEIGHBORHOOD</h2>
+        <h2 class="editorial-heading">EXPLORE ALL 58 NEIGHBORHOODS</h2>
         <div class="section-divider-thin"></div>
         <p>Select your preferred Chennai area to browse available verified profiles or check live availability on WhatsApp.</p>
+      </div>
+
+      <!-- Live Area Search Filter -->
+      <div class="reveal" style="max-width: 520px; margin: 0 auto 32px; text-align: center;">
+        <div style="position: relative; display: flex; align-items: center;">
+          <input
+            type="text"
+            id="location-search"
+            placeholder="Search any Chennai area (e.g. Adyar, OMR, T. Nagar)..."
+            aria-label="Search Chennai locations"
+            style="width: 100%; padding: 14px 44px 14px 18px; border-radius: 999px; border: 1.5px solid #D4AF77; background: #FFFFFF; color: #2D0B12; font-size: 0.92rem; outline: none; box-shadow: 0 6px 20px rgba(101, 13, 27, 0.06);"
+          />
+          <span style="position: absolute; right: 16px; color: #650D1B; pointer-events: none; font-size: 1rem;">🔍</span>
+        </div>
+        <div id="location-count" style="margin-top: 10px; font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: #650D1B; font-weight: 600;">
+          Showing 58 of 58 Chennai Locations
+        </div>
       </div>
 
       <div class="editorial-cards-grid-3" id="locations-grid"></div>
@@ -81,37 +98,112 @@
     initLayout('location');
 
     const CHENNAI_AREAS = [
-      { name: 'Nungambakkam', tag: 'Five-Star Hotels & Fine Dining', eta: '15–25 mins', desc: 'Premier upscale hub for luxury hotels, rooftop lounges, and discreet private suites.' },
-      { name: 'T. Nagar', tag: 'Central Chennai & Suites', eta: '15–25 mins', desc: 'Centrally connected with serene private Incall suites and quick Outcall coordination.' },
-      { name: 'Adyar', tag: 'South Chennai Elegance', eta: '20–30 mins', desc: 'Peaceful leafy neighborhood ideal for refined private evenings and upscale residences.' },
+      { name: 'Adyar', tag: 'South Chennai • Incall & Outcall', eta: '20–30 mins', desc: 'Peaceful leafy neighborhood ideal for refined private evenings and upscale residences.' },
+      { name: 'Alandur', tag: 'Airport Corridor • 24/7 Service', eta: '15–25 mins', desc: 'Quick, discreet arrival near Guindy, business hotels, and Chennai airport lounges.' },
+      { name: 'Alwarpet', tag: 'Central Luxury • Incall & Outcall', eta: '15–25 mins', desc: 'Exclusive central locality featuring boutique dining, five-star stays, and private suites.' },
+      { name: 'Anna Nagar', tag: 'West Chennai Upscale', eta: '20–30 mins', desc: 'Spacious, well-connected residential avenues with verified companion availability.' },
+      { name: 'Arumbakkam', tag: 'Central West • 24/7 Service', eta: '20–30 mins', desc: 'Conveniently located near Koyambedu and Anna Nagar with prompt Outcall coordination.' },
+      { name: 'Ashok Nagar', tag: 'South West • Incall & Outcall', eta: '20–30 mins', desc: 'Well-connected urban neighborhood with discreet, punctual evening appointments.' },
+      { name: 'Besant Nagar', tag: 'Seaside Charm • South Chennai', eta: '20–30 mins', desc: 'Relaxed coastal ambiance near Elliot’s Beach with curated independent profiles.' },
+      { name: 'Chepauk', tag: 'Marina Corridor • Central', eta: '15–25 mins', desc: 'Central heritage district close to Triplicane, Marina Beach, and premium hotels.' },
+      { name: 'Chetput', tag: 'Central Chennai • Incall & Outcall', eta: '15–25 mins', desc: 'Prime central hub minutes from Nungambakkam and Egmore luxury hospitality.' },
+      { name: 'Chitlapakkam', tag: 'South Suburbs • Outcall Ready', eta: '25–40 mins', desc: 'Quiet residential suburb near Chromepet and Tambaram with discreet private visits.' },
+      { name: 'Chromepet', tag: 'GST Road • Airport Belt', eta: '25–35 mins', desc: 'Fast Outcall coordination along GST Road for business stays and private residences.' },
+      { name: 'ECR Road', tag: 'Coastal Resorts & Villas', eta: '25–40 mins', desc: 'Ideal for beachfront getaways, private villas, and relaxed resort evenings along ECR.' },
+      { name: 'Egmore', tag: 'Central Hotels & Suites', eta: '15–25 mins', desc: 'Historic central hospitality hub with immediate access to upscale hotels and suites.' },
+      { name: 'Near VGP Golden Beach', tag: 'ECR Beachfront • Resorts', eta: '25–40 mins', desc: 'Discreet coordination for coastal resorts, sea-view stays, and weekend retreats near VGP.' },
+      { name: 'Gopalapuram', tag: 'Central Prime • VIP Access', eta: '15–25 mins', desc: 'Prestigious central neighborhood steps from Cathedral Road and five-star hotels.' },
+      { name: 'Guduvancheri', tag: 'South GST Corridor', eta: '35–50 mins', desc: 'Reliable scheduled Outcall service for southern Chennai stays and private residences.' },
       { name: 'Guindy', tag: 'Five-Star Business Hub', eta: '15–25 mins', desc: 'Home to Chennai’s iconic luxury five-star hotels — popular with executive travelers.' },
-      { name: 'Alwarpet', tag: 'Boutique Dining & Residences', eta: '15–25 mins', desc: 'Exclusive central locality featuring boutique lounges and private luxury hospitality.' },
-      { name: 'Anna Nagar', tag: 'West Chennai Upscale', eta: '20–30 mins', desc: 'Spacious, well-connected residential avenues with dedicated verified availability.' },
-      { name: 'Boat Club Road', tag: 'Ultra-Luxury Enclave', eta: '15–25 mins', desc: 'Chennai’s most prestigious residential enclave with VIP-tier discreet service.' },
-      { name: 'Velachery', tag: 'South Business & Hotels', eta: '20–35 mins', desc: 'Modern hotels and upscale apartments with swift evening dispatch.' },
-      { name: 'OMR IT Corridor', tag: 'Corporate & Tech Hubs', eta: '25–40 mins', desc: 'Serving Sholinganallur, Perungudi, and Thoraipakkam business hotels 24/7.' },
-      { name: 'ECR Coastal Road', tag: 'Beachfront Resorts & Villas', eta: '30–45 mins', desc: 'Ideal for coastal weekend getaways, private villas, and relaxed resort evenings.' },
-      { name: 'Besant Nagar', tag: 'Seaside Charm', eta: '20–30 mins', desc: 'Relaxed coastal ambiance near Elliot’s Beach with curated independent profiles.' },
+      { name: 'Injambakkam', tag: 'ECR Luxury Villas', eta: '25–40 mins', desc: 'Upscale coastal enclave on ECR known for private farmhouses, resorts, and serene stays.' },
+      { name: 'Karapakkam', tag: 'OMR IT Corridor', eta: '25–35 mins', desc: 'Prime OMR tech hub with swift 24/7 hotel and serviced-apartment coordination.' },
+      { name: 'KK Nagar', tag: 'West Chennai • Incall & Outcall', eta: '20–30 mins', desc: 'Peaceful residential neighborhood with discreet private options and fast arrival.' },
+      { name: 'Kottivakkam', tag: 'ECR Gateway • South Chennai', eta: '20–35 mins', desc: 'Coastal neighborhood bridging Thiruvanmiyur and ECR with verified availability.' },
+      { name: 'Kovalam', tag: 'Beachfront Resorts • ECR', eta: '35–50 mins', desc: 'Luxury coastal resort destination ideal for overnight companions and weekend escapes.' },
+      { name: 'Koyambedu', tag: 'West Transit & Hotels', eta: '20–30 mins', desc: 'Well-connected western hub featuring modern business hotels and quick dispatch.' },
+      { name: 'Madipakkam', tag: 'South Chennai • Outcall Ready', eta: '25–35 mins', desc: 'Conveniently situated near Velachery and airport hotels with punctual arrival.' },
+      { name: 'Mahabalipuram', tag: 'Luxury Coastal Resorts', eta: '45–60 mins', desc: 'Premier five-star beach resort destination for curated weekend & overnight stays.' },
+      { name: 'Manapakkam', tag: 'IT Park & West Corridor', eta: '20–35 mins', desc: 'Close to DLF IT Park and Guindy with smooth, discreet Outcall coordination.' },
+      { name: 'Medavakkam', tag: 'South OMR Link', eta: '25–40 mins', desc: 'Fast-growing southern neighborhood connecting Velachery, Sholinganallur, and Tambaram.' },
+      { name: 'Meenambakkam', tag: 'Chennai Airport Zone', eta: '15–25 mins', desc: 'Immediate discreet service for airport transit hotels and business travelers.' },
+      { name: 'Mogappair', tag: 'West Chennai Residences', eta: '25–35 mins', desc: 'Spacious western neighborhood near Anna Nagar with reliable evening availability.' },
+      { name: 'Mount Road', tag: 'Anna Salai • Five-Star Hub', eta: '15–25 mins', desc: 'Chennai’s iconic commercial spine lined with luxury hotels and fine-dining lounges.' },
       { name: 'Mylapore', tag: 'Heritage & Central Access', eta: '15–25 mins', desc: 'Minutes from Alwarpet, Santhome, and Marina hospitality corridors.' },
-      { name: 'Kilpauk', tag: 'Central North Chennai', eta: '20–30 mins', desc: 'Convenient central neighborhood with verified profiles available day and night.' },
-      { name: 'Porur', tag: 'West Tech & Hotels', eta: '25–35 mins', desc: 'Quick, punctual Outcall coordination for western Chennai corporate stays.' }
+      { name: 'Nandanam', tag: 'Central Anna Salai', eta: '15–25 mins', desc: 'Prime central locality connecting T. Nagar, Teynampet, and Saidapet hotels.' },
+      { name: 'Navalur', tag: 'OMR South IT Corridor', eta: '30–45 mins', desc: 'Dedicated OMR coordination for corporate stays, hotels, and upscale gated residences.' },
+      { name: 'Neelankarai', tag: 'ECR Seafront Enclave', eta: '25–35 mins', desc: 'Exclusive coastal neighborhood along ECR featuring private villas and boutique stays.' },
+      { name: 'Nungambakkam', tag: 'Five-Star Hotels & Fine Dining', eta: '15–25 mins', desc: 'Premier upscale hub for luxury hotels, rooftop lounges, and discreet private suites.' },
+      { name: 'OMR Road', tag: 'Corporate & Tech Corridor', eta: '25–40 mins', desc: 'Complete 24/7 coverage across Old Mahabalipuram Road business hotels and suites.' },
+      { name: 'Palavakkam', tag: 'ECR Coastal Belt', eta: '20–35 mins', desc: 'Serene seaside neighborhood just off ECR with swift, confidential arrival.' },
+      { name: 'Pallavaram', tag: 'Airport & GST Belt', eta: '20–35 mins', desc: 'Close to Chennai International Airport with discreet hotel and residential visits.' },
+      { name: 'Pallikaranai', tag: 'South Chennai & OMR Access', eta: '25–35 mins', desc: 'Well-connected residential corridor between Velachery and the OMR IT stretch.' },
+      { name: "Parry's Corner", tag: 'North Central Heritage', eta: '20–35 mins', desc: 'Historic business district with punctual Outcall service across central Chennai.' },
+      { name: 'Perumbakkam', tag: 'OMR Adjacent • South', eta: '25–40 mins', desc: 'Modern residential and IT-adjacent locality near Sholinganallur and Medavakkam.' },
+      { name: 'Perungalathur', tag: 'South Gateway • GST Road', eta: '30–45 mins', desc: 'Smooth scheduled Outcall coordination for southern Chennai hotels and residences.' },
+      { name: 'Perungudi', tag: 'OMR North IT Hub', eta: '20–30 mins', desc: 'Prime corporate corridor with rapid arrival to business hotels and serviced suites.' },
+      { name: 'Poonamallee', tag: 'West Chennai Highway', eta: '30–45 mins', desc: 'Discreet Outcall service extending across western Chennai resorts and hotels.' },
+      { name: 'Porur', tag: 'West Tech & Hotels', eta: '25–35 mins', desc: 'Quick, punctual Outcall coordination for western Chennai corporate stays.' },
+      { name: 'Royapettah', tag: 'Central Chennai • Prime', eta: '15–25 mins', desc: 'Heart of Chennai near Express Avenue, Mount Road, and luxury hotel corridors.' },
+      { name: 'Saidapet', tag: 'Central South • Mount Road', eta: '15–25 mins', desc: 'Strategic central location bridging Guindy, Nandanam, and T. Nagar.' },
+      { name: 'Saligramam', tag: 'West Central • Studios', eta: '20–30 mins', desc: 'Close to Vadapalani and Ashok Nagar with discreet, verified evening availability.' },
+      { name: 'Santhome', tag: 'Marina Seafront • Central', eta: '15–25 mins', desc: 'Peaceful coastal stretch near Mylapore and MRC Nagar luxury hotels.' },
+      { name: 'Sholinganallur', tag: 'OMR Major IT Hub', eta: '25–40 mins', desc: 'Top corporate hub on OMR with 24/7 availability for business hotels and suites.' },
+      { name: 'Sowcarpet', tag: 'North Central • Business', eta: '20–35 mins', desc: 'Bustling commercial hub with confidential, punctual Outcall coordination.' },
+      { name: 'T. Nagar', tag: 'Central Chennai & Suites', eta: '15–25 mins', desc: 'Centrally connected with serene private Incall suites and quick Outcall dispatch.' },
+      { name: 'Tambaram', tag: 'South Chennai Hub', eta: '25–40 mins', desc: 'Major southern hub with reliable scheduled Outcall service day and night.' },
+      { name: 'Teynampet', tag: 'Five-Star Anna Salai', eta: '15–25 mins', desc: 'Upscale central district surrounded by premier five-star hotels and fine lounges.' },
+      { name: 'Thoraipakkam', tag: 'OMR Corporate Corridor', eta: '20–35 mins', desc: 'Leading OMR hotel and tech district with swift, verified companion coordination.' },
+      { name: 'Vadapalani', tag: 'West Central • Hotels', eta: '20–30 mins', desc: 'Vibrant western hub featuring luxury hotels, malls, and easy central connectivity.' },
+      { name: 'Vandalur', tag: 'South Outer GST Belt', eta: '35–50 mins', desc: 'Scheduled private Outcall service along the southern Chennai corridor.' },
+      { name: 'Velachery', tag: 'South Business & Hotels', eta: '20–35 mins', desc: 'Modern hotels and upscale apartments with swift, discreet evening dispatch.' }
     ];
 
     const phoneRaw = BABES_DATA.brand.phoneRaw;
-    document.getElementById('locations-grid').innerHTML = CHENNAI_AREAS.map((area) => {
-      const waText = encodeURIComponent(`Hi BABESINCHENAI, please share available verified models in ${area.name}, Chennai.`);
-      return `
-        <article class="why-pillar-card reveal">
-          <span class="service-num">${area.tag} • ETA ${area.eta}</span>
-          <h3 class="font-display">${area.name}</h3>
-          <p style="margin-bottom: 18px;">${area.desc}</p>
-          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:auto;">
-            <a href="models.html" class="btn-noir" style="padding:9px 16px; font-size:0.74rem;">View Profiles →</a>
-            <a href="https://wa.me/${phoneRaw}?text=${waText}" target="_blank" rel="noopener" class="showcase-btn-wa" style="padding:9px 14px; font-size:0.74rem;">WhatsApp</a>
+    const gridEl = document.getElementById('locations-grid');
+    const searchEl = document.getElementById('location-search');
+    const countEl = document.getElementById('location-count');
+
+    function renderLocations(query = '') {
+      const q = query.trim().toLowerCase();
+      const filtered = q
+        ? CHENNAI_AREAS.filter(a =>
+            a.name.toLowerCase().includes(q) ||
+            a.tag.toLowerCase().includes(q) ||
+            a.desc.toLowerCase().includes(q)
+          )
+        : CHENNAI_AREAS;
+
+      countEl.textContent = `Showing ${filtered.length} of ${CHENNAI_AREAS.length} Chennai Locations`;
+
+      if (!filtered.length) {
+        gridEl.innerHTML = `
+          <div style="grid-column: 1 / -1; text-align: center; padding: 48px 20px; background: #FFF8F0; border: 1px solid #EBD6C0; border-radius: 16px;">
+            <h3 class="font-display" style="color: #650D1B; margin-bottom: 8px;">No matching area found</h3>
+            <p style="color: #5C4742; margin-bottom: 18px;">We cover all of Chennai 24/7 — message our concierge directly on WhatsApp for your exact location.</p>
+            <a href="https://wa.me/${phoneRaw}?text=${encodeURIComponent('Hi BABESINCHENAI, please check availability for my Chennai area: ' + query)}" target="_blank" rel="noopener" class="showcase-btn-wa" style="padding: 11px 22px;">WhatsApp Concierge</a>
           </div>
-        </article>
-      `;
-    }).join('');
+        `;
+        return;
+      }
+
+      gridEl.innerHTML = filtered.map((area) => {
+        const waText = encodeURIComponent(`Hi BABESINCHENAI, please share available verified models in ${area.name}, Chennai.`);
+        return `
+          <article class="why-pillar-card reveal visible">
+            <span class="service-num">${area.tag} • ETA ${area.eta}</span>
+            <h3 class="font-display">${area.name}</h3>
+            <p style="margin-bottom: 18px;">${area.desc}</p>
+            <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:auto;">
+              <a href="models.html" class="btn-noir" style="padding:9px 16px; font-size:0.74rem;">View Profiles →</a>
+              <a href="https://wa.me/${phoneRaw}?text=${waText}" target="_blank" rel="noopener" class="showcase-btn-wa" style="padding:9px 14px; font-size:0.74rem;">WhatsApp</a>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    renderLocations();
+    searchEl.addEventListener('input', (e) => renderLocations(e.target.value));
   </script>
 </body>
 </html>
