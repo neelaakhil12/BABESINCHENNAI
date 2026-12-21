@@ -5245,21 +5245,21 @@ section {
 }
 
 
-/* Soft tasteful blur on editorial feature photos */
+/* Crisp unblurred editorial feature photos */
 .split-media-col img,
 .triptych-photo img,
 .prior-date-photo img,
 .editorial-service-img img {
-  filter: blur(5.5px);
-  -webkit-filter: blur(5.5px);
-  transform: scale(1.06);
+  filter: none;
+  -webkit-filter: none;
+  transform: scale(1);
 }
 
 .split-champagne-section:hover .split-media-col img,
 .triptych-photo:hover img,
 .prior-date-photo:hover img,
 .editorial-service-card:hover .editorial-service-img img {
-  transform: scale(1.1);
+  transform: scale(1.05);
 }
 
 
