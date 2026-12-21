@@ -5822,3 +5822,11 @@ section {
     pointer-events: none;
   }
 }
+
+
+/* Crisp direct image without blur where explicitly requested */
+.no-blur-img {
+  filter: none !important;
+  -webkit-filter: none !important;
+  transform: scale(1) !important;
+}
