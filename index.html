@@ -8,6 +8,14 @@
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
+  <!-- Full-Screen Video Splash Screen (No Sound — Dissolves into BABESINCHENAI at Starburst Reveal) -->
+  <div id="babes-splash-screen" class="splash-screen-overlay" aria-label="Welcome intro">
+    <video id="babes-splash-video" class="splash-screen-video" autoplay muted playsinline preload="auto">
+      <source src="assets/splash.mp4" type="video/mp4" />
+    </video>
+    <button type="button" id="splash-skip-btn" class="splash-skip-btn" onclick="dismissSplashScreen()">Skip →</button>
+  </div>
+
   <div id="site-header-mount"></div>
 
   <!-- ======================================================================
@@ -375,6 +383,48 @@
   <script src="js/data.js"></script>
   <script src="js/app.js"></script>
   <script>
+    // Full-Screen Splash Screen Controller (Seamless reveal at golden starburst peak)
+    (function initSplash() {
+      const splash = document.getElementById('babes-splash-screen');
+      const vid = document.getElementById('babes-splash-video');
+      if (!splash || !vid) return;
+
+      let dismissed = false;
+      document.documentElement.style.overflow = 'hidden';
+
+      window.dismissSplashScreen = function () {
+        if (dismissed) return;
+        dismissed = true;
+        splash.classList.add('splash-reveal-out');
+        document.documentElement.style.overflow = '';
+        setTimeout(() => {
+          vid.pause();
+          splash.remove();
+        }, 720);
+      };
+
+      // Trigger smooth reveal right at the golden starburst peak (4.55s) before any cut
+      vid.addEventListener('timeupdate', () => {
+        if (vid.currentTime >= 4.55) {
+          dismissSplashScreen();
+        }
+      });
+
+      vid.addEventListener('ended', dismissSplashScreen);
+      vid.addEventListener('error', dismissSplashScreen);
+
+      const playPromise = vid.play();
+      if (playPromise && typeof playPromise.catch === 'function') {
+        playPromise.catch(() => {
+          // If autoplay is blocked by a strict browser, reveal site immediately
+          dismissSplashScreen();
+        });
+      }
+
+      // Safety fallback so website always reveals smoothly
+      setTimeout(dismissSplashScreen, 6200);
+    })();
+
     initLayout('home');
 
     // 1. Companions Slow-Motion Auto-Sliding Carousel (One After Another)

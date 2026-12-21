@@ -6069,3 +6069,60 @@ section {
   filter: blur(1.5px) brightness(1) !important;
   -webkit-filter: blur(1.5px) brightness(1) !important;
 }
+
+
+/* ==========================================================================
+   FULL-SCREEN CINEMATIC VIDEO SPLASH SCREEN (No Sound, Seamless Reveal)
+   ========================================================================== */
+.splash-screen-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 10000;
+  background: #050506;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  opacity: 1;
+  transform: scale(1);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.splash-screen-overlay.splash-reveal-out {
+  opacity: 0;
+  transform: scale(1.08);
+  pointer-events: none;
+}
+
+.splash-screen-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.splash-skip-btn {
+  position: fixed;
+  right: 22px;
+  bottom: 24px;
+  z-index: 10001;
+  padding: 8px 18px;
+  border-radius: 99px;
+  background: rgba(18, 7, 9, 0.62);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(212, 175, 119, 0.55);
+  color: #F5E3D0;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.splash-skip-btn:hover {
+  background: #D4AF77;
+  color: #1c0c12;
+}
