@@ -448,28 +448,44 @@
 
   // =========================================================================
   // WHITE-TO-COLOR HORIZONTAL WIPE & SMOOTH SCROLL-LINKED IMAGE PARALLAX
+  // (Waits until Splash Screen opens so animations trigger only on scroll!)
   // =========================================================================
   function initColorWipeAndParallax() {
     const wipeTargets = document.querySelectorAll(
       '.split-champagne-section, .companions-slider-section, .blush-marquee-section, .landmark-banner, .prior-date-accordion'
     );
 
-    if (wipeTargets.length && 'IntersectionObserver' in window) {
-      const wipeObserver = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('wipe-active');
-            } else {
-              entry.target.classList.remove('wipe-active');
-            }
-          });
-        },
-        { threshold: 0.16, rootMargin: '0px 0px -40px 0px' }
-      );
-      wipeTargets.forEach((el) => wipeObserver.observe(el));
+    let wipeStarted = false;
+    function startWipeObserver() {
+      if (wipeStarted) return;
+      wipeStarted = true;
+
+      if (wipeTargets.length && 'IntersectionObserver' in window) {
+        const wipeObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('wipe-active');
+              } else {
+                entry.target.classList.remove('wipe-active');
+              }
+            });
+          },
+          { threshold: 0.28, rootMargin: '0px 0px -85px 0px' }
+        );
+        wipeTargets.forEach((el) => wipeObserver.observe(el));
+      } else {
+        wipeTargets.forEach((el) => el.classList.add('wipe-active'));
+      }
+    }
+
+    const splashEl = document.getElementById('babes-splash');
+    if (splashEl && !splashEl.classList.contains('is-opening')) {
+      window.addEventListener('babes:splash-opened', startWipeObserver, { once: true });
+      // Fallback safety timer in case splash event was already missed
+      setTimeout(startWipeObserver, 3500);
     } else {
-      wipeTargets.forEach((el) => el.classList.add('wipe-active'));
+      startWipeObserver();
     }
 
     // Smooth GPU Scroll-Linked Image Parallax Glide

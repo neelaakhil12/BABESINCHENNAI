@@ -434,6 +434,9 @@
         splash.classList.add('is-opening');
         document.documentElement.style.overflow = '';
         setTimeout(() => {
+          window.dispatchEvent(new CustomEvent('babes:splash-opened'));
+        }, 420);
+        setTimeout(() => {
           splash.remove();
         }, 950);
       };

@@ -6488,7 +6488,7 @@ section {
   z-index: 2;
 }
 
-/* Sliding Color Curtain Layer */
+/* Sliding Color Curtain Layer (Cinematic Slow Motion) */
 .split-champagne-section::before,
 .companions-slider-section::before,
 .blush-marquee-section::before,
@@ -6499,7 +6499,7 @@ section {
   inset: 0;
   z-index: 1;
   transform: scaleX(0);
-  transition: transform 1.15s cubic-bezier(0.77, 0, 0.175, 1);
+  transition: transform 2.1s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: transform;
   pointer-events: none;
 }
@@ -6527,7 +6527,7 @@ section {
   transform-origin: right center;
 }
 
-/* Triggered on Scroll: Color sweeps smoothly across the white screen */
+/* Triggered on Scroll: Color sweeps smoothly across the white screen in slow motion */
 .split-champagne-section.wipe-active::before,
 .companions-slider-section.wipe-active::before,
 .blush-marquee-section.wipe-active::before,
@@ -6551,7 +6551,7 @@ section {
 .companions-slider-section .companions-copy,
 .landmark-banner h2,
 .landmark-banner .checklist li {
-  transition: color 0.7s ease 0.25s;
+  transition: color 1.15s ease 0.45s;
 }
 
 .split-champagne-section:not(.wipe-active) .editorial-heading,
@@ -6571,10 +6571,10 @@ section {
 .companions-slider-section:not(.wipe-active) .btn-outline-noir {
   color: #650D1B !important;
   border-color: #650D1B !important;
-  transition: color 0.6s ease 0.25s, border-color 0.6s ease 0.25s, background 0.3s ease;
+  transition: color 1s ease 0.45s, border-color 1s ease 0.45s, background 0.35s ease;
 }
 
-/* Editorial Images: Smooth Horizontal Glide + Live Scroll Parallax */
+/* Editorial Images: Slow-Motion Horizontal Glide + Live Scroll Parallax */
 .split-media-col,
 .prior-date-photo,
 .triptych-photo,
@@ -6589,22 +6589,32 @@ section {
 .landmark-photo img,
 .about-photo-frame img {
   will-change: transform;
-  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 1.85s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .split-champagne-section:not(.wipe-active) .split-media-col img,
 .landmark-banner:not(.wipe-active) .landmark-photo img {
-  transform: translate3d(-28px, 0, 0) scale(1.08);
+  transform: translate3d(-44px, 0, 0) scale(1.09);
 }
 
 .companions-slider-section:not(.wipe-active) .companions-slider-stage {
-  transform: translate3d(38px, 0, 0);
-  opacity: 0.35;
-  transition: transform 1.05s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.85s ease;
+  transform: translate3d(52px, 0, 0);
+  opacity: 0.3;
+  transition: transform 1.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 1.4s ease;
 }
 
 .companions-slider-section.wipe-active .companions-slider-stage {
   transform: translate3d(0, 0, 0);
   opacity: 1;
-  transition: transform 1.05s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.85s ease;
+  transition: transform 1.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 1.4s ease;
+}
+
+/* Slower, smoother general scroll reveal transitions */
+.reveal,
+.reveal-left,
+.reveal-right,
+.reveal-down,
+.reveal-pop,
+.reveal-scale {
+  transition-duration: 1.25s !important;
 }
