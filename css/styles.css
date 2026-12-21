@@ -6128,3 +6128,25 @@ section {
   background: #D4AF77;
   color: #1c0c12;
 }
+
+
+/* Larger, clearer BABESINCHENAI logo on Desktop & Mobile */
+:root {
+  --header-height: 94px;
+}
+
+.brand-logo-img {
+  height: 78px !important;
+  width: auto;
+  object-fit: contain;
+}
+
+@media (max-width: 768px) {
+  :root {
+    --header-height: 72px;
+  }
+
+  .brand-logo-img {
+    height: 52px !important;
+  }
+}
