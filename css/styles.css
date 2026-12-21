@@ -3296,6 +3296,7 @@ body.profile-dark-page {
 
   .profile-sticky-bio {
     position: static;
+    order: -1;
   }
 }
 
