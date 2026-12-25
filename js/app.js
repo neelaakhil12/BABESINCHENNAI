@@ -73,7 +73,7 @@
   }
   window.showToast = showToast;
 
-  // Render Model Card (shared across Home, Models, and Profile Similar Models)
+  // Render Model Card (Full-Image Editorial Luxury Layout + Vertical Split-Open Trigger)
   window.renderModelCard = function (model, options = {}) {
     const favs = getFavorites();
     const isFav = favs.includes(model.id);
@@ -86,8 +86,8 @@
     const waText = encodeURIComponent(`Hi BABESINCHENAI, I would like to check availability for ${displayName} (${model.area}).`);
 
     return `
-      <article class="model-card">
-        <div class="model-card-media" style="cursor:pointer;" onclick="triggerLoveBlastAndNavigate(event.clientX, event.clientY, '${profileUrl}')">
+      <article class="model-card lux-full-card" data-profile-img="${model.image}" data-profile-name="${displayName}">
+        <div class="model-card-media" style="cursor:pointer;" onclick="triggerPhotoSplitNavigate(this.closest('.model-card'), '${profileUrl}', '${model.image}', '${displayName.replace(/'/g, "\\'")}')">
           <img src="${model.image}" alt="${model.name} — ${model.location}" loading="lazy" />
           <div class="model-card-gradient"></div>
           ${mode !== 'gallery' ? `<span class="card-badge">${badgeIcon} ${badgeLabel}</span>` : ''}
@@ -97,23 +97,20 @@
         </div>
         <div class="model-card-overlay-body">
           <h3 class="model-card-name">
-            <a href="${profileUrl}">${model.name} <span>/ ${model.age}</span></a>
+            <a href="${profileUrl}" data-photo-split="1">${model.name} <span>/ ${model.age}</span></a>
           </h3>
-          <p class="model-card-bio">${model.bio}</p>
           <div class="model-card-meta">
             <span class="meta-loc">${ICONS.pin} ${model.location}</span>
             <span class="meta-nat">${model.nationality || 'Indian'}</span>
           </div>
-          <div class="card-actions-wrap">
-            <a href="${profileUrl}" class="btn-gold card-view-btn"><span class="card-btn-label">View </span>Profile<span class="card-btn-label"> →</span></a>
-            <div class="card-contact-row">
-              <a href="tel:+${phoneRaw}" class="card-contact-btn card-call-btn" aria-label="Call ${model.name}" onclick="event.stopPropagation()">
+          <div class="card-actions-wrap lux-inline-actions">
+            <a href="${profileUrl}" data-photo-split="1" class="lux-view-profile-btn"><span class="card-btn-label">View </span>Profile<span class="card-btn-label"> →</span></a>
+            <div class="card-contact-row lux-icon-pair">
+              <a href="tel:+${phoneRaw}" class="lux-card-icon-btn" aria-label="Call ${model.name}" title="Call Now" onclick="event.stopPropagation()">
                 ${ICONS.phone}
-                <span class="card-btn-label">Call Now</span>
               </a>
-              <a href="https://wa.me/${phoneRaw}?text=${waText}" target="_blank" rel="noopener" class="card-contact-btn card-wa-btn" aria-label="WhatsApp ${model.name}" onclick="event.stopPropagation()">
+              <a href="https://wa.me/${phoneRaw}?text=${waText}" target="_blank" rel="noopener" class="lux-card-icon-btn" aria-label="WhatsApp ${model.name}" title="WhatsApp" onclick="event.stopPropagation()">
                 ${ICONS.whatsapp}
-                <span class="card-btn-label">WhatsApp</span>
               </a>
             </div>
           </div>
@@ -864,6 +861,64 @@
     }, 460);
   };
 
+  // =========================================================================
+  // VERTICAL HALF-SPLIT PHOTO REVEAL TRANSITION (Profile Card -> Profile Page)
+  // =========================================================================
+  window.triggerPhotoSplitNavigate = function (cardEl, url, imgSrc, modelName = '') {
+    if (isNavigating) return;
+    isNavigating = true;
+
+    const existing = document.getElementById('babes-photo-split-overlay');
+    if (existing) existing.remove();
+
+    const mediaEl = cardEl?.querySelector('.model-card-media') || cardEl;
+    const rect = mediaEl
+      ? mediaEl.getBoundingClientRect()
+      : { left: window.innerWidth * 0.25, top: window.innerHeight * 0.15, width: window.innerWidth * 0.5, height: window.innerHeight * 0.7 };
+
+    const overlay = document.createElement('div');
+    overlay.id = 'babes-photo-split-overlay';
+    overlay.className = 'photo-split-overlay';
+    overlay.innerHTML = `
+      <div class="photo-split-reveal-bg">
+        ${modelName ? `<span class="photo-split-reveal-name">${modelName}</span>` : ''}
+      </div>
+      <div class="photo-split-stage" style="left:${rect.left}px; top:${rect.top}px; width:${rect.width}px; height:${rect.height}px;">
+        <div class="photo-split-half photo-split-left">
+          <img src="${imgSrc}" alt="${modelName}" />
+        </div>
+        <div class="photo-split-half photo-split-right">
+          <img src="${imgSrc}" alt="${modelName}" />
+        </div>
+        <div class="photo-split-seam"></div>
+      </div>
+    `;
+    document.body.appendChild(overlay);
+    document.documentElement.style.overflow = 'hidden';
+
+    const stage = overlay.querySelector('.photo-split-stage');
+
+    // Step 1: Smoothly expand photo from card bounds to full viewport
+    requestAnimationFrame(() => {
+      overlay.classList.add('is-active');
+      stage.style.left = '0px';
+      stage.style.top = '0px';
+      stage.style.width = '100vw';
+      stage.style.height = '100vh';
+      stage.classList.add('is-expanded');
+    });
+
+    // Step 2: Split photo cleanly down the vertical center into Left & Right halves
+    setTimeout(() => {
+      overlay.classList.add('is-splitting');
+    }, 300);
+
+    // Step 3: Navigate immediately as the two halves part to reveal the profile page
+    setTimeout(() => {
+      window.location.href = url;
+    }, 820);
+  };
+
   // Attach global click interceptor for all internal page & profile links
   document.addEventListener('click', (e) => {
     if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
@@ -881,6 +936,20 @@
     ) {
       return;
     }
+
+    // If clicking a profile card link ("View Profile" or Name), run the Vertical Half-Split Photo animation!
+    const splitCard = link.closest('.model-card[data-profile-img], .similar-card');
+    if (splitCard || link.hasAttribute('data-photo-split')) {
+      e.preventDefault();
+      const imgEl = splitCard?.querySelector('img');
+      const imgSrc = splitCard?.dataset.profileImg || imgEl?.getAttribute('src') || '';
+      const name = splitCard?.dataset.profileName || '';
+      if (imgSrc) {
+        triggerPhotoSplitNavigate(splitCard, href, imgSrc, name);
+        return;
+      }
+    }
+
     e.preventDefault();
     triggerLoveBlastAndNavigate(e.clientX, e.clientY, href);
   });
@@ -888,7 +957,9 @@
   // Reset transition state if returning via browser Back button (bfcache)
   window.addEventListener('pageshow', () => {
     isNavigating = false;
+    document.documentElement.style.overflow = '';
     document.getElementById('page-transition-curtain')?.classList.remove('active');
+    document.getElementById('babes-photo-split-overlay')?.remove();
   });
 
   window.openBookingModal = function (modelName = '') {
