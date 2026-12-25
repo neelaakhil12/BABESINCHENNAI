@@ -88,7 +88,7 @@
     return `
       <article class="model-card lux-full-card" data-profile-img="${model.image}" data-profile-name="${displayName}">
         <div class="model-card-media" style="cursor:pointer;" onclick="triggerPhotoSplitNavigate(this.closest('.model-card'), '${profileUrl}', '${model.image}', '${displayName.replace(/'/g, "\\'")}')">
-          <img src="${model.image}" alt="${model.name} — ${model.location}" loading="lazy" />
+          <img src="${model.image}" alt="${model.name} — ${model.location}" loading="lazy" decoding="async" />
           <div class="model-card-gradient"></div>
           ${mode !== 'gallery' ? `<span class="card-badge">${badgeIcon} ${badgeLabel}</span>` : ''}
           <button class="card-fav-btn ${isFav ? 'active' : ''}" data-fav-id="${model.id}" aria-label="Favorite ${model.name}" onclick="event.stopPropagation(); toggleFavorite('${model.id}', this)">

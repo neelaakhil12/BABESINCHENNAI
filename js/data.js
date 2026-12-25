@@ -92,7 +92,7 @@
       mobileBadge,
       available: true,
       photoCount,
-      image: `assets/models/profile-${num}.png`,
+      image: `assets/models/profile-${num}.webp`,
       height,
       languages,
       bio: BIO_TEMPLATES[idx % BIO_TEMPLATES.length](fullName, area),
@@ -128,7 +128,7 @@
         subtitle: 'Verified Chennai models, discreet booking, genuine profiles.',
         ctaText: 'Explore Models →',
         ctaHref: 'models.html',
-        image: 'assets/models/profile-01.png'
+        image: 'assets/models/profile-01.webp'
       },
       {
         kicker: 'HANDPICKED • 100% DISCREET',
@@ -136,7 +136,7 @@
         subtitle: 'Explore 40+ Verified Profiles & Private Concierge Bookings',
         ctaText: 'Browse All Models →',
         ctaHref: 'models.html',
-        image: 'assets/models/profile-02.png'
+        image: 'assets/models/profile-02.webp'
       },
       {
         kicker: 'MEMBERS ONLY',
@@ -144,7 +144,7 @@
         subtitle: 'Handpicked, Verified & Glamorous Independent Models in Chennai',
         ctaText: 'Unlock Exclusive →',
         ctaHref: 'exclusive.html',
-        image: 'assets/models/profile-03.png'
+        image: 'assets/models/profile-03.webp'
       }
     ],
 
