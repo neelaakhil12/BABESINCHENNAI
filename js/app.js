@@ -475,8 +475,25 @@
     }
 
     initColorWipeAndParallax();
+    injectFloatingButtons();
     injectGlobalModals();
   };
+
+  function injectFloatingButtons() {
+    if (document.querySelector('.floating-fab-stack')) return;
+    const stack = document.createElement('div');
+    stack.className = 'floating-fab-stack';
+    const waText = encodeURIComponent("Hi BABESINCHENAI, I would like to enquire about tonight's available models.");
+    stack.innerHTML = `
+      <button type="button" class="fab-btn" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" aria-label="Scroll to top" title="Back to top">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+      </button>
+      <a href="https://wa.me/${DATA.brand.phoneRaw}?text=${waText}" target="_blank" rel="noopener" class="fab-btn fab-wa" aria-label="Chat on WhatsApp" title="WhatsApp Concierge">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+      </a>
+    `;
+    document.body.appendChild(stack);
+  }
 
   // =========================================================================
   // WHITE-TO-COLOR HORIZONTAL WIPE & SMOOTH SCROLL-LINKED IMAGE PARALLAX
