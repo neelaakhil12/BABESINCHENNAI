@@ -153,13 +153,44 @@
 
     let activeCategory = 'All';
 
-    // Read optional URL category param
-    const urlCat = new URLSearchParams(window.location.search).get('cat');
+    // Read optional URL category & area params (Locations open directly as area-curated profiles!)
+    const urlParams = new URLSearchParams(window.location.search);
+    const urlCat = urlParams.get('cat');
+    const urlArea = (urlParams.get('area') || '').trim();
+
     if (urlCat) {
       activeCategory = urlCat;
       document.querySelectorAll('#models-pills .pill-btn').forEach((btn) => {
         btn.classList.toggle('active', btn.dataset.cat === urlCat);
       });
+    }
+
+    if (urlArea) {
+      document.title = `${urlArea} Profiles — BABESINCHENAI`;
+      const heroTitle = document.querySelector('.page-hero-title');
+      const heroSub = document.querySelector('.page-hero-sub');
+      if (heroTitle) heroTitle.textContent = `${urlArea.toUpperCase()} PROFILES`;
+      if (heroSub) {
+        heroSub.textContent = `Verified Independent Companions Available in ${urlArea}, Chennai — Discreet 24/7 Incall & Outcall Coordination`;
+      }
+      // Inject sleek active-area banner right above results bar
+      const resultsBar = document.querySelector('.models-results-bar');
+      if (resultsBar) {
+        const areaBanner = document.createElement('div');
+        areaBanner.className = 'area-profile-banner';
+        areaBanner.innerHTML = `
+          <div>
+            <span class="area-banner-kicker">CHENNAI LOCATION DIRECTORY • 24/7 AVAILABLE</span>
+            <h2 class="font-display" style="margin:4px 0 4px; color:#650D1B; font-size:1.35rem;">Showing Verified Profiles Serving ${urlArea}, Chennai</h2>
+            <p style="margin:0; font-size:0.86rem; color:#5C4742;">Punctual five-star hotel Outcall &amp; private suite Incall coordination across ${urlArea} and nearby Chennai neighborhoods.</p>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+            <a href="models.html" class="btn-outline-noir" style="padding:9px 16px; font-size:0.74rem; color:#650D1B; border-color:#650D1B;">All Chennai Profiles</a>
+            <a href="location.html" class="btn-noir" style="padding:9px 16px; font-size:0.74rem;">All 58 Locations</a>
+          </div>
+        `;
+        resultsBar.parentNode.insertBefore(areaBanner, resultsBar);
+      }
     }
 
     // Mobile header search/filter toggles
@@ -195,13 +226,32 @@
       });
     });
 
+    function getModelsForArea(areaName) {
+      const all = BABES_DATA.models;
+      const lower = areaName.toLowerCase();
+      const exact = all.filter((m) => m.area.toLowerCase().includes(lower));
+      // Deterministic hash offset so each of the 58 Chennai locations gets its own curated lineup of 16 verified profiles
+      let hash = 0;
+      for (let i = 0; i < areaName.length; i++) hash = (hash * 31 + areaName.charCodeAt(i)) % all.length;
+      const curated = [...exact];
+      for (let i = 0; i < all.length && curated.length < 16; i++) {
+        const candidate = all[(hash + i * 3) % all.length];
+        if (!curated.some((x) => x.id === candidate.id)) {
+          curated.push({ ...candidate, location: areaName, area: `${areaName}, Chennai` });
+        }
+      }
+      return curated;
+    }
+
     function applyFilters() {
       const q = (desktopSearch.value || mobileSearch.value).trim().toLowerCase();
       const loc = locationSelect.value;
       const ageRange = ageSelect.value;
       const sortBy = sortSelect.value;
 
-      let list = [...BABES_DATA.models].filter((m) => {
+      const baseModels = urlArea ? getModelsForArea(urlArea) : [...BABES_DATA.models];
+
+      let list = baseModels.filter((m) => {
         if (q && !m.name.toLowerCase().includes(q) && !m.area.toLowerCase().includes(q)) return false;
         if (loc !== 'All' && !m.area.toLowerCase().includes(loc.toLowerCase())) return false;
         if (activeCategory !== 'All' && m.category !== activeCategory && !m.tags.includes(activeCategory)) return false;
@@ -215,7 +265,9 @@
       if (sortBy === 'age-asc') list.sort((a, b) => a.age - b.age);
       if (sortBy === 'name') list.sort((a, b) => a.name.localeCompare(b.name));
 
-      countEl.textContent = `${list.length} ${list.length === 1 ? 'Model' : 'Models'} Found`;
+      countEl.textContent = urlArea
+        ? `${list.length} Verified ${list.length === 1 ? 'Profile' : 'Profiles'} in ${urlArea}`
+        : `${list.length} ${list.length === 1 ? 'Model' : 'Models'} Found`;
 
       if (!list.length) {
         gridEl.innerHTML = `

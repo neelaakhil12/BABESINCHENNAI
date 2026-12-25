@@ -119,6 +119,21 @@
     `;
   };
 
+  // Exact 58 Chennai Locations (Shared across Navigation Drawer, Locations Page & Models Area Profiles)
+  window.BABES_LOCATIONS = [
+    'Adyar', 'Alandur', 'Alwarpet', 'Anna Nagar', 'Arumbakkam', 'Ashok Nagar',
+    'Besant Nagar', 'Chepauk', 'Chetput', 'Chitlapakkam', 'Chromepet', 'ECR Road',
+    'Egmore', 'Near VGP Golden Beach', 'Gopalapuram', 'Guduvancheri', 'Guindy',
+    'Injambakkam', 'Karapakkam', 'KK Nagar', 'Kottivakkam', 'Kovalam', 'Koyambedu',
+    'Madipakkam', 'Mahabalipuram', 'Manapakkam', 'Medavakkam', 'Meenambakkam',
+    'Mogappair', 'Mount Road', 'Mylapore', 'Nandanam', 'Navalur', 'Neelankarai',
+    'Nungambakkam', 'OMR Road', 'Palavakkam', 'Pallavaram', 'Pallikaranai',
+    "Parry's Corner", 'Perumbakkam', 'Perungalathur', 'Perungudi', 'Poonamallee',
+    'Porur', 'Royapettah', 'Saidapet', 'Saligramam', 'Santhome', 'Sholinganallur',
+    'Sowcarpet', 'T. Nagar', 'Tambaram', 'Teynampet', 'Thoraipakkam', 'Vadapalani',
+    'Vandalur', 'Velachery'
+  ];
+
   // Mount Shared Header, Drawer, Mobile Bottom Nav & Footer
   window.initLayout = function (activePage) {
     const headerMount = document.getElementById('site-header-mount');
@@ -160,7 +175,18 @@
               <a href="index.html" class="${activePage === 'home' ? 'active' : ''}">Home</a>
               <a href="services.html" class="${activePage === 'services' ? 'active' : ''}">Services</a>
               <a href="models.html" class="${activePage === 'models' ? 'active' : ''}">Profiles</a>
-              <a href="location.html" class="${activePage === 'location' ? 'active' : ''}">Locations</a>
+              <div class="drawer-loc-accordion">
+                <button type="button" class="drawer-loc-toggle ${activePage === 'location' ? 'active' : ''}" id="drawer-loc-toggle" aria-expanded="false">
+                  <span>Locations</span>
+                  <span class="drawer-loc-chevron">▾</span>
+                </button>
+                <div class="drawer-loc-list" id="drawer-loc-list">
+                  <a href="location.html" class="drawer-loc-all">All 58 Chennai Areas →</a>
+                  ${window.BABES_LOCATIONS.map(
+                    (loc) => `<a href="models.html?area=${encodeURIComponent(loc)}" class="drawer-loc-item">${loc}</a>`
+                  ).join('')}
+                </div>
+              </div>
               <a href="why-us.html" class="${activePage === 'why-us' ? 'active' : ''}">Why Us</a>
               <a href="blogs.html" class="${activePage === 'blogs' ? 'active' : ''}">Blogs</a>
               <a href="faq.html" class="${activePage === 'faq' ? 'active' : ''}">FAQ</a>
@@ -193,6 +219,14 @@
         document.body.style.overflow = 'hidden';
       });
       closeBtn?.addEventListener('click', window.closeDrawer);
+
+      const locToggle = document.getElementById('drawer-loc-toggle');
+      const locList = document.getElementById('drawer-loc-list');
+      locToggle?.addEventListener('click', () => {
+        const isOpen = locList.classList.toggle('open');
+        locToggle.classList.toggle('open', isOpen);
+        locToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      });
 
       window.addEventListener('scroll', () => {
         if (!siteHeader) return;
@@ -397,13 +431,14 @@
                 <h4>Locations</h4>
                 <div class="footer-gold-line"></div>
                 <ul class="footer-links">
-                  <li><a href="location.html">Nungambakkam</a></li>
-                  <li><a href="location.html">T. Nagar</a></li>
-                  <li><a href="location.html">Adyar</a></li>
-                  <li><a href="location.html">Guindy</a></li>
-                  <li><a href="location.html">Alwarpet</a></li>
-                  <li><a href="location.html">Anna Nagar</a></li>
-                  <li><a href="location.html">OMR &amp; ECR</a></li>
+                  <li><a href="models.html?area=Nungambakkam">Nungambakkam</a></li>
+                  <li><a href="models.html?area=T.%20Nagar">T. Nagar</a></li>
+                  <li><a href="models.html?area=Adyar">Adyar</a></li>
+                  <li><a href="models.html?area=Guindy">Guindy</a></li>
+                  <li><a href="models.html?area=Alwarpet">Alwarpet</a></li>
+                  <li><a href="models.html?area=Anna%20Nagar">Anna Nagar</a></li>
+                  <li><a href="models.html?area=OMR%20Road">OMR &amp; ECR</a></li>
+                  <li><a href="location.html">All 58 Locations →</a></li>
                 </ul>
               </div>
 

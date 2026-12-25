@@ -6944,3 +6944,116 @@ section {
 .photo-split-overlay.is-splitting .photo-split-right {
   transform: translate3d(104%, 0, 0);
 }
+
+/* ==========================================================================
+   DRAWER LOCATIONS ACCORDION (All 58 Chennai Areas -> Open Profiles)
+   ========================================================================== */
+.drawer-loc-accordion {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.drawer-loc-toggle {
+  width: 100%;
+  background: transparent;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+  color: #650D1B;
+  letter-spacing: 0.06em;
+  padding: 8px 0;
+  cursor: pointer;
+  transition: color 0.25s ease;
+}
+
+.drawer-loc-toggle:hover,
+.drawer-loc-toggle.active {
+  color: #B71C36;
+}
+
+.drawer-loc-chevron {
+  font-size: 0.9rem;
+  transition: transform 0.3s ease;
+}
+
+.drawer-loc-toggle.open .drawer-loc-chevron {
+  transform: rotate(180deg);
+}
+
+.drawer-loc-list {
+  display: none;
+  width: 100%;
+  max-height: 220px;
+  overflow-y: auto;
+  scrollbar-width: none;
+  margin: 4px 0 8px;
+  padding: 6px 8px;
+  border-top: 1px solid rgba(212, 175, 119, 0.35);
+  border-bottom: 1px solid rgba(212, 175, 119, 0.35);
+  background: rgba(245, 227, 208, 0.35);
+  border-radius: 10px;
+}
+
+.drawer-loc-list::-webkit-scrollbar {
+  display: none;
+}
+
+.drawer-loc-list.open {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.drawer-loc-all,
+.drawer-loc-item {
+  font-family: var(--font-body) !important;
+  font-size: 0.82rem !important;
+  letter-spacing: 0.04em !important;
+  padding: 7px 10px !important;
+  border-bottom: 1px solid rgba(101, 13, 27, 0.08);
+  color: #2D0B12 !important;
+  text-align: center;
+  text-decoration: none;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.drawer-loc-all {
+  font-weight: 600 !important;
+  color: #650D1B !important;
+}
+
+.drawer-loc-item:hover,
+.drawer-loc-all:hover {
+  background: rgba(101, 13, 27, 0.08);
+  color: #B71C36 !important;
+}
+
+/* Active Area Banner on models.html?area=... */
+.area-profile-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 20px 24px;
+  margin-bottom: 22px;
+  background: #FFF6EC;
+  border: 1px solid rgba(212, 175, 119, 0.55);
+  border-left: 4px solid #650D1B;
+  border-radius: 12px;
+}
+
+.area-banner-kicker {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: #B71C36;
+  text-transform: uppercase;
+}

@@ -187,13 +187,14 @@
 
       gridEl.innerHTML = filtered.map((area) => {
         const waText = encodeURIComponent(`Hi BABESINCHENAI, please share available verified models in ${area.name}, Chennai.`);
+        const areaProfilesUrl = `models.html?area=${encodeURIComponent(area.name)}`;
         return `
           <article class="why-pillar-card reveal visible">
             <span class="service-num">${area.tag} • ETA ${area.eta}</span>
-            <h3 class="font-display">${area.name}</h3>
+            <h3 class="font-display"><a href="${areaProfilesUrl}" style="color:inherit; text-decoration:none;">${area.name}</a></h3>
             <p style="margin-bottom: 18px;">${area.desc}</p>
             <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:auto;">
-              <a href="models.html" class="btn-noir" style="padding:9px 16px; font-size:0.74rem;">View Profiles →</a>
+              <a href="${areaProfilesUrl}" class="btn-noir" style="padding:9px 16px; font-size:0.74rem;">View Profiles →</a>
               <a href="https://wa.me/${phoneRaw}?text=${waText}" target="_blank" rel="noopener" class="showcase-btn-wa" style="padding:9px 14px; font-size:0.74rem;">WhatsApp</a>
             </div>
           </article>
