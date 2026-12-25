@@ -7057,3 +7057,87 @@ section {
   color: #B71C36;
   text-transform: uppercase;
 }
+
+/* ==========================================================================
+   PROFILE PAGE SEAMLESS GALLERY: 4 PHOTOS (2x2) + 5 SMALL THUMBS (ZERO GAP)
+   ========================================================================== */
+.profile-gallery-mosaic {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(212, 175, 119, 0.28);
+  box-shadow: 0 12px 30px rgba(29, 23, 20, 0.08);
+  background: transparent;
+  line-height: 0;
+  font-size: 0;
+}
+
+.profile-grid-2x2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.profile-grid-tile {
+  aspect-ratio: 4 / 4.4;
+  overflow: hidden;
+  cursor: pointer;
+  margin: 0;
+  padding: 0;
+  border: none;
+  display: block;
+}
+
+.profile-thumbs-5 {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.profile-thumb-tile {
+  aspect-ratio: 1 / 1.15;
+  overflow: hidden;
+  cursor: pointer;
+  margin: 0;
+  padding: 0;
+  border: none;
+  display: block;
+}
+
+.profile-grid-tile img,
+.profile-thumb-tile img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 18%;
+  transition: transform 0.65s var(--ease-luxury);
+}
+
+.profile-grid-tile:hover img,
+.profile-thumb-tile:hover img {
+  transform: scale(1.06);
+}
+
+@media (max-width: 768px) {
+  .profile-grid-2x2 {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0;
+  }
+
+  .profile-grid-tile {
+    aspect-ratio: 1 / 1.18;
+  }
+
+  .profile-thumbs-5 {
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0;
+  }
+
+  .profile-thumb-tile {
+    aspect-ratio: 1 / 1.2;
+  }
+}

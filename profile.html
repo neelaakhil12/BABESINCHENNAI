@@ -49,9 +49,9 @@
     document.title = `${fullName} — BABESINCHENAI`;
     document.getElementById('crumb-name').textContent = displayName;
 
-    // Pick 5 additional curated portfolio photos alongside the primary portrait
+    // Pick 8 additional curated portfolio photos alongside the primary portrait (4 main 2x2 + 5 small row)
     const galleryPhotos = [model.image];
-    for (let i = 1; i <= 5; i++) {
+    for (let i = 1; i <= 8; i++) {
       const alt = allModels[(modelIndex + i * 7) % allModels.length];
       galleryPhotos.push(alt.image);
     }
@@ -76,34 +76,34 @@
     document.getElementById('profile-lux-root').innerHTML = `
       <!-- LEFT COLUMN: Bento Gallery + About + Services + Similar Companions -->
       <div class="profile-lux-left">
-        <!-- Seamless Continuous Photo Mosaic (Zero Gaps) -->
+        <!-- Seamless Continuous Photo Gallery: 4 Photos (2x2) + 5 Small Photos Row (Zero Gaps Desktop & Mobile) -->
         <div class="profile-gallery-mosaic">
-          <!-- Bento Top Row: 1 Large Left + 2 Stacked Right -->
-          <div class="profile-bento-top">
-            <div class="profile-bento-main" onclick="openLightbox('${galleryPhotos[0]}', '${fullName}')">
-              <img src="${galleryPhotos[0]}" alt="${fullName} Portrait 1" />
-            </div>
-            <div class="profile-bento-stack">
-              <div class="profile-bento-sub" onclick="openLightbox('${galleryPhotos[1]}', '${fullName}')">
-                <img src="${galleryPhotos[1]}" alt="${fullName} Portrait 2" loading="lazy" />
-              </div>
-              <div class="profile-bento-sub" onclick="openLightbox('${galleryPhotos[2]}', '${fullName}')">
-                <img src="${galleryPhotos[2]}" alt="${fullName} Portrait 3" loading="lazy" />
-              </div>
-            </div>
+          <!-- 4 Balanced Gallery Photos (2 per row, side-by-side) -->
+          <div class="profile-grid-2x2">
+            ${galleryPhotos
+              .slice(0, 4)
+              .map(
+                (src, idx) => `
+                  <div class="profile-grid-tile" onclick="openLightbox('${src}', '${fullName}')">
+                    <img src="${src}" alt="${fullName} Portrait ${idx + 1}" ${idx > 1 ? 'loading="lazy"' : ''} />
+                  </div>
+                `
+              )
+              .join('')}
           </div>
 
-          <!-- 3-Column Photo Row -->
-          <div class="profile-gallery-row3">
-            <div class="profile-gallery-tile" onclick="openLightbox('${galleryPhotos[3]}', '${fullName}')">
-              <img src="${galleryPhotos[3]}" alt="${fullName} Portrait 4" loading="lazy" />
-            </div>
-            <div class="profile-gallery-tile" onclick="openLightbox('${galleryPhotos[4]}', '${fullName}')">
-              <img src="${galleryPhotos[4]}" alt="${fullName} Portrait 5" loading="lazy" />
-            </div>
-            <div class="profile-gallery-tile" onclick="openLightbox('${galleryPhotos[5]}', '${fullName}')">
-              <img src="${galleryPhotos[5]}" alt="${fullName} Portrait 6" loading="lazy" />
-            </div>
+          <!-- 5 Small Photos Strip Directly Underneath (Side-by-side, Zero Gap) -->
+          <div class="profile-thumbs-5">
+            ${galleryPhotos
+              .slice(4, 9)
+              .map(
+                (src, idx) => `
+                  <div class="profile-thumb-tile" onclick="openLightbox('${src}', '${fullName}')">
+                    <img src="${src}" alt="${fullName} Gallery ${idx + 5}" loading="lazy" />
+                  </div>
+                `
+              )
+              .join('')}
           </div>
         </div>
 
