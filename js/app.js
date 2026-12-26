@@ -501,7 +501,7 @@
   // =========================================================================
   function initColorWipeAndParallax() {
     const wipeTargets = document.querySelectorAll(
-      '.split-champagne-section, .companions-slider-section, .blush-marquee-section, .landmark-banner, .prior-date-accordion'
+      '.split-champagne-section, .companions-slider-section, .blush-marquee-section, .landmark-banner, .prior-date-accordion, .bc-wipe-block'
     );
 
     let wipeStarted = false;
