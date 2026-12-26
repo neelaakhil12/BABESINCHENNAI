@@ -79,65 +79,66 @@
 
           <form id="hero-quick-search-form" class="hero-finder-form">
             <div class="hero-select-wrap">
-              <select id="hero-sel-city" class="hero-select-field" aria-label="Select City or Chennai Area">
-                <option value="">Select City / Area</option>
+              <select id="hero-sel-city" class="hero-select-field" aria-label="Select City">
+                <option value="">Select City</option>
               </select>
             </div>
 
             <div class="hero-select-wrap">
-              <select id="hero-sel-category" class="hero-select-field" aria-label="Select Category">
-                <option value="">Companion Categories</option>
-                <option value="VIP">VIP &amp; High-Profile Models</option>
+              <select id="hero-sel-category" class="hero-select-field" aria-label="Escort Categories">
+                <option value="">Escort Categories</option>
+                <option value="VIP">VIP &amp; High-Profile</option>
                 <option value="Popular">Independent Models</option>
-                <option value="Verified">Verified Chennai Profiles</option>
+                <option value="Verified">Verified Profiles</option>
                 <option value="New">New Arrivals</option>
-                <option value="Air Hostess">Air Hostess &amp; Corporate</option>
-                <option value="College">Young &amp; Glamorous</option>
+                <option value="Air Hostess">Air Hostess</option>
+                <option value="College">College Girls</option>
                 <option value="Glamour">Celebrity &amp; Glamour</option>
-                <option value="International">International &amp; Elite</option>
+                <option value="International">Russian &amp; International</option>
               </select>
             </div>
 
             <div class="hero-select-wrap">
-              <select id="hero-sel-budget" class="hero-select-field" aria-label="Select Budget">
-                <option value="">Profiles Under ₹20K</option>
-                <option value="under-15k">Under ₹15,000 (1 Session)</option>
-                <option value="under-20k">Under ₹20,000 (Standard)</option>
-                <option value="20k-35k">₹20,000 – ₹35,000 (Premium)</option>
-                <option value="vip-40k">₹40,000+ (VIP Full Evening)</option>
+              <select id="hero-sel-budget" class="hero-select-field" aria-label="Escorts Under ₹20K">
+                <option value="">Escorts Under ₹20K</option>
+                <option value="under-10k">Under ₹10K</option>
+                <option value="under-15k">Under ₹15K</option>
+                <option value="under-20k">Under ₹20K</option>
+                <option value="20k-35k">₹20K – ₹35K</option>
+                <option value="vip-40k">₹40K+ VIP</option>
               </select>
             </div>
 
             <div class="hero-select-wrap">
-              <select id="hero-sel-mall" class="hero-select-field" aria-label="Near Chennai Malls">
-                <option value="">Near Chennai Malls</option>
-                <option value="Velachery">Phoenix Marketcity — Velachery</option>
-                <option value="Royapettah">Express Avenue — Royapettah</option>
-                <option value="Anna Nagar">VR Chennai — Anna Nagar</option>
-                <option value="Vadapalani">Forum Vijaya Mall — Vadapalani</option>
-                <option value="Mount Road">Spencer Plaza — Mount Road</option>
-                <option value="OMR Road">Marina Mall — OMR Road</option>
-                <option value="Pallavaram">Grand Galada — Pallavaram</option>
+              <select id="hero-sel-mall" class="hero-select-field" aria-label="Escorts Near Malls">
+                <option value="">Escorts Near Malls</option>
+                <option value="Velachery">Phoenix Marketcity</option>
+                <option value="Royapettah">Express Avenue</option>
+                <option value="Anna Nagar">VR Chennai</option>
+                <option value="Vadapalani">Forum Vijaya Mall</option>
+                <option value="Mount Road">Spencer Plaza</option>
+                <option value="OMR Road">Marina Mall</option>
+                <option value="Pallavaram">Grand Galada Mall</option>
               </select>
             </div>
 
             <div class="hero-select-wrap">
-              <select id="hero-sel-hotel" class="hero-select-field" aria-label="Near Five-Star Hotels">
-                <option value="">Near Five-Star Hotels</option>
-                <option value="Guindy">ITC Grand Chola — Guindy</option>
-                <option value="Nungambakkam">Taj Coromandel — Nungambakkam</option>
-                <option value="Adyar">The Leela Palace — MRC Nagar / Adyar</option>
-                <option value="Guindy">Park Hyatt — Guindy</option>
-                <option value="Teynampet">Hyatt Regency — Teynampet</option>
-                <option value="Mount Road">Taj Connemara — Mount Road</option>
-                <option value="Guindy">Hilton Chennai — Guindy</option>
-                <option value="Nungambakkam">The Park — Nungambakkam</option>
-                <option value="Egmore">Radisson Blu — Egmore</option>
-                <option value="Kovalam">Taj Fisherman's Cove — ECR / Kovalam</option>
+              <select id="hero-sel-hotel" class="hero-select-field" aria-label="Escorts Near Hotels">
+                <option value="">Escorts Near Hotels</option>
+                <option value="Guindy">ITC Grand Chola</option>
+                <option value="Nungambakkam">Taj Coromandel</option>
+                <option value="Adyar">The Leela Palace</option>
+                <option value="Guindy">Park Hyatt</option>
+                <option value="Teynampet">Hyatt Regency</option>
+                <option value="Mount Road">Taj Connemara</option>
+                <option value="Guindy">Hilton Chennai</option>
+                <option value="Nungambakkam">The Park</option>
+                <option value="Egmore">Radisson Blu</option>
+                <option value="Kovalam">Taj Fisherman's Cove</option>
               </select>
             </div>
 
-            <button type="submit" class="hero-finder-submit">Search Profiles →</button>
+            <button type="submit" class="hero-finder-submit">Search</button>
           </form>
         </div>
 
@@ -483,7 +484,7 @@
       const citySel = document.getElementById('hero-sel-city');
       if (citySel && Array.isArray(window.BABES_LOCATIONS)) {
         citySel.innerHTML =
-          '<option value="">Select City / Area (58 Chennai Areas)</option>' +
+          '<option value="">Select City</option>' +
           window.BABES_LOCATIONS.map((loc) => `<option value="${loc}">${loc}</option>`).join('');
       }
 
