@@ -7703,6 +7703,62 @@ section {
   color: #1A060A !important;
 }
 
+/* Why Choose Our Chennai Escorts Services (3 Feature Cards) */
+.bc-why-choose-section {
+  background: #F5E3D0;
+  padding: 68px 0;
+}
+
+.bc-why-choose-section .editorial-heading {
+  color: #650D1B;
+}
+
+.bc-why-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  margin-top: 32px;
+}
+
+.bc-why-card {
+  background: linear-gradient(145deg, #650D1B 0%, #4A0813 100%);
+  border: 1px solid rgba(212, 175, 119, 0.55);
+  border-radius: 14px;
+  padding: 36px 24px;
+  text-align: center;
+  box-shadow: 0 14px 32px rgba(101, 13, 27, 0.16);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.bc-why-card:hover {
+  transform: translateY(-5px);
+  border-color: #D4AF77;
+  box-shadow: 0 20px 40px rgba(101, 13, 27, 0.24);
+}
+
+.bc-why-icon {
+  color: #D4AF77;
+  margin-bottom: 14px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.bc-why-card h3 {
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 1.8vw, 1.45rem);
+  color: #FFFAF5;
+  margin: 0;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+@media (max-width: 768px) {
+  .bc-why-choose-section { padding: 48px 0; }
+  .bc-why-grid { grid-template-columns: 1fr; gap: 14px; }
+  .bc-why-card { padding: 26px 18px; }
+}
+
 @media (max-width: 1024px) {
   .bc-cat-grid { grid-template-columns: repeat(2, 1fr); }
   .bc-loc-grid { grid-template-columns: repeat(2, 1fr); }
