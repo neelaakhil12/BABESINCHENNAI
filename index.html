@@ -101,11 +101,6 @@
             <div class="hero-select-wrap">
               <select id="hero-sel-budget" class="hero-select-field" aria-label="Escorts Under ₹20K">
                 <option value="">Escorts Under ₹20K</option>
-                <option value="under-10k">Under ₹10K</option>
-                <option value="under-15k">Under ₹15K</option>
-                <option value="under-20k">Under ₹20K</option>
-                <option value="20k-35k">₹20K – ₹35K</option>
-                <option value="vip-40k">₹40K+ VIP</option>
               </select>
             </div>
 
@@ -479,7 +474,7 @@
 
     initLayout('home');
 
-    // Populate Hero "Select City / Area" dropdown with all 58 Chennai locations & wire Search
+    // Populate Hero dropdowns: 58 Chennai Cities + All 59 Profile Names in "Escorts Under ₹20K"
     (function initHeroFinder() {
       const citySel = document.getElementById('hero-sel-city');
       if (citySel && Array.isArray(window.BABES_LOCATIONS)) {
@@ -488,9 +483,28 @@
           window.BABES_LOCATIONS.map((loc) => `<option value="${loc}">${loc}</option>`).join('');
       }
 
+      const under20Sel = document.getElementById('hero-sel-budget');
+      if (under20Sel && window.BABES_DATA && Array.isArray(window.BABES_DATA.models)) {
+        under20Sel.innerHTML =
+          '<option value="">Escorts Under ₹20K</option>' +
+          window.BABES_DATA.models
+            .map((m) => {
+              const areaShort = (m.area || 'Chennai').split(',')[0].trim();
+              const label = `${m.fullName || m.name} — ${m.age} yrs (${areaShort})`;
+              return `<option value="${m.id}">${label}</option>`;
+            })
+            .join('');
+      }
+
       const form = document.getElementById('hero-quick-search-form');
       form?.addEventListener('submit', (e) => {
         e.preventDefault();
+        const selectedProfileId = document.getElementById('hero-sel-budget')?.value || '';
+        if (selectedProfileId) {
+          window.location.href = `profile.html?id=${encodeURIComponent(selectedProfileId)}`;
+          return;
+        }
+
         const city = document.getElementById('hero-sel-city')?.value || '';
         const cat = document.getElementById('hero-sel-category')?.value || '';
         const mallArea = document.getElementById('hero-sel-mall')?.value || '';
