@@ -6479,11 +6479,11 @@ section {
   isolation: isolate;
 }
 
-.split-champagne-section > *,
-.companions-slider-section > *,
-.blush-marquee-section > *,
-.landmark-banner > *,
-.prior-date-accordion > * {
+.split-champagne-section>*,
+.companions-slider-section>*,
+.blush-marquee-section>*,
+.landmark-banner>*,
+.prior-date-accordion>* {
   position: relative;
   z-index: 2;
 }
@@ -6647,13 +6647,11 @@ section {
 }
 
 .model-card.lux-full-card .model-card-gradient {
-  background: linear-gradient(
-    to top,
-    rgba(14, 4, 7, 0.92) 0%,
-    rgba(14, 4, 7, 0.52) 28%,
-    rgba(14, 4, 7, 0.08) 56%,
-    transparent 74%
-  ) !important;
+  background: linear-gradient(to top,
+      rgba(14, 4, 7, 0.92) 0%,
+      rgba(14, 4, 7, 0.52) 28%,
+      rgba(14, 4, 7, 0.08) 56%,
+      transparent 74%) !important;
 }
 
 .model-card.lux-full-card .card-badge {
@@ -7139,5 +7137,257 @@ section {
 
   .profile-thumb-tile {
     aspect-ratio: 1 / 1.2;
+  }
+}
+
+/* ==========================================================================
+   HOME HERO: INTERACTIVE 5-DROPDOWN QUICK-FINDER OVER CLEAR LOOPING VIDEO
+   ========================================================================== */
+.up-hero.hero-with-finder {
+  min-height: 100vh;
+  height: auto !important;
+  padding: calc(var(--header-height) + 28px) 0 64px;
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+.hero-finder-shell {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+}
+
+.hero-finder-top-head {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.hero-finder-eyebrow {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #D4AF77;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.75);
+  margin-bottom: 8px;
+}
+
+.hero-finder-headline {
+  font-family: var(--font-display);
+  font-size: clamp(1.85rem, 4.2vw, 3.35rem);
+  font-weight: 500;
+  line-height: 1.12;
+  color: #FFFAF5;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.78);
+  margin: 0 auto;
+  max-width: 860px;
+}
+
+.hero-finder-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 440px) minmax(0, 260px);
+  justify-content: space-between;
+  align-items: center;
+  gap: 28px;
+}
+
+.hero-finder-card {
+  background: rgba(18, 5, 9, 0.74);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(212, 175, 119, 0.45);
+  border-radius: 18px;
+  padding: 26px 24px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+}
+
+.hero-card-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 2.3vw, 1.85rem);
+  font-weight: 500;
+  color: #FFFAF5;
+  line-height: 1.2;
+  margin: 0 0 8px;
+}
+
+.hero-card-title span {
+  color: #D4AF77;
+  font-style: italic;
+}
+
+.hero-card-brand {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #D4AF77;
+  letter-spacing: 0.04em;
+  margin: 0 0 6px;
+}
+
+.hero-card-sub {
+  font-size: 0.82rem;
+  color: rgba(245, 227, 208, 0.88);
+  line-height: 1.5;
+  margin: 0 0 18px;
+}
+
+.hero-finder-form {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.hero-select-wrap {
+  position: relative;
+}
+
+.hero-select-wrap::after {
+  content: '▾';
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #D4AF77;
+  font-size: 0.9rem;
+  pointer-events: none;
+}
+
+.hero-select-field {
+  width: 100%;
+  appearance: none;
+  -webkit-appearance: none;
+  padding: 12px 38px 12px 16px;
+  border-radius: 10px;
+  background: rgba(10, 3, 6, 0.72);
+  border: 1px solid rgba(212, 175, 119, 0.48);
+  color: #FFFAF5;
+  font-size: 0.86rem;
+  font-weight: 500;
+  cursor: pointer;
+  outline: none;
+  transition: border-color 0.25s ease, background 0.25s ease;
+}
+
+.hero-select-field:focus,
+.hero-select-field:hover {
+  border-color: #D4AF77;
+  background: rgba(101, 13, 27, 0.48);
+}
+
+.hero-select-field option {
+  background: #160509;
+  color: #FFFAF5;
+}
+
+.hero-finder-submit {
+  margin-top: 4px;
+  width: 100%;
+  padding: 13px 20px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #650D1B 0%, #B71C36 100%);
+  border: 1px solid #D4AF77;
+  color: #FFFAF5;
+  font-size: 0.84rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 10px 26px rgba(183, 28, 54, 0.35);
+  transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-finder-submit:hover {
+  background: #D4AF77;
+  color: #1A060A;
+  transform: translateY(-1px);
+  box-shadow: 0 12px 28px rgba(212, 175, 119, 0.45);
+}
+
+/* Right-side Frosted Trust Cards */
+.hero-trust-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.hero-trust-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: rgba(18, 5, 9, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(212, 175, 119, 0.48);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+}
+
+.hero-trust-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(101, 13, 27, 0.85);
+  border: 1px solid rgba(212, 175, 119, 0.6);
+  color: #D4AF77;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.hero-trust-card strong {
+  display: block;
+  font-size: 0.9rem;
+  color: #FFFAF5;
+  line-height: 1.2;
+}
+
+.hero-trust-card small {
+  display: block;
+  font-size: 0.72rem;
+  color: rgba(245, 227, 208, 0.82);
+  margin-top: 2px;
+}
+
+@media (max-width: 900px) {
+  .up-hero.hero-with-finder {
+    padding: calc(var(--header-height) + 18px) 0 54px;
+  }
+
+  .hero-finder-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .hero-finder-card {
+    padding: 20px 16px;
+  }
+
+  .hero-trust-stack {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+
+  .hero-trust-card {
+    flex-direction: column;
+    text-align: center;
+    padding: 11px 8px;
+    gap: 7px;
+  }
+
+  .hero-trust-icon {
+    width: 34px;
+    height: 34px;
+  }
+
+  .hero-trust-card strong {
+    font-size: 0.72rem;
+  }
+
+  .hero-trust-card small {
+    display: none;
   }
 }
