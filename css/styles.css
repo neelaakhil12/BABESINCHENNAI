@@ -7759,6 +7759,14 @@ section {
   .bc-why-card { padding: 26px 18px; }
 }
 
+/* Cropped Hero Video (hides top head area + bottom-right Gemini watermark) */
+.up-hero-video.hero-video-cropped {
+  object-fit: cover !important;
+  object-position: center center !important;
+  transform-origin: 48% 66% !important;
+  transform: scale(2.45) !important;
+}
+
 @media (max-width: 1024px) {
   .bc-cat-grid { grid-template-columns: repeat(2, 1fr); }
   .bc-loc-grid { grid-template-columns: repeat(2, 1fr); }
