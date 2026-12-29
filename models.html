@@ -302,11 +302,12 @@
 
       // Render cards matching the Our Models mockup: Featured/New/Popular/Verified badges + Chennai + Photo Count + View Profile
       gridEl.innerHTML = list
-        .map((m) =>
+        .map((m, idx) =>
           renderModelCard(m, {
             showAge: false,
             mode: 'mobile-models',
-            useMobileBadge: true
+            useMobileBadge: true,
+            eager: idx < 4
           })
         )
         .join('');

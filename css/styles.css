@@ -8225,6 +8225,14 @@ section {
   }
 }
 
+/* Warm Champagne Placeholder Surface While Images Decode */
+.model-card-media,
+.bc-cat-img,
+.split-media-col,
+.prior-date-photo {
+  background-color: #EFE2D6;
+}
+
 /* ==========================================================================
    SITE-WIDE EDITORIAL BREADCRUMB BAR (Matches Home › Profiles › Name)
    ========================================================================== */

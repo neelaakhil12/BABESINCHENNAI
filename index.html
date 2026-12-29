@@ -7,6 +7,9 @@
   <title>BABESINCHENAI — High-Class Luxury Companions in Chennai</title>
   <meta name="description"
     content="BABESINCHENAI — Chennai's premier directory of verified, handpicked luxury companions. Discreet 24/7 concierge service across Chennai." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" as="image" href="assets/logo.png" />
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 
@@ -63,7 +66,7 @@
        HERO: FULL-SCREEN EDITORIAL VIDEO BANNER + INTERACTIVE CHENNAI FINDER
        ====================================================================== -->
   <section class="up-hero hero-with-finder">
-    <video class="up-hero-video hero-video-cropped" autoplay muted loop playsinline preload="auto" poster="assets/models/profile-01.webp">
+    <video class="up-hero-video hero-video-cropped" autoplay muted loop playsinline preload="metadata" poster="assets/models/profile-01.webp">
       <source src="assets/hero-bg-new.mp4" type="video/mp4" />
     </video>
     <div class="up-hero-vignette"></div>
@@ -347,7 +350,7 @@
        ====================================================================== -->
   <section class="split-champagne-section split-video-section reveal">
     <div class="split-media-col split-video-col">
-      <video class="split-feature-video" autoplay muted loop playsinline preload="metadata"
+      <video class="split-feature-video" autoplay muted loop playsinline preload="none"
         poster="assets/models/profile-05.webp">
         <source src="assets/section-video.mp4" type="video/mp4" />
       </video>
@@ -506,7 +509,7 @@
        ====================================================================== -->
   <section class="split-champagne-section reveal">
     <div class="split-media-col">
-      <img src="assets/images/affordable-models.png" alt="Affordable Verified Chennai Models" class="no-blur-img" loading="lazy" />
+      <img src="assets/images/affordable-models.jpg" alt="Affordable Verified Chennai Models" class="no-blur-img" loading="lazy" decoding="async" />
     </div>
     <div class="split-text-col">
       <h2 class="editorial-heading">GET AFFORDABLE CHENNAI ESCORTS WHO ARE VERIFIED MODELS</h2>
@@ -536,16 +539,16 @@
     <div class="container">
       <div class="bc-cat-grid">
         <article class="bc-cat-card reveal">
-          <div class="bc-cat-img"><img src="assets/images/one-night-stand.png" alt="One Night Stand in Chennai"
-              class="no-blur-img" loading="lazy" /></div>
+          <div class="bc-cat-img"><img src="assets/images/one-night-stand.jpg" alt="One Night Stand in Chennai"
+              class="no-blur-img" loading="lazy" decoding="async" /></div>
           <h3>One Night Stand in Chennai</h3>
           <p>Enjoy <strong>one night stand in Chennai</strong> with young college girls, mature housewives, foreign
             Russian escort girls, sexy MILF Tamil aunty in low-cost budget.</p>
           <a href="/models" class="bc-cat-btn">YES! I WANT NIGHT STAND!</a>
         </article>
         <article class="bc-cat-card reveal">
-          <div class="bc-cat-img"><img src="assets/images/celebrity-escorts.png" alt="Celebrity Escorts Chennai"
-              class="no-blur-img" loading="lazy" /></div>
+          <div class="bc-cat-img"><img src="assets/images/celebrity-escorts.jpg" alt="Celebrity Escorts Chennai"
+              class="no-blur-img" loading="lazy" decoding="async" /></div>
           <h3>Celebrity Escorts Chennai</h3>
           <p>Meet B-Town cock bouncing dolls in Madras only at Babes in Chennai call girl service. From BJ to
             cum-swapping, indulge in various flavors of sex like never before.</p>
@@ -560,8 +563,8 @@
           <a href="/location/meenambakkam" class="bc-cat-btn">ALIGN ME WITH VIP ESCORTS ONLY!</a>
         </article>
         <article class="bc-cat-card reveal">
-          <div class="bc-cat-img"><img src="assets/images/women-seeking-men.png" alt="Women Seeking Men Chennai"
-              class="no-blur-img" loading="lazy" /></div>
+          <div class="bc-cat-img"><img src="assets/images/women-seeking-men.jpg" alt="Women Seeking Men Chennai"
+              class="no-blur-img" loading="lazy" decoding="async" /></div>
           <h3>Women Seeking Men Chennai</h3>
           <p>There are uncountable horny women in Madras who falls in the category of women seeking men in Chennai for
             no-strings-attached-sex deals like a posh boner polishing dolls.</p>
@@ -900,7 +903,7 @@
     <div class="container">
       <div class="prior-date-grid reveal">
         <div class="prior-date-photo">
-          <img src="assets/images/faq-chennai.png" alt="Chennai Escorts FAQ" class="no-blur-img" loading="lazy" />
+          <img src="assets/images/faq-chennai.jpg" alt="Chennai Escorts FAQ" class="no-blur-img" loading="lazy" decoding="async" />
         </div>
         <div>
           <h2 class="editorial-heading">Frequently Asked Questions on Chennai Escorts Services</h2>
@@ -1137,7 +1140,7 @@
     function renderShowcaseCards(list) {
       featuredGrid.innerHTML = list
         .slice(0, 8)
-        .map((m) => renderModelCard(m, { mode: 'mobile-models', useMobileBadge: true }))
+        .map((m, idx) => renderModelCard(m, { mode: 'mobile-models', useMobileBadge: true, eager: idx < 4 }))
         .join('');
     }
     renderShowcaseCards(showcaseModels);

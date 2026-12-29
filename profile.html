@@ -86,7 +86,7 @@
               .map(
                 (src, idx) => `
                   <div class="profile-carousel-slide" onclick="openLightbox('${src}', '${fullName}')">
-                    <img src="${src}" alt="${fullName} Portrait ${idx + 1}" ${idx > 0 ? 'loading="lazy"' : ''} />
+                    <img src="${src}" alt="${fullName} Portrait ${idx + 1}" ${idx === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" />
                   </div>
                 `
               )
