@@ -8069,10 +8069,17 @@ section {
 }
 
 /* Single Clean Profile Portrait Container + Arrow Carousel */
+@media (min-width: 1025px) {
+  .profile-lux-layout {
+    grid-template-columns: 1.08fr 1fr;
+    gap: 34px;
+  }
+}
+
 .profile-single-hero {
   width: 100%;
-  aspect-ratio: 4 / 4.6;
-  max-height: 680px;
+  aspect-ratio: 3 / 4;
+  max-height: none;
   position: relative;
   overflow: hidden;
   border-radius: 14px;
@@ -8099,7 +8106,7 @@ section {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 18%;
+  object-position: center top;
   display: block;
 }
 
