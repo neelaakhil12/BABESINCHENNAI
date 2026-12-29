@@ -276,24 +276,10 @@
         });
       });
 
-      // Click / Tap behavior:
-      // - Mobile/touch: tap image reveals arrows (2nd tap while visible opens lightbox)
-      // - Desktop: hover reveals arrows, click toggles/opens lightbox
+      // Click / Tap behavior: reveal arrows on tap, never open lightbox popup
       carouselEl?.addEventListener('click', (e) => {
         if (e.target.closest('.profile-carousel-btn') || e.target.closest('.profile-carousel-dots')) return;
-        if (isTouchDevice) {
-          if (!carouselEl.classList.contains('controls-visible')) {
-            showControlsTemporarily();
-            return;
-          }
-          const activeSlide = track.children[current];
-          const src = activeSlide?.getAttribute('data-src');
-          if (src) openLightbox(src, fullName);
-        } else {
-          const activeSlide = track.children[current];
-          const src = activeSlide?.getAttribute('data-src');
-          if (src) openLightbox(src, fullName);
-        }
+        showControlsTemporarily();
       });
 
       // Tap outside hides arrows immediately on mobile
