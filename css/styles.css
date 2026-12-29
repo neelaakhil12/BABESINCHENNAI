@@ -7802,6 +7802,36 @@ section {
 }
 
 /* ==========================================================================
+   SITE-WIDE EDITORIAL BREADCRUMB BAR (Matches Home › Profiles › Name)
+   ========================================================================== */
+.site-breadcrumb-bar {
+  background: var(--bg-ivory);
+  border-bottom: 1px solid rgba(101, 13, 27, 0.08);
+  padding: 14px 0;
+}
+
+.site-breadcrumb-bar .profile-breadcrumb {
+  margin-bottom: 0;
+  font-size: 0.86rem;
+  letter-spacing: 0.01em;
+}
+
+.profile-breadcrumb span:not(.crumb-current) {
+  opacity: 0.6;
+  user-select: none;
+}
+
+@media (max-width: 768px) {
+  .site-breadcrumb-bar {
+    padding: 11px 0;
+  }
+  .site-breadcrumb-bar .profile-breadcrumb {
+    font-size: 0.8rem;
+    gap: 8px;
+  }
+}
+
+/* ==========================================================================
    GLOBAL MOBILE ZERO-OVERFLOW, NO-CUTTING & NO-OVERLAP SAFETY LAYER (ALL PAGES)
    ========================================================================== */
 html,
