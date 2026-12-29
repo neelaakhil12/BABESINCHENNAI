@@ -8119,7 +8119,22 @@ section {
   justify-content: center;
   cursor: pointer;
   box-shadow: 0 6px 18px rgba(17, 13, 10, 0.22);
-  transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, background 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .profile-single-hero:hover .profile-carousel-btn,
+  .profile-single-hero:focus-within .profile-carousel-btn {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+.profile-single-hero.controls-visible .profile-carousel-btn {
+  opacity: 1;
+  pointer-events: auto;
 }
 
 .profile-carousel-btn:hover {
