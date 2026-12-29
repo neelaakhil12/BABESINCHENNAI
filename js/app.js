@@ -80,7 +80,7 @@
     const mode = options.mode || 'directory';
     const badgeLabel = options.useMobileBadge ? model.mobileBadge : model.badge;
     const badgeIcon = badgeLabel === 'Verified' ? ICONS.check : ICONS.star;
-    const profileUrl = `profile.html?id=${encodeURIComponent(model.id)}`;
+    const profileUrl = `/profile/${encodeURIComponent(model.id)}`;
     const phoneRaw = DATA.brand.phoneRaw;
     const displayName = model.fullName || model.name;
     const waText = encodeURIComponent(`Hi BABESINCHENAI, I would like to check availability for ${displayName} (${model.area}).`);
@@ -134,16 +134,29 @@
     'Vandalur', 'Velachery'
   ];
 
+  window.babesLocationSlug = function (name) {
+    return String(name || '')
+      .toLowerCase()
+      .replace(/['’.]/g, '')
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '');
+  };
+
+  window.babesLocationFromSlug = function (slug) {
+    const clean = String(slug || '').toLowerCase().replace(/^\/+|\/+$/g, '');
+    return window.BABES_LOCATIONS.find((loc) => window.babesLocationSlug(loc) === clean) || '';
+  };
+
   // Mount Shared Header, Drawer, Mobile Bottom Nav & Footer
   window.initLayout = function (activePage) {
     const headerMount = document.getElementById('site-header-mount');
     const footerMount = document.getElementById('site-footer-mount');
 
     const navLinks = [
-      { id: 'home', label: 'Home', href: 'index.html', icon: ICONS.home },
-      { id: 'models', label: 'Models', href: 'models.html', icon: ICONS.grid },
-      { id: 'about', label: 'About Us', href: 'about.html', icon: ICONS.info },
-      { id: 'contact', label: 'Contact Us', href: 'contact.html', icon: ICONS.phone }
+      { id: 'home', label: 'Home', href: '/', icon: ICONS.home },
+      { id: 'models', label: 'Models', href: '/models', icon: ICONS.grid },
+      { id: 'about', label: 'About Us', href: '/about', icon: ICONS.info },
+      { id: 'contact', label: 'Contact Us', href: '/contact', icon: ICONS.phone }
     ];
 
     if (headerMount) {
@@ -156,7 +169,7 @@
           <div class="container header-inner">
             <div class="header-left-spacer" aria-hidden="true"></div>
 
-            <a href="index.html" class="brand-logo-link" aria-label="${DATA.brand.name} Home">
+            <a href="/" class="brand-logo-link" aria-label="${DATA.brand.name} Home">
               <img src="${DATA.brand.logo}" alt="${DATA.brand.name}" class="brand-logo-img" />
             </a>
 
@@ -172,25 +185,25 @@
           <div class="luxury-menu-card">
             <button class="luxury-menu-close" id="close-drawer-btn" aria-label="Close menu">${ICONS.close}</button>
             <nav class="luxury-menu-links">
-              <a href="index.html" class="${activePage === 'home' ? 'active' : ''}">Home</a>
-              <a href="services.html" class="${activePage === 'services' ? 'active' : ''}">Services</a>
-              <a href="models.html" class="${activePage === 'models' ? 'active' : ''}">Profiles</a>
+              <a href="/" class="${activePage === 'home' ? 'active' : ''}">Home</a>
+              <a href="/services" class="${activePage === 'services' ? 'active' : ''}">Services</a>
+              <a href="/models" class="${activePage === 'models' ? 'active' : ''}">Profiles</a>
               <div class="drawer-loc-accordion">
                 <button type="button" class="drawer-loc-toggle ${activePage === 'location' ? 'active' : ''}" id="drawer-loc-toggle" aria-expanded="false">
                   <span>Locations</span>
                   <span class="drawer-loc-chevron">▾</span>
                 </button>
                 <div class="drawer-loc-list" id="drawer-loc-list">
-                  <a href="location.html" class="drawer-loc-all">All 58 Chennai Areas →</a>
+                  <a href="/location" class="drawer-loc-all">All 58 Chennai Areas →</a>
                   ${window.BABES_LOCATIONS.map(
-                    (loc) => `<a href="models.html?area=${encodeURIComponent(loc)}" class="drawer-loc-item">${loc}</a>`
+                    (loc) => `<a href="/location/${window.babesLocationSlug(loc)}" class="drawer-loc-item">${loc}</a>`
                   ).join('')}
                 </div>
               </div>
-              <a href="why-us.html" class="${activePage === 'why-us' ? 'active' : ''}">Why Us</a>
-              <a href="blogs.html" class="${activePage === 'blogs' ? 'active' : ''}">Blogs</a>
-              <a href="faq.html" class="${activePage === 'faq' ? 'active' : ''}">FAQ</a>
-              <a href="about.html" class="${activePage === 'about' ? 'active' : ''}">About</a>
+              <a href="/why-us" class="${activePage === 'why-us' ? 'active' : ''}">Why Us</a>
+              <a href="/blogs" class="${activePage === 'blogs' ? 'active' : ''}">Blogs</a>
+              <a href="/faq" class="${activePage === 'faq' ? 'active' : ''}">FAQ</a>
+              <a href="/about" class="${activePage === 'about' ? 'active' : ''}">About</a>
             </nav>
             <div class="luxury-menu-footer">
               <button class="btn-noir" style="width:100%;" onclick="closeDrawer(); openBookingModal()">
@@ -398,7 +411,7 @@
           <div class="container">
             <div class="footer-grid">
               <div class="footer-col">
-                <a href="index.html" style="display:inline-block; margin-bottom: 10px;">
+                <a href="/" style="display:inline-block; margin-bottom: 10px;">
                   <img src="${DATA.brand.logo}" alt="${DATA.brand.name}" style="height: 46px; object-fit: contain;" />
                 </a>
                 <div class="footer-gold-line"></div>
@@ -408,7 +421,7 @@
                 <div class="footer-social-row">
                   <a href="https://wa.me/${DATA.brand.phoneRaw}" target="_blank" rel="noopener" class="footer-social-dot" aria-label="WhatsApp">${ICONS.whatsapp}</a>
                   <a href="tel:+${DATA.brand.phoneRaw}" class="footer-social-dot" aria-label="Call">${ICONS.phone}</a>
-                  <a href="location.html" class="footer-social-dot" aria-label="Chennai Locations">${ICONS.pin}</a>
+                  <a href="/location" class="footer-social-dot" aria-label="Chennai Locations">${ICONS.pin}</a>
                 </div>
               </div>
 
@@ -416,14 +429,14 @@
                 <h4>Quick Links</h4>
                 <div class="footer-gold-line"></div>
                 <ul class="footer-links">
-                  <li><a href="index.html">Home</a></li>
-                  <li><a href="models.html">Our Profiles</a></li>
-                  <li><a href="services.html">Services</a></li>
-                  <li><a href="why-us.html">Why Choose Us</a></li>
-                  <li><a href="blogs.html">Blogs</a></li>
-                  <li><a href="faq.html">FAQ</a></li>
-                  <li><a href="about.html">About</a></li>
-                  <li><a href="contact.html">Contact</a></li>
+                  <li><a href="/">Home</a></li>
+                  <li><a href="/models">Our Profiles</a></li>
+                  <li><a href="/services">Services</a></li>
+                  <li><a href="/why-us">Why Choose Us</a></li>
+                  <li><a href="/blogs">Blogs</a></li>
+                  <li><a href="/faq">FAQ</a></li>
+                  <li><a href="/about">About</a></li>
+                  <li><a href="/contact">Contact</a></li>
                 </ul>
               </div>
 
@@ -431,14 +444,14 @@
                 <h4>Locations</h4>
                 <div class="footer-gold-line"></div>
                 <ul class="footer-links">
-                  <li><a href="models.html?area=Nungambakkam">Nungambakkam</a></li>
-                  <li><a href="models.html?area=T.%20Nagar">T. Nagar</a></li>
-                  <li><a href="models.html?area=Adyar">Adyar</a></li>
-                  <li><a href="models.html?area=Guindy">Guindy</a></li>
-                  <li><a href="models.html?area=Alwarpet">Alwarpet</a></li>
-                  <li><a href="models.html?area=Anna%20Nagar">Anna Nagar</a></li>
-                  <li><a href="models.html?area=OMR%20Road">OMR &amp; ECR</a></li>
-                  <li><a href="location.html">All 58 Locations →</a></li>
+                  <li><a href="/location/nungambakkam">Nungambakkam</a></li>
+                  <li><a href="/location/t-nagar">T. Nagar</a></li>
+                  <li><a href="/location/adyar">Adyar</a></li>
+                  <li><a href="/location/guindy">Guindy</a></li>
+                  <li><a href="/location/alwarpet">Alwarpet</a></li>
+                  <li><a href="/location/anna-nagar">Anna Nagar</a></li>
+                  <li><a href="/location/omr-road">OMR &amp; ECR</a></li>
+                  <li><a href="/location">All 58 Locations →</a></li>
                 </ul>
               </div>
 
@@ -448,7 +461,7 @@
                 <ul class="footer-contact-list">
                   <li><a href="https://wa.me/${DATA.brand.phoneRaw}" target="_blank" rel="noopener"><span class="fc-ico">${ICONS.whatsapp}</span> ${DATA.brand.phone}</a></li>
                   <li><a href="mailto:${DATA.brand.email}"><span class="fc-ico">${ICONS.info}</span> ${DATA.brand.email}</a></li>
-                  <li><a href="location.html"><span class="fc-ico">${ICONS.pin}</span> ${DATA.brand.location}</a></li>
+                  <li><a href="/location"><span class="fc-ico">${ICONS.pin}</span> ${DATA.brand.location}</a></li>
                 </ul>
                 <div class="footer-discreet-badge">
                   ${ICONS.lock} 100% Discreet Service
@@ -834,7 +847,7 @@
   };
 
   window.openProfileModal = function (modelId, ev) {
-    const url = `profile.html?id=${encodeURIComponent(modelId)}`;
+    const url = `/profile/${encodeURIComponent(modelId)}`;
     const x = ev?.clientX ?? window.innerWidth / 2;
     const y = ev?.clientY ?? window.innerHeight / 2;
     triggerLoveBlastAndNavigate(x, y, url);

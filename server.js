@@ -21,7 +21,17 @@ const MIME = {
 
 const server = http.createServer((req, res) => {
   const cleanUrl = (req.url || '/').split('?')[0];
-  let filePath = path.join(ROOT, cleanUrl === '/' ? 'index.html' : cleanUrl);
+  let targetFile = cleanUrl === '/' ? 'index.html' : cleanUrl;
+
+  if (/^\/profile\/[^/]+\/?$/i.test(cleanUrl)) {
+    targetFile = 'profile.html';
+  } else if (/^\/location\/[^/]+\/?$/i.test(cleanUrl)) {
+    targetFile = 'models.html';
+  } else if (!path.extname(cleanUrl) && fs.existsSync(path.join(ROOT, `${cleanUrl}.html`))) {
+    targetFile = `${cleanUrl}.html`;
+  }
+
+  let filePath = path.join(ROOT, targetFile);
   filePath = path.normalize(filePath);
 
   if (!filePath.startsWith(ROOT)) {

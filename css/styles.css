@@ -7975,6 +7975,61 @@ section {
   color: #F5E3D0;
 }
 
+/* Dark Luxury Editorial Timeline Surface (Matches Screenshot 2 in Brand Palette) */
+.ed-dark-section {
+  background: linear-gradient(160deg, #24050B 0%, #4A0813 52%, #1D0409 100%);
+  padding: 84px 0;
+  color: #F5E3D0;
+}
+
+.ed-dark-section .ed-kicker-num {
+  color: transparent;
+  -webkit-text-stroke: 1.2px #D4AF77;
+  font-size: clamp(1.7rem, 2.8vw, 2.3rem);
+}
+
+.ed-dark-section .ed-kicker-line {
+  background: rgba(212, 175, 119, 0.55);
+}
+
+.ed-dark-section .ed-kicker-label {
+  color: #F5E3D0;
+  opacity: 0.85;
+}
+
+.ed-dark-section .ed-heading {
+  color: #FFFFFF !important;
+  text-shadow: 0 0 28px rgba(212, 175, 119, 0.28);
+}
+
+.ed-dark-section .ed-lead {
+  color: rgba(245, 227, 208, 0.88);
+}
+
+.ed-dark-section .ed-lead strong,
+.ed-dark-section .ed-step-body strong {
+  color: #D4AF77;
+}
+
+.ed-dark-section .ed-step-badge {
+  color: #D4AF77;
+  border-color: rgba(212, 175, 119, 0.85);
+  box-shadow: 0 0 20px rgba(212, 175, 119, 0.28);
+  background: rgba(212, 175, 119, 0.06);
+}
+
+.ed-dark-section .ed-step-rail {
+  background: linear-gradient(90deg, rgba(212, 175, 119, 0.55) 0%, rgba(212, 175, 119, 0.05) 100%);
+}
+
+.ed-dark-section .ed-step-title {
+  color: #FFFFFF;
+}
+
+.ed-dark-section .ed-step-body {
+  color: rgba(245, 227, 208, 0.85);
+}
+
 /* Split section vertical step stack */
 .ed-split-steps {
   display: flex;
@@ -8010,6 +8065,163 @@ section {
   .ed-step-body {
     font-size: 0.88rem;
     line-height: 1.72;
+  }
+}
+
+/* Single Clean Profile Portrait Container + Arrow Carousel */
+.profile-single-hero {
+  width: 100%;
+  aspect-ratio: 4 / 4.6;
+  max-height: 680px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #14080a;
+}
+
+.profile-carousel-track {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.55s var(--ease-luxury);
+  will-change: transform;
+}
+
+.profile-carousel-slide {
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.profile-carousel-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 18%;
+  display: block;
+}
+
+.profile-carousel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 4;
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  border: 1px solid rgba(212, 175, 119, 0.45);
+  background: rgba(255, 250, 245, 0.92);
+  color: #2A0810;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(17, 13, 10, 0.22);
+  transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+.profile-carousel-btn:hover {
+  background: #650D1B;
+  color: #FFFAF5;
+  border-color: #D4AF77;
+  transform: translateY(-50%) scale(1.06);
+}
+
+.profile-carousel-btn.prev {
+  left: 14px;
+}
+
+.profile-carousel-btn.next {
+  right: 14px;
+}
+
+.profile-carousel-counter {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 4;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(20, 8, 10, 0.68);
+  border: 1px solid rgba(212, 175, 119, 0.45);
+  color: #FFFAF5;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  line-height: 1.2;
+  backdrop-filter: blur(6px);
+}
+
+.profile-carousel-dots {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(20, 8, 10, 0.48);
+  backdrop-filter: blur(6px);
+}
+
+.profile-carousel-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  border: none;
+  padding: 0;
+  background: rgba(255, 250, 245, 0.45);
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.profile-carousel-dot.active {
+  width: 20px;
+  border-radius: 999px;
+  background: #D4AF77;
+}
+
+@media (max-width: 1024px) {
+  .profile-lux-layout {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .profile-lux-left {
+    display: contents;
+  }
+
+  .profile-single-hero {
+    order: 1;
+  }
+
+  .profile-sticky-bio {
+    position: static;
+    order: 2 !important;
+  }
+
+  .profile-about-block {
+    order: 3;
+  }
+
+  .profile-services-block {
+    order: 4;
+  }
+
+  .profile-similar-block {
+    order: 5;
+  }
+}
+
+@media (max-width: 768px) {
+  .profile-single-hero {
+    aspect-ratio: 3 / 3.8;
+    max-height: 520px;
   }
 }
 

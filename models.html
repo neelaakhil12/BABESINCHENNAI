@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <base href="/" />
   <title>Our Models — BABESINCHENAI</title>
   <link rel="stylesheet" href="css/styles.css" />
 </head>
@@ -11,10 +12,10 @@
 
   <!-- Mobile Custom Top Bar (matches Our Models mockup: Back | Logo | Search & Filter) -->
   <div class="models-mobile-topbar">
-    <a href="index.html" class="mobile-icon-btn" style="display:inline-flex;" aria-label="Back to Home">
+    <a href="/" class="mobile-icon-btn" style="display:inline-flex;" aria-label="Back to Home">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
     </a>
-    <a href="index.html" class="brand-logo-link" aria-label="BABESINCHENAI">
+    <a href="/" class="brand-logo-link" aria-label="BABESINCHENAI">
       <img src="assets/logo.png" alt="BABESINCHENAI" class="brand-logo-img" />
     </a>
     <div style="display:flex; align-items:center; gap:2px;">
@@ -50,7 +51,7 @@
   <div class="site-breadcrumb-bar">
     <div class="container">
       <nav class="profile-breadcrumb" aria-label="Breadcrumb">
-        <a href="index.html">Home</a>
+        <a href="/">Home</a>
         <span>›</span>
         <span class="crumb-current">Profiles</span>
       </nav>
@@ -164,10 +165,14 @@
 
     let activeCategory = 'All';
 
-    // Read optional URL category & area params (Locations open directly as area-curated profiles!)
+    // Read clean /location/:slug path OR optional ?area= & ?cat= query params
     const urlParams = new URLSearchParams(window.location.search);
     const urlCat = urlParams.get('cat');
-    const urlArea = (urlParams.get('area') || '').trim();
+    const locPathMatch = window.location.pathname.match(/^\/location\/([^/]+)\/?$/i);
+    const pathArea = locPathMatch
+      ? (window.babesLocationFromSlug(decodeURIComponent(locPathMatch[1])) || decodeURIComponent(locPathMatch[1]).replace(/-/g, ' '))
+      : '';
+    const urlArea = (pathArea || urlParams.get('area') || '').trim();
 
     if (urlCat) {
       activeCategory = urlCat;
@@ -178,6 +183,10 @@
 
     if (urlArea) {
       document.title = `${urlArea} Profiles — BABESINCHENAI`;
+      const crumbNav = document.querySelector('.site-breadcrumb-bar .profile-breadcrumb');
+      if (crumbNav) {
+        crumbNav.innerHTML = `<a href="/">Home</a><span>›</span><a href="/location">Locations</a><span>›</span><span class="crumb-current">${urlArea}</span>`;
+      }
       const heroTitle = document.querySelector('.page-hero-title');
       const heroSub = document.querySelector('.page-hero-sub');
       if (heroTitle) heroTitle.textContent = `${urlArea.toUpperCase()} PROFILES`;
@@ -196,8 +205,8 @@
             <p style="margin:0; font-size:0.86rem; color:#5C4742;">Punctual five-star hotel Outcall &amp; private suite Incall coordination across ${urlArea} and nearby Chennai neighborhoods.</p>
           </div>
           <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
-            <a href="models.html" class="btn-outline-noir" style="padding:9px 16px; font-size:0.74rem; color:#650D1B; border-color:#650D1B;">All Chennai Profiles</a>
-            <a href="location.html" class="btn-noir" style="padding:9px 16px; font-size:0.74rem;">All 58 Locations</a>
+            <a href="/models" class="btn-outline-noir" style="padding:9px 16px; font-size:0.74rem; color:#650D1B; border-color:#650D1B;">All Chennai Profiles</a>
+            <a href="/location" class="btn-noir" style="padding:9px 16px; font-size:0.74rem;">All 58 Locations</a>
           </div>
         `;
         resultsBar.parentNode.insertBefore(areaBanner, resultsBar);

@@ -26,7 +26,7 @@
   <div class="site-breadcrumb-bar">
     <div class="container">
       <nav class="profile-breadcrumb" aria-label="Breadcrumb">
-        <a href="index.html">Home</a>
+        <a href="/">Home</a>
         <span>›</span>
         <span class="crumb-current">Locations</span>
       </nav>
@@ -92,7 +92,7 @@
         to OMR IT Corridor and ECR beachfront resorts. Simply share your area and timing on WhatsApp for live confirmation within 15 minutes.
       </p>
       <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top: 14px;">
-        <a href="models.html" class="btn-outline-noir">Browse All Profiles</a>
+        <a href="/models" class="btn-outline-noir">Browse All Profiles</a>
         <a href="https://wa.me/919876543210?text=Hi%20BABESINCHENAI%2C%20I%20would%20like%20to%20check%20available%20models%20in%20my%20Chennai%20area." target="_blank" rel="noopener" class="showcase-btn-wa" style="padding:12px 24px;">
           WhatsApp Concierge
         </a>
@@ -198,7 +198,7 @@
 
       gridEl.innerHTML = filtered.map((area) => {
         const waText = encodeURIComponent(`Hi BABESINCHENAI, please share available verified models in ${area.name}, Chennai.`);
-        const areaProfilesUrl = `models.html?area=${encodeURIComponent(area.name)}`;
+        const areaProfilesUrl = `/location/${window.babesLocationSlug(area.name)}`;
         return `
           <article class="why-pillar-card reveal visible">
             <span class="service-num">${area.tag} • ETA ${area.eta}</span>

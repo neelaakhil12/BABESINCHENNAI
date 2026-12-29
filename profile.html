@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <base href="/" />
   <title>Model Profile — BABESINCHENAI</title>
   <link rel="stylesheet" href="css/styles.css" />
 </head>
@@ -13,9 +14,9 @@
     <div class="container">
       <!-- Breadcrumb Bar (Home > Profiles > Model Name) -->
       <nav class="profile-breadcrumb" aria-label="Breadcrumb">
-        <a href="index.html">Home</a>
+        <a href="/">Home</a>
         <span>›</span>
-        <a href="models.html">Profiles</a>
+        <a href="/models">Profiles</a>
         <span>›</span>
         <span id="crumb-name" class="crumb-current">Profile</span>
       </nav>
@@ -36,7 +37,8 @@
     initLayout('models');
 
     const params = new URLSearchParams(window.location.search);
-    const requestedId = params.get('id');
+    const pathMatch = window.location.pathname.match(/^\/profile\/([^/]+)\/?$/i);
+    const requestedId = pathMatch ? decodeURIComponent(pathMatch[1]) : params.get('id');
     const allModels = BABES_DATA.models;
     const modelIndex = Math.max(0, allModels.findIndex((m) => m.id === requestedId));
     const model = allModels[modelIndex] || allModels[0];
@@ -74,35 +76,33 @@
     const similarModels = [1, 2, 3].map((offset) => allModels[(modelIndex + offset) % allModels.length]);
 
     document.getElementById('profile-lux-root').innerHTML = `
-      <!-- LEFT COLUMN: Bento Gallery + About + Services + Similar Companions -->
+      <!-- LEFT COLUMN: Single Main Portrait Container + About + Services + Similar Companions -->
       <div class="profile-lux-left">
-        <!-- Seamless Continuous Photo Gallery: 4 Photos (2x2) + 5 Small Photos Row (Zero Gaps Desktop & Mobile) -->
-        <div class="profile-gallery-mosaic">
-          <!-- 4 Balanced Gallery Photos (2 per row, side-by-side) -->
-          <div class="profile-grid-2x2">
+        <!-- Single Clean Portrait Container with Left/Right Arrow Carousel -->
+        <div class="profile-gallery-mosaic profile-single-hero" id="profile-hero-carousel">
+          <div class="profile-carousel-track" id="profile-carousel-track">
             ${galleryPhotos
-              .slice(0, 4)
+              .slice(0, 6)
               .map(
                 (src, idx) => `
-                  <div class="profile-grid-tile" onclick="openLightbox('${src}', '${fullName}')">
-                    <img src="${src}" alt="${fullName} Portrait ${idx + 1}" ${idx > 1 ? 'loading="lazy"' : ''} />
+                  <div class="profile-carousel-slide" onclick="openLightbox('${src}', '${fullName}')">
+                    <img src="${src}" alt="${fullName} Portrait ${idx + 1}" ${idx > 0 ? 'loading="lazy"' : ''} />
                   </div>
                 `
               )
               .join('')}
           </div>
-
-          <!-- 5 Small Photos Strip Directly Underneath (Side-by-side, Zero Gap) -->
-          <div class="profile-thumbs-5">
+          <button type="button" class="profile-carousel-btn prev" id="profile-slide-prev" aria-label="Previous photo">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <button type="button" class="profile-carousel-btn next" id="profile-slide-next" aria-label="Next photo">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+          <span class="profile-carousel-counter" id="profile-slide-counter">1 / 6</span>
+          <div class="profile-carousel-dots" id="profile-slide-dots">
             ${galleryPhotos
-              .slice(4, 9)
-              .map(
-                (src, idx) => `
-                  <div class="profile-thumb-tile" onclick="openLightbox('${src}', '${fullName}')">
-                    <img src="${src}" alt="${fullName} Gallery ${idx + 5}" loading="lazy" />
-                  </div>
-                `
-              )
+              .slice(0, 6)
+              .map((_, idx) => `<button type="button" class="profile-carousel-dot ${idx === 0 ? 'active' : ''}" data-slide="${idx}" aria-label="Photo ${idx + 1}"></button>`)
               .join('')}
           </div>
         </div>
@@ -128,7 +128,7 @@
             ${similarModels
               .map(
                 (sm) => `
-                  <a href="profile.html?id=${encodeURIComponent(sm.id)}" class="similar-card">
+                  <a href="/profile/${encodeURIComponent(sm.id)}" class="similar-card">
                     <img src="${sm.image}" alt="${sm.fullName}" loading="lazy" />
                     <div class="similar-card-overlay">
                       <strong>${sm.name} / ${sm.age}</strong>
@@ -226,6 +226,54 @@
       content.innerHTML = `<img src="${src}" alt="${alt}" style="width:100%; max-height:85vh; object-fit:contain; background:#110d0a; display:block;" />`;
       backdrop.classList.add('open');
     };
+
+    // Single-Container Arrow & Swipe Carousel Controller
+    (function initProfileHeroCarousel() {
+      const track = document.getElementById('profile-carousel-track');
+      const prevBtn = document.getElementById('profile-slide-prev');
+      const nextBtn = document.getElementById('profile-slide-next');
+      const counterEl = document.getElementById('profile-slide-counter');
+      const dots = Array.from(document.querySelectorAll('#profile-slide-dots .profile-carousel-dot'));
+      const total = dots.length;
+      if (!track || !total) return;
+
+      let current = 0;
+
+      function goTo(index) {
+        current = (index + total) % total;
+        track.style.transform = `translate3d(-${current * 100}%, 0, 0)`;
+        if (counterEl) counterEl.textContent = `${current + 1} / ${total}`;
+        dots.forEach((d, i) => d.classList.toggle('active', i === current));
+      }
+
+      prevBtn?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        goTo(current - 1);
+      });
+      nextBtn?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        goTo(current + 1);
+      });
+      dots.forEach((dot, i) => {
+        dot.addEventListener('click', (e) => {
+          e.stopPropagation();
+          goTo(i);
+        });
+      });
+
+      // Touch swipe support on mobile
+      let startX = 0;
+      const carouselEl = document.getElementById('profile-hero-carousel');
+      carouselEl?.addEventListener('touchstart', (e) => {
+        startX = e.touches[0].clientX;
+      }, { passive: true });
+      carouselEl?.addEventListener('touchend', (e) => {
+        const diff = e.changedTouches[0].clientX - startX;
+        if (Math.abs(diff) > 40) {
+          goTo(diff < 0 ? current + 1 : current - 1);
+        }
+      }, { passive: true });
+    })();
 
     // =========================================================================
     // ANIMATED "WHAT OUR CUSTOMERS SAY" REVIEW CAROUSEL (Unique per Profile)
