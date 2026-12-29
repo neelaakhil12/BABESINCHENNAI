@@ -7802,6 +7802,218 @@ section {
 }
 
 /* ==========================================================================
+   NUMBERED EDITORIAL TIMELINE CONTENT SECTIONS (Screenshot 1 Format)
+   ========================================================================== */
+.ed-section-wrap {
+  max-width: 1180px;
+  text-align: left;
+}
+
+.ed-kicker-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.ed-kicker-num {
+  font-family: var(--font-brand);
+  font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+  font-weight: 500;
+  line-height: 1;
+  color: #B71C36;
+  letter-spacing: 0.04em;
+  transition: color 1.1s ease 0.4s;
+}
+
+.ed-kicker-line {
+  width: 44px;
+  height: 1px;
+  background: rgba(183, 28, 54, 0.55);
+  transition: background 1.1s ease 0.4s;
+}
+
+.ed-kicker-label {
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #650D1B;
+  transition: color 1.1s ease 0.4s;
+}
+
+.ed-heading {
+  text-align: left !important;
+  font-size: clamp(1.5rem, 2.8vw, 2.35rem) !important;
+  line-height: 1.18 !important;
+  margin-bottom: 18px !important;
+  max-width: 920px;
+}
+
+.ed-lead {
+  font-size: 0.96rem;
+  line-height: 1.75;
+  max-width: 860px;
+  margin: 0 0 34px !important;
+}
+
+.ed-steps-grid {
+  display: grid;
+  gap: 34px;
+  margin-top: 28px;
+}
+
+.ed-cols-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.ed-cols-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.ed-step {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.ed-step-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.ed-step-badge {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-brand);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #B71C36;
+  border: 1.5px solid rgba(183, 28, 54, 0.7);
+  box-shadow: 0 0 18px rgba(183, 28, 54, 0.16);
+  transition: color 1.1s ease 0.4s, border-color 1.1s ease 0.4s, box-shadow 1.1s ease 0.4s;
+}
+
+.ed-step-rail {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(183, 28, 54, 0.45) 0%, rgba(183, 28, 54, 0.06) 100%);
+  transition: background 1.1s ease 0.4s;
+}
+
+.ed-step-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.08rem, 1.55vw, 1.32rem);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: #650D1B;
+  margin: 0 0 12px;
+  line-height: 1.3;
+  transition: color 1.1s ease 0.4s;
+}
+
+.ed-step-body {
+  font-size: 0.92rem;
+  line-height: 1.8;
+  margin: 0 !important;
+  color: #2D0B12;
+  transition: color 1.1s ease 0.4s;
+}
+
+.ed-cta-row {
+  margin-top: 30px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* Maroon Wipe Active Overrides (Gold + Ivory on Deep Maroon) */
+.bc-wipe-block:not(.bc-cream).wipe-active .ed-kicker-num,
+.split-champagne-section.wipe-active .ed-kicker-num {
+  color: #D4AF77;
+}
+
+.bc-wipe-block:not(.bc-cream).wipe-active .ed-kicker-line,
+.split-champagne-section.wipe-active .ed-kicker-line {
+  background: rgba(212, 175, 119, 0.65);
+}
+
+.bc-wipe-block:not(.bc-cream).wipe-active .ed-kicker-label,
+.split-champagne-section.wipe-active .ed-kicker-label {
+  color: #F5E3D0;
+}
+
+.bc-wipe-block:not(.bc-cream).wipe-active .ed-step-badge,
+.split-champagne-section.wipe-active .ed-step-badge {
+  color: #D4AF77;
+  border-color: rgba(212, 175, 119, 0.85);
+  box-shadow: 0 0 20px rgba(212, 175, 119, 0.25);
+}
+
+.bc-wipe-block:not(.bc-cream).wipe-active .ed-step-rail,
+.split-champagne-section.wipe-active .ed-step-rail {
+  background: linear-gradient(90deg, rgba(212, 175, 119, 0.55) 0%, rgba(212, 175, 119, 0.06) 100%);
+}
+
+.bc-wipe-block:not(.bc-cream).wipe-active .ed-step-title,
+.split-champagne-section.wipe-active .ed-step-title {
+  color: #D4AF77;
+}
+
+.bc-wipe-block:not(.bc-cream).wipe-active .ed-step-body,
+.split-champagne-section.wipe-active .ed-step-body {
+  color: #F5E3D0;
+}
+
+/* Split section vertical step stack */
+.ed-split-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-top: 20px;
+}
+
+@media (max-width: 900px) {
+  .ed-cols-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 26px;
+  }
+}
+
+@media (max-width: 768px) {
+  .ed-cols-2,
+  .ed-cols-3 {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .ed-heading {
+    font-size: clamp(1.25rem, 5.4vw, 1.7rem) !important;
+  }
+
+  .ed-step-badge {
+    width: 36px;
+    height: 36px;
+    font-size: 0.76rem;
+  }
+
+  .ed-step-body {
+    font-size: 0.88rem;
+    line-height: 1.72;
+  }
+}
+
+/* ==========================================================================
    SITE-WIDE EDITORIAL BREADCRUMB BAR (Matches Home › Profiles › Name)
    ========================================================================== */
 .site-breadcrumb-bar {
