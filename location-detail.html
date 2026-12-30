@@ -82,7 +82,7 @@
             <input type="text" id="loc-bottom-search" placeholder="Filter Chennai locations..." aria-label="Filter Chennai locations" />
           </div>
         </div>
-        <div class="loc-pills-grid reveal" id="loc-bottom-grid"></div>
+        <div class="loc-dir-grid reveal" id="loc-bottom-grid"></div>
       </div>
     </section>
   </main>
@@ -289,23 +289,50 @@
         </div>
       `;
 
-      // BAND 5: Bottom Interactive All-58 Chennai Locations Grid
+      // BAND 5: Bottom Interactive All-58 Chennai Locations Photo Cards Grid
       const bottomAreaLabel = document.getElementById('loc-bottom-area-label');
       if (bottomAreaLabel) bottomAreaLabel.textContent = `${areaName} Escorts`;
 
       const bottomGrid = document.getElementById('loc-bottom-grid');
       const bottomSearch = document.getElementById('loc-bottom-search');
+      const LOCATION_PHOTOS = [
+        'assets/images/locations-hotel-suite.webp',
+        'assets/images/service-dining.webp',
+        'assets/images/service-weekend.webp',
+        'assets/images/affordable-models.jpg',
+        'assets/images/chennai-central.webp',
+        'assets/images/one-night-stand.jpg',
+        'assets/images/service-incall.webp',
+        'assets/images/why-choose-us.webp',
+        'assets/images/celebrity-escorts.jpg',
+        'assets/images/service-outcall.webp',
+        'assets/images/women-seeking-men.jpg',
+        'assets/images/experience-right.webp',
+        'assets/images/faq-chennai.jpg',
+        'assets/images/prior-date.webp',
+        'assets/images/warm-welcome.webp',
+        'assets/images/service-corporate.webp',
+        'assets/images/locations-hero.webp',
+        'assets/images/services-hero.webp'
+      ];
 
       function renderBottomLocations(query = '') {
         const q = query.trim().toLowerCase();
         const list = q ? allLocations.filter((l) => l.toLowerCase().includes(q)) : allLocations;
         bottomGrid.innerHTML = list
-          .map((loc) => {
+          .map((loc, idx) => {
             const locSlug = window.babesLocationSlug(loc);
             const isCurrent = loc.toLowerCase() === areaName.toLowerCase();
+            const imgSrc = LOCATION_PHOTOS[idx % LOCATION_PHOTOS.length];
+            const subLabel = isCurrent ? 'Currently Viewing' : 'Chennai • 24/7 Verified';
             return `
-              <a href="/location/${locSlug}" class="loc-area-pill ${isCurrent ? 'active' : ''}">
-                <span>${loc}</span>
+              <a href="/location/${locSlug}" class="loc-photo-card ${isCurrent ? 'active' : ''}">
+                <img src="${imgSrc}" alt="${loc}, Chennai" class="no-blur-img" loading="lazy" decoding="async" />
+                <div class="loc-photo-scrim"></div>
+                <div class="loc-photo-caption">
+                  <h3>${loc}</h3>
+                  <span>${subLabel}</span>
+                </div>
               </a>
             `;
           })

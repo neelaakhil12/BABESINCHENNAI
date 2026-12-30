@@ -139,6 +139,27 @@
       { name: 'Velachery', zone: 'South', label: 'South Business' }
     ];
 
+    const LOCATION_PHOTOS = [
+      'assets/images/locations-hotel-suite.webp',
+      'assets/images/service-dining.webp',
+      'assets/images/service-weekend.webp',
+      'assets/images/affordable-models.jpg',
+      'assets/images/chennai-central.webp',
+      'assets/images/one-night-stand.jpg',
+      'assets/images/service-incall.webp',
+      'assets/images/why-choose-us.webp',
+      'assets/images/celebrity-escorts.jpg',
+      'assets/images/service-outcall.webp',
+      'assets/images/women-seeking-men.jpg',
+      'assets/images/experience-right.webp',
+      'assets/images/faq-chennai.jpg',
+      'assets/images/prior-date.webp',
+      'assets/images/warm-welcome.webp',
+      'assets/images/service-corporate.webp',
+      'assets/images/locations-hero.webp',
+      'assets/images/services-hero.webp'
+    ];
+
     const gridEl = document.getElementById('locations-grid');
     const searchEl = document.getElementById('location-search');
     const countEl = document.getElementById('location-count');
@@ -166,17 +187,15 @@
 
       gridEl.innerHTML = filtered
         .map((area, idx) => {
-          const num = String(idx + 1).padStart(2, '0');
           const url = `/location/${window.babesLocationSlug(area.name)}`;
+          const imgSrc = LOCATION_PHOTOS[idx % LOCATION_PHOTOS.length];
           return `
-            <a href="${url}" class="loc-dir-tile">
-              <div class="loc-dir-tile-top">
-                <span class="loc-dir-num">${num}</span>
-                <span class="loc-dir-zone">${area.label}</span>
-              </div>
-              <div class="loc-dir-tile-bottom">
-                <h3>${area.name} Escorts</h3>
-                <span class="loc-dir-arrow" aria-hidden="true">→</span>
+            <a href="${url}" class="loc-photo-card" style="animation-delay:${Math.min(idx * 0.03, 0.45)}s;">
+              <img src="${imgSrc}" alt="${area.name}, Chennai" class="no-blur-img" loading="${idx < 8 ? 'eager' : 'lazy'}" ${idx < 4 ? 'fetchpriority="high"' : ''} decoding="async" />
+              <div class="loc-photo-scrim"></div>
+              <div class="loc-photo-caption">
+                <h3>${area.name}</h3>
+                <span>${area.label}</span>
               </div>
             </a>
           `;
