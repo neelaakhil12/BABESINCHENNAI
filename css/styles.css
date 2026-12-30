@@ -8564,6 +8564,8 @@ section {
   object-fit: cover;
   object-position: center top;
   display: block;
+  filter: none !important;
+  -webkit-filter: none !important;
   transition: transform 0.65s var(--ease-luxury);
 }
 

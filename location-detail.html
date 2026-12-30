@@ -139,19 +139,22 @@
         'assets/images/one-night-stand.jpg',
         'assets/images/celebrity-escorts.jpg',
         'assets/images/women-seeking-men.jpg',
+        'assets/images/faq-chennai.jpg',
         'assets/images/service-incall.webp',
         'assets/images/service-dining.webp',
         'assets/images/why-choose-us.webp',
-        'assets/images/experience-right.webp'
+        'assets/images/experience-right.webp',
+        'assets/images/warm-welcome.webp',
+        'assets/images/prior-date.webp'
       ];
-      const heroModel = allModels[hash % allModels.length] || { image: editorialImages[0] };
-      const secondaryImg = editorialImages[(hash + 3) % editorialImages.length];
+      const heroImg = editorialImages[hash % editorialImages.length];
+      const secondaryImg = editorialImages[(hash + 4) % editorialImages.length];
       const waMsg = encodeURIComponent(`Hi BABESINCHENAI, I would like to book a verified companion in ${areaName}, Chennai. Please share live availability.`);
 
       // BAND 1: Compact Dark Maroon Split
       document.getElementById('loc-hero-root').innerHTML = `
         <div class="loc-v2-photo">
-          <img src="${heroModel.image}" alt="${areaName} Verified Companions" fetchpriority="high" decoding="async" />
+          <img src="${heroImg}" alt="${areaName} Verified Companions" class="no-blur-img" fetchpriority="high" decoding="async" />
         </div>
         <div class="loc-v2-content">
           <span class="loc-v2-kicker">${meta.tag} • ETA ${meta.eta}</span>
