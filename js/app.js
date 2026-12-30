@@ -188,18 +188,7 @@
               <a href="/" class="${activePage === 'home' ? 'active' : ''}">Home</a>
               <a href="/services" class="${activePage === 'services' ? 'active' : ''}">Services</a>
               <a href="/models" class="${activePage === 'models' ? 'active' : ''}">Profiles</a>
-              <div class="drawer-loc-accordion">
-                <button type="button" class="drawer-loc-toggle ${activePage === 'location' ? 'active' : ''}" id="drawer-loc-toggle" aria-expanded="false">
-                  <span>Locations</span>
-                  <span class="drawer-loc-chevron">▾</span>
-                </button>
-                <div class="drawer-loc-list" id="drawer-loc-list">
-                  <a href="/location" class="drawer-loc-all">All 58 Chennai Areas →</a>
-                  ${window.BABES_LOCATIONS.map(
-                    (loc) => `<a href="/location/${window.babesLocationSlug(loc)}" class="drawer-loc-item">${loc}</a>`
-                  ).join('')}
-                </div>
-              </div>
+              <a href="/location" class="${activePage === 'location' ? 'active' : ''}">Locations</a>
               <a href="/why-us" class="${activePage === 'why-us' ? 'active' : ''}">Why Us</a>
               <a href="/blogs" class="${activePage === 'blogs' ? 'active' : ''}">Blogs</a>
               <a href="/faq" class="${activePage === 'faq' ? 'active' : ''}">FAQ</a>

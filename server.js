@@ -26,7 +26,7 @@ const server = http.createServer((req, res) => {
   if (/^\/profile\/[^/]+\/?$/i.test(cleanUrl)) {
     targetFile = 'profile.html';
   } else if (/^\/location\/[^/]+\/?$/i.test(cleanUrl)) {
-    targetFile = 'models.html';
+    targetFile = 'location-detail.html';
   } else if (!path.extname(cleanUrl) && fs.existsSync(path.join(ROOT, `${cleanUrl}.html`))) {
     targetFile = `${cleanUrl}.html`;
   }

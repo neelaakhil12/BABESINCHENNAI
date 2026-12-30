@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <base href="/" />
+  <title>Chennai Location — BABESINCHENAI</title>
+  <meta name="description" content="Explore verified luxury companions across Chennai neighborhoods with discreet 24/7 Incall & Outcall concierge coordination." />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="inner-page">
+  <div id="site-header-mount"></div>
+
+  <main class="loc-detail-main">
+    <!-- Breadcrumb Bar -->
+    <div class="site-breadcrumb-bar">
+      <div class="container">
+        <nav class="profile-breadcrumb" id="loc-breadcrumb" aria-label="Breadcrumb">
+          <a href="/">Home</a>
+          <span>›</span>
+          <a href="/location">Locations</a>
+          <span>›</span>
+          <span class="crumb-current" id="loc-crumb-name">Chennai</span>
+        </nav>
+      </div>
+    </div>
+
+    <!-- BAND 1: Compact Dark Maroon Split (Compact Framed Portrait Left + Editorial Text Right) -->
+    <section class="loc-v2-hero">
+      <div class="container">
+        <div class="loc-v2-split reveal" id="loc-hero-root"></div>
+      </div>
+    </section>
+
+    <!-- BAND 2: Compact Ivory Highlight Strip (Centered Editorial Block) -->
+    <section class="loc-v2-highlight">
+      <div class="container">
+        <div class="loc-v2-highlight-inner reveal" id="loc-highlight-root"></div>
+      </div>
+    </section>
+
+    <!-- BAND 3: Compact Warm Cream Reversed Split (Text Left + Compact Portrait Right) -->
+    <section class="loc-v2-feature">
+      <div class="container">
+        <div class="loc-v2-split reversed reveal" id="loc-feature-root"></div>
+      </div>
+    </section>
+
+    <!-- BAND 4: Curated Verified Profiles Serving This Area -->
+    <section class="loc-v2-profiles">
+      <div class="container">
+        <div class="section-header-center reveal" style="margin-bottom:28px;">
+          <span class="loc-kicker-pill" id="loc-profiles-kicker">VERIFIED PROFILES</span>
+          <h2 class="editorial-heading" id="loc-profiles-heading" style="font-size:clamp(1.35rem,2.4vw,2rem);">AVAILABLE COMPANIONS</h2>
+          <div class="section-divider-thin"></div>
+        </div>
+        <div class="models-grid reveal" id="loc-models-grid"></div>
+      </div>
+    </section>
+
+    <!-- BAND 4B: Affordable Pricing & Area Highlights (3 Compact Editorial Pillars) -->
+    <section class="loc-v2-pricing">
+      <div class="container">
+        <div class="loc-v2-pricing-wrap reveal" id="loc-pricing-root"></div>
+      </div>
+    </section>
+
+    <!-- BAND 4C: Area-Specific FAQ Accordion -->
+    <section class="loc-v2-faq">
+      <div class="container">
+        <div class="loc-v2-faq-wrap reveal" id="loc-faq-root"></div>
+      </div>
+    </section>
+
+    <!-- BAND 5: Bottom Interactive All-58 Chennai Locations Grid -->
+    <section class="loc-all-areas-band">
+      <div class="container">
+        <div class="loc-all-header reveal">
+          <span class="loc-all-eyebrow" id="loc-bottom-area-label">CHENNAI ESCORTS</span>
+          <h2 class="editorial-heading">Chennai<br /><span>Locations</span></h2>
+          <div class="loc-all-search-wrap">
+            <input type="text" id="loc-bottom-search" placeholder="Filter Chennai locations..." aria-label="Filter Chennai locations" />
+          </div>
+        </div>
+        <div class="loc-pills-grid reveal" id="loc-bottom-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    initLayout('location');
+
+    (function initLocationDetailPage() {
+      const allLocations = window.BABES_LOCATIONS || [];
+      const allModels = (window.BABES_DATA && window.BABES_DATA.models) || [];
+      const phoneRaw = (window.BABES_DATA && window.BABES_DATA.brand && window.BABES_DATA.brand.phoneRaw) || '919876543210';
+
+      const params = new URLSearchParams(window.location.search);
+      const pathMatch = window.location.pathname.match(/^\/location\/([^/]+)\/?$/i);
+      const slug = pathMatch ? decodeURIComponent(pathMatch[1]) : '';
+      const matchedFromSlug = slug ? window.babesLocationFromSlug(slug) : '';
+      const areaName = (matchedFromSlug || params.get('area') || (slug ? slug.replace(/-/g, ' ') : 'Adyar')).trim();
+
+      let hash = 0;
+      for (let i = 0; i < areaName.length; i++) {
+        hash = (hash * 31 + areaName.charCodeAt(i)) % 10000;
+      }
+
+      const AREA_META = {
+        'Adyar': { tag: 'South Chennai • Incall & Outcall', eta: '15–25 mins', vibe: 'leafy upscale avenues, boutique residences, and serene five-star hospitality' },
+        'Anna Nagar': { tag: 'West Chennai Upscale', eta: '20–30 mins', vibe: 'spacious luxury avenues, fine-dining lounges, and discreet private suites' },
+        'T. Nagar': { tag: 'Central Chennai & Suites', eta: '15–25 mins', vibe: 'central connectivity, private incall suites, and rapid outcall dispatch' },
+        'Nungambakkam': { tag: 'Five-Star Hotels & Fine Dining', eta: '15–20 mins', vibe: 'iconic five-star hotels, rooftop lounges, and executive hospitality' },
+        'Guindy': { tag: 'Five-Star Business Hub', eta: '15–25 mins', vibe: 'premier business hotels, luxury suites, and airport-corridor convenience' },
+        'OMR Road': { tag: 'Corporate & IT Corridor', eta: '20–35 mins', vibe: 'modern tech-corridor hotels, serviced apartments, and 24/7 availability' },
+        'ECR Road': { tag: 'Coastal Resorts & Villas', eta: '25–40 mins', vibe: 'seafront resorts, private coastal villas, and relaxed weekend retreats' },
+        'Velachery': { tag: 'South Business & Hotels', eta: '20–30 mins', vibe: 'upscale hotels near Phoenix Marketcity and swift evening coordination' },
+        'Besant Nagar': { tag: 'Seaside Charm • South Chennai', eta: '20–30 mins', vibe: 'breezy coastal dining near Elliot’s Beach and curated independent profiles' },
+        'Alwarpet': { tag: 'Central Luxury • Prime', eta: '15–25 mins', vibe: 'prestigious central residences, fine dining, and five-star concierge stays' },
+        'Mount Road': { tag: 'Anna Salai • Five-Star Hub', eta: '15–20 mins', vibe: 'Chennai’s iconic luxury hotel spine with rapid 24/7 outcall arrival' }
+      };
+
+      const meta = AREA_META[areaName] || {
+        tag: 'Chennai • 24/7 Incall & Outcall',
+        eta: '20–35 mins',
+        vibe: `upscale hotels, private suites, and discreet residential stays across ${areaName}`
+      };
+
+      document.title = `${areaName} Escorts & Verified Companions — BABESINCHENAI`;
+      const crumbName = document.getElementById('loc-crumb-name');
+      if (crumbName) crumbName.textContent = areaName;
+
+      const editorialImages = [
+        'assets/images/affordable-models.jpg',
+        'assets/images/one-night-stand.jpg',
+        'assets/images/celebrity-escorts.jpg',
+        'assets/images/women-seeking-men.jpg',
+        'assets/images/service-incall.webp',
+        'assets/images/service-dining.webp',
+        'assets/images/why-choose-us.webp',
+        'assets/images/experience-right.webp'
+      ];
+      const heroModel = allModels[hash % allModels.length] || { image: editorialImages[0] };
+      const secondaryImg = editorialImages[(hash + 3) % editorialImages.length];
+      const waMsg = encodeURIComponent(`Hi BABESINCHENAI, I would like to book a verified companion in ${areaName}, Chennai. Please share live availability.`);
+
+      // BAND 1: Compact Dark Maroon Split
+      document.getElementById('loc-hero-root').innerHTML = `
+        <div class="loc-v2-photo">
+          <img src="${heroModel.image}" alt="${areaName} Verified Companions" fetchpriority="high" decoding="async" />
+        </div>
+        <div class="loc-v2-content">
+          <span class="loc-v2-kicker">${meta.tag} • ETA ${meta.eta}</span>
+          <h1 class="editorial-heading loc-v2-title">${areaName} Escorts &amp; Verified Companions</h1>
+          <p class="loc-v2-sub">Available 24/7 for Discreet Incall &amp; Five-Star Hotel Outcall</p>
+          <p class="loc-v2-text">
+            Looking for a refined evening in <strong>${areaName}, Chennai</strong>? Our curated
+            <strong>${areaName} escort service</strong> connects you with 100% verified, poised companions known for
+            warmth, charm, and genuine chemistry. Operating 24/7 with <strong>5+ years of trusted service</strong>, we
+            arrange punctual visits across ${meta.vibe}.
+          </p>
+          <p class="loc-v2-text">
+            Every profile comes with authentic photos verified on WhatsApp before confirmation and
+            <strong>direct cash payment on arrival</strong> — never fall for advance-payment scams. Enjoy complete
+            privacy and transparent rates across <strong>${areaName}</strong>.
+          </p>
+          <div class="loc-v2-actions">
+            <a href="https://wa.me/${phoneRaw}?text=${waMsg}" target="_blank" rel="noopener" class="loc-btn-gold">WhatsApp Concierge</a>
+            <a href="tel:+${phoneRaw}" class="loc-btn-ghost">Call 24/7</a>
+          </div>
+        </div>
+      `;
+
+      // BAND 2: Compact Ivory Highlight Strip
+      document.getElementById('loc-highlight-root').innerHTML = `
+        <span class="loc-v2-pill">FRESH PROFILES UPDATED DAILY</span>
+        <h2 class="editorial-heading">Book High-Class Companions in ${areaName}, Chennai</h2>
+        <p>
+          <strong>Chennai Escorts</strong> professionalism begins with reliability, hygiene, and complete discretion.
+          Every companion available through our <strong>${areaName} concierge</strong> is handpicked for elegance,
+          punctuality, and engaging company. Bookings confirm within minutes without hassle — whether for a relaxed
+          private evening, five-star hotel stay, or fine-dining date.
+        </p>
+        <p>
+          Every appointment arranged through <strong>BABESINCHENAI</strong> is strictly confidential. Explore our
+          verified lineup of <strong>${areaName} independent companions</strong> — college models, mature companions,
+          and VIP international profiles ready to make your evening in ${areaName} memorable.
+        </p>
+      `;
+
+      // BAND 3: Compact Warm Cream Reversed Split
+      document.getElementById('loc-feature-root').innerHTML = `
+        <div class="loc-v2-content light">
+          <span class="loc-v2-kicker dark">DIRECT 24×7 CONCIERGE • ${areaName.toUpperCase()}</span>
+          <h2 class="editorial-heading loc-v2-title dark">Companions in ${areaName}, Chennai Ready for Your Evening</h2>
+          <p class="loc-v2-text dark">
+            Searching for genuine <strong>${areaName} companion WhatsApp booking</strong>? Connect with our 24/7
+            Chennai concierge to browse live verified photos, check real-time availability, and select the exact look
+            and personality that matches your evening — from fine dining to private suite incall and hotel outcall.
+          </p>
+          <p class="loc-v2-text dark">
+            From graceful South Indian beauties to North Indian models and VIP international companions, our curated
+            lineup in <strong>${areaName}</strong> brings warmth and sophistication. Simply pick your profile, confirm
+            your venue in ${areaName}, and our discreet concierge coordinates arrival within <strong>${meta.eta}</strong>.
+          </p>
+          <div class="loc-v2-actions">
+            <button type="button" class="btn-noir" onclick="openBookingModal('${areaName.replace(/'/g, "\\'")} Booking')">Book in ${areaName} Now →</button>
+          </div>
+        </div>
+        <div class="loc-v2-photo">
+          <img src="${secondaryImg}" alt="Luxury Companion in ${areaName}, Chennai" class="no-blur-img" loading="lazy" decoding="async" />
+        </div>
+      `;
+
+      // BAND 4: 4 Curated Verified Profiles
+      document.getElementById('loc-profiles-kicker').textContent = `${areaName.toUpperCase()} • LIVE AVAILABILITY`;
+      document.getElementById('loc-profiles-heading').textContent = `VERIFIED PROFILES SERVING ${areaName.toUpperCase()}`;
+
+      const exactMatches = allModels.filter((m) => (m.area || '').toLowerCase().includes(areaName.toLowerCase()));
+      const areaModels = [...exactMatches];
+      for (let i = 0; i < allModels.length && areaModels.length < 4; i++) {
+        const candidate = allModels[(hash + i * 5) % allModels.length];
+        if (!areaModels.some((x) => x.id === candidate.id)) {
+          areaModels.push({ ...candidate, location: areaName, area: `${areaName}, Chennai` });
+        }
+      }
+      document.getElementById('loc-models-grid').innerHTML = areaModels
+        .slice(0, 4)
+        .map((m, idx) => renderModelCard(m, { showAge: false, mode: 'mobile-models', useMobileBadge: true, eager: idx < 4 }))
+        .join('');
+
+      // BAND 4B: Affordable Pricing & Area Highlights
+      document.getElementById('loc-pricing-root').innerHTML = `
+        <div class="section-header-center" style="margin-bottom:26px;">
+          <span class="loc-kicker-pill">TRANSPARENT RATES • ${areaName.toUpperCase()}</span>
+          <h2 class="editorial-heading" style="font-size:clamp(1.3rem,2.3vw,1.9rem);">Is ${areaName} Escort Service Available at Affordable Prices?</h2>
+          <div class="section-divider-thin"></div>
+        </div>
+        <div class="loc-v2-pillars">
+          <div class="loc-v2-pillar">
+            <span class="loc-v2-pnum">01</span>
+            <h3>Flexible &amp; Fair Rates</h3>
+            <p>No overcharging or hidden extras. Our <strong>${areaName} escort service</strong> offers flexible packages with direct cash payment on arrival.</p>
+          </div>
+          <div class="loc-v2-pillar">
+            <span class="loc-v2-pnum">02</span>
+            <h3>Verified Local &amp; VIP Profiles</h3>
+            <p>Choose from college models, mature companions, and VIP international beauties serving <strong>${areaName}</strong> hotels and private suites.</p>
+          </div>
+          <div class="loc-v2-pillar">
+            <span class="loc-v2-pnum">03</span>
+            <h3>One-Click WhatsApp Booking</h3>
+            <p>Message our 24/7 concierge for live photos in <strong>${areaName}</strong> and confirm discreet arrival within <strong>${meta.eta}</strong>.</p>
+          </div>
+        </div>
+      `;
+
+      // BAND 4C: Area-Specific FAQ Accordion
+      document.getElementById('loc-faq-root').innerHTML = `
+        <div class="section-header-center" style="margin-bottom:24px;">
+          <span class="loc-kicker-pill">FREQUENTLY ASKED QUESTIONS</span>
+          <h2 class="editorial-heading" style="font-size:clamp(1.3rem,2.3vw,1.9rem);">${areaName} Escorts — FAQ</h2>
+          <div class="section-divider-thin"></div>
+        </div>
+        <div class="blush-accordion-box">
+          <details class="blush-acc-item" open>
+            <summary>How fast can I book a verified companion in ${areaName}?</summary>
+            <p>Share your timing and venue in ${areaName} on WhatsApp and our 24/7 concierge confirms live availability and arrival typically within ${meta.eta}.</p>
+          </details>
+          <details class="blush-acc-item">
+            <summary>Are both Incall and five-star hotel Outcall available in ${areaName}?</summary>
+            <p>Yes. We arrange both private suite Incall and discreet Outcall visits to hotels and residences across ${areaName} and surrounding Chennai neighborhoods.</p>
+          </details>
+          <details class="blush-acc-item">
+            <summary>Do I need to pay any advance for ${areaName} bookings?</summary>
+            <p>No advance is required for regular bookings — we offer direct hand cash payment on meeting for complete peace of mind.</p>
+          </details>
+          <details class="blush-acc-item">
+            <summary>Is my privacy completely protected?</summary>
+            <p>100%. Your phone number, name, and hotel or residence details in ${areaName} are kept strictly confidential and never shared with anyone.</p>
+          </details>
+        </div>
+      `;
+
+      // BAND 5: Bottom Interactive All-58 Chennai Locations Grid
+      const bottomAreaLabel = document.getElementById('loc-bottom-area-label');
+      if (bottomAreaLabel) bottomAreaLabel.textContent = `${areaName} Escorts`;
+
+      const bottomGrid = document.getElementById('loc-bottom-grid');
+      const bottomSearch = document.getElementById('loc-bottom-search');
+
+      function renderBottomLocations(query = '') {
+        const q = query.trim().toLowerCase();
+        const list = q ? allLocations.filter((l) => l.toLowerCase().includes(q)) : allLocations;
+        bottomGrid.innerHTML = list
+          .map((loc) => {
+            const locSlug = window.babesLocationSlug(loc);
+            const isCurrent = loc.toLowerCase() === areaName.toLowerCase();
+            return `
+              <a href="/location/${locSlug}" class="loc-area-pill ${isCurrent ? 'active' : ''}">
+                <span>${loc}</span>
+              </a>
+            `;
+          })
+          .join('');
+      }
+
+      renderBottomLocations();
+      bottomSearch?.addEventListener('input', (e) => renderBottomLocations(e.target.value));
+    })();
+  </script>
+</body>
+</html>

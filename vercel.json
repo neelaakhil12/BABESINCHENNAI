@@ -3,8 +3,8 @@
   "rewrites": [
     { "source": "/profile/:id", "destination": "/profile.html" },
     { "source": "/profile/:id/", "destination": "/profile.html" },
-    { "source": "/location/:slug", "destination": "/models.html" },
-    { "source": "/location/:slug/", "destination": "/models.html" },
+    { "source": "/location/:slug", "destination": "/location-detail.html" },
+    { "source": "/location/:slug/", "destination": "/location-detail.html" },
     { "source": "/models", "destination": "/models.html" },
     { "source": "/services", "destination": "/services.html" },
     { "source": "/location", "destination": "/location.html" },
